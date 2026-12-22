@@ -147,11 +147,12 @@ const practiceSrc = readFileSync(resolve(root, 'src/components/PracticePage.tsx'
 check(practiceSrc.includes('aetheria_qbank_v1_') && practiceSrc.includes('mistake-notebook.csv') && practiceSrc.includes('mistake-notebook.json'), 'practice page has mastery storage and mistake export');
 const museSrc = readFileSync(resolve(root, 'src/buddy/Muse.tsx'), 'utf8');
 check(
-  museSrc.includes('MuseCharacter') &&
-    ['muse-leg', 'muse-arm', 'muse-hand', 'muse-foot', 'muse-head', 'muse-eyes'].every((c) => museSrc.includes(c)) &&
-    ['roam', 'ledge', 'corner', 'quiet'].every((m) => museSrc.includes(`'${m}'`)) &&
-    museSrc.includes('Always Listen'),
-  'Muse has articulated arms, hands, legs, feet and free-roam modes'
+  museSrc.includes('MuseOrb') &&
+    ['muse-orb', 'muse-pill', 'muse-orb-dock', 'collapsible'].some((c) => museSrc.includes(c)) &&
+    museSrc.includes('muse-orb-core') &&
+    museSrc.includes('Always Listen') &&
+    museSrc.includes('answerDoubt'),
+  'Muse is a collapsible orb/pill companion with doubt answering and context awareness'
 );
 
 console.log(`\n${checks - failures}/${checks} checks passed.`);

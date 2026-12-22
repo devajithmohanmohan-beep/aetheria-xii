@@ -1368,3 +1368,183 @@ mathtext-display,
 }
 @keyframes muse-orb { 0%,100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .muse-mini-wrap::before { animation: none; } }
+
+/* ---------- Muse v3 — collapsible orb/pill companion ---------- */
+.muse-orb-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 95;
+  font-family: var(--font-body);
+  --muse-accent: #38bdf8;
+  --muse-soft: rgba(56, 189, 248, 0.18);
+}
+.muse-orb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--muse-accent, #38bdf8) 70%, transparent);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--muse-accent, #38bdf8) 85%, #ffffff), color-mix(in srgb, var(--muse-accent, #38bdf8) 40%, #0b1327));
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--muse-accent, #38bdf8) 45%, transparent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: museOrbBreath 3s ease-in-out infinite;
+}
+.muse-orb:hover {
+  transform: scale(1.06);
+}
+.muse-orb.listening {
+  animation: museOrbBreath 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--muse-accent, #38bdf8) 25%, transparent), 0 10px 28px color-mix(in srgb, var(--muse-accent, #38bdf8) 55%, transparent);
+}
+.muse-orb-core {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffffff;
+  animation: museOrbCore 2.4s ease-in-out infinite;
+}
+.muse-orb-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--muse-accent, #38bdf8) 35%, transparent), transparent 70%);
+  pointer-events: none;
+}
+@keyframes museOrbBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes museOrbCore {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.muse-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--muse-accent, #38bdf8);
+  animation: museRing 1.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes museRing {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.muse-pill {
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(420px, 60vh);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(8, 12, 22, 0.97);
+  border: 1px solid color-mix(in srgb, var(--muse-accent, #38bdf8) 55%, transparent);
+  border-radius: 18px;
+  padding: 10px 11px 11px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(18px);
+  animation: musePop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow-y: auto;
+  margin-bottom: 60px;
+}
+@keyframes musePop {
+  from { transform: scale(0.92) translateY(8px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.muse-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.muse-pill-head > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.muse-pill-head strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+.muse-pill-head span {
+  font-size: 10.5px;
+  color: var(--muse-accent, #38bdf8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.muse-pill-ctrls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.muse-orb-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--muse-accent, #38bdf8) 85%, #ffffff), color-mix(in srgb, var(--muse-accent, #38bdf8) 40%, #0b1327));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--muse-accent, #38bdf8) 50%, transparent);
+  flex-shrink: 0;
+}
+.muse-always-listen {
+  position: fixed;
+  right: 18px;
+  bottom: 82px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(8, 12, 22, 0.92);
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.muse-always-listen.active {
+  border-color: var(--muse-accent, #38bdf8);
+  color: var(--muse-accent, #38bdf8);
+}
+.muse-collapse-btn {
+  align-self: flex-end;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.muse-collapse-btn:hover {
+  border-color: var(--muse-accent, #38bdf8);
+  color: #f8fafc;
+}
+.muse-orb-inline {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muse-accent, #38bdf8);
+  box-shadow: 0 0 8px var(--muse-accent, #38bdf8);
+}
+@media (max-width: 700px) {
+  .muse-orb-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+  .muse-always-listen {
+    right: 12px;
+    bottom: 74px;
+  }
+}
