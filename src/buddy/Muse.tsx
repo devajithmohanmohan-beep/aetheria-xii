@@ -621,10 +621,16 @@ export const Muse: React.FC<Props> = ({
   }, [stage.playing, expanded, mode]);
 
   /* -------------------- Doubt handling -------------------- */
+  const lastAskAtRef = useRef(0);
   const ask = useCallback(
     (raw: string) => {
       const q = raw.trim();
       if (!q) return;
+      // Rate-limit doubt calls so rapid input cannot spam the companion or crash it.
+      const now = Date.now();
+      if (phaseRef.current === 'thinking') return;
+      if (now - lastAskAtRef.current < 700) return;
+      lastAskAtRef.current = now;
       onPauseLesson();
       setQuestion(q);
       setTranscript('');

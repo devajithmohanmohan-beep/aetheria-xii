@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Atom, BookOpen, Clock, Compass, Film, Pause, Play, Sparkles, Target, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Atom, BookOpen, Clock, Compass, Film, Menu, Pause, Play, Sparkles, Target, X, Zap } from 'lucide-react';
 import { SUBJECTS, SubjectId, WeightTier, getSubjectById } from './data/syllabus';
 import { AI_LESSONS, LIBRARY_SUBJECT_META, SCENE_LABELS, LibrarySubject, getLessonById } from './data/library';
 import { getChapter } from './data/hub';
@@ -14,6 +14,7 @@ import { SubjectHub } from './components/SubjectHub';
 import { ChapterPage } from './components/ChapterPage';
 import { PracticePage } from './components/PracticePage';
 import { goHome, navigateHash, openChapter, openHub, openPractice, useHashRoute } from './lib/route';
+import { setSeo } from './lib/seo';
 
 const STORAGE_KEY = 'aetheria_xii_mastered_v1';
 
@@ -35,11 +36,27 @@ export default function App() {
   const [view, setView] = useState<ActiveView>('hero');
   const [config, setConfig] = useState<LabConfig>(DEFAULT_LAB_CONFIG);
   const [drawerOpen, setDrawerOpen] = useState(true);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [hoverInfo, setHoverInfo] = useState<HoverInfo | null>(null);
   const [quizOpen, setQuizOpen] = useState<null | 'all' | SubjectId>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const route = useHashRoute();
   const routeChapter = route.name === 'chapter' ? getChapter(route.chapterId) : undefined;
+
+  useEffect(() => {
+    if (route.name === 'practice') {
+      setSeo('Question Bank — AETHERIA XII', 'Practice ISC Class XII questions by subject, chapter and difficulty.');
+    } else if (route.name === 'hub') {
+      setSeo('Study Hub — AETHERIA XII', 'Chapter-wise notes, labs and quizzes for ISC Class XII.');
+    } else if (route.name === 'chapter' && routeChapter) {
+      setSeo(`${routeChapter.title} — AETHERIA XII`, routeChapter.tagline);
+    } else if (view !== 'hero') {
+      const s = getSubjectById(view);
+      setSeo(s ? `${s.name} 3D Lab — AETHERIA XII` : 'AETHERIA XII', s?.tagline ?? 'Interactive ISC Class XII learning sanctuary.');
+    } else {
+      setSeo('AETHERIA XII — Interactive 3D ISC Class 12 Sanctuary', 'An interactive 3D learning universe for ISC Class 12 Physics, Chemistry, Mathematics, and Biology.');
+    }
+  }, [route, view, routeChapter]);
   const [libraryInitial, setLibraryInitial] = useState<{ lessonId: string | null; subject: LibrarySubject | 'all' }>({
     lessonId: null,
     subject: 'all',
@@ -176,6 +193,16 @@ export default function App() {
           </span>
         </button>
 
+        <button
+          className="topbar-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded={mobileNavOpen}
+          onClick={() => setMobileNavOpen((v) => !v)}
+        >
+          {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
+
         <nav className="nav-pills" aria-label="Subjects in order">
           <button
             className={`nav-btn ${view === 'hero' ? 'active' : ''}`}
@@ -225,6 +252,73 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {mobileNavOpen && (
+        <div className="mobile-nav-drawer" role="dialog" aria-label="Navigation menu">
+          <nav className="mobile-nav-links" aria-label="Subjects in order">
+            <button
+              className={`mobile-nav-link ${view === 'hero' ? 'active' : ''}`}
+              onClick={() => {
+                setView('hero');
+                setMobileNavOpen(false);
+              }}
+            >
+              Motion
+            </button>
+            {SUBJECTS.map((s) => (
+              <button
+                key={s.id}
+                className={`mobile-nav-link ${view === s.id ? 'active' : ''}`}
+                style={{ '--active-bg': s.accent } as React.CSSProperties}
+                onClick={() => {
+                  openSubject(s.id);
+                  setMobileNavOpen(false);
+                }}
+              >
+                {s.name}
+              </button>
+            ))}
+          </nav>
+          <div className="mobile-nav-actions">
+            <button
+              className="mobile-nav-action"
+              onClick={() => {
+                openHub(view === 'hero' ? 'chemistry' : view);
+                setMobileNavOpen(false);
+              }}
+            >
+              <BookOpen size={16} /> Study Hub
+            </button>
+            <button
+              className="mobile-nav-action"
+              onClick={() => {
+                openLibrary();
+                setMobileNavOpen(false);
+              }}
+            >
+              <Film size={16} /> AI Library
+            </button>
+            <button
+              className="mobile-nav-action"
+              onClick={() => {
+                openPractice(view === 'hero' ? 'chemistry' : view);
+                setMobileNavOpen(false);
+              }}
+            >
+              <Target size={16} /> Question Bank
+            </button>
+            <button
+              className="mobile-nav-action"
+              onClick={() => {
+                setQuizOpen(view === 'hero' ? 'all' : view);
+                setMobileNavOpen(false);
+              }}
+            >
+              <Sparkles size={16} /> Quiz Lab
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* LANDING FLOW: FIRST INTERACTIVE 3D MOTION → THEN ORGANIZED SUBJECTS */}
       {view === 'hero' && (

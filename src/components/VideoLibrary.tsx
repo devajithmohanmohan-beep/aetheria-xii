@@ -1066,8 +1066,14 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
 
                   <div className="player-controls-main">
                     <div className="pc-left">
+                      <button className="icon-btn" onClick={() => jumpToCue(Math.max(0, cueIdxRef.current - 1))} title="Previous scene" aria-label="Previous scene">
+                        <ChevronLeft size={16} />
+                      </button>
                       <button className="pc-play" onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
                         {playing ? <Pause size={16} /> : <Play size={16} />}
+                      </button>
+                      <button className="icon-btn" onClick={() => jumpToCue(Math.min(selected.cues.length - 1, cueIdxRef.current + 1))} title="Next scene" aria-label="Next scene">
+                        <ChevronRight size={16} />
                       </button>
                       <button className="icon-btn" onClick={restart} title="Restart lesson">
                         <RotateCcw size={14} />
@@ -1113,10 +1119,11 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
                         title="Playback speed"
                         aria-label="Playback speed"
                       >
-                        <option value={0.85}>0.85× slow</option>
+                        <option value={0.75}>0.75× slow</option>
                         <option value={1}>1× normal</option>
-                        <option value={1.15}>1.15×</option>
-                        <option value={1.3}>1.3×</option>
+                        <option value={1.25}>1.25×</option>
+                        <option value={1.5}>1.5×</option>
+                        <option value={2}>2×</option>
                       </select>
                       <span className="pc-chip muted">
                         Part {cueIdx + 1}/{selected.cues.length}

@@ -28,6 +28,8 @@ export function parseHash(hash: string): HubRoute {
     return { name: 'practice', subject: parts[1] as SubjectId };
   }
   if (parts[0] === 'chapter' && parts[1]) {
+    // Sanitise the chapter id so crafted URLs cannot inject unexpected values.
+    if (!/^[a-z0-9-]+$/i.test(parts[1])) return { name: 'home' };
     const tab = parts[2] && TABS.includes(parts[2] as HubTab) ? (parts[2] as HubTab) : 'notes';
     return { name: 'chapter', chapterId: parts[1], tab };
   }
