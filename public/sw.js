@@ -1,5 +1,5 @@
 /* AETHERIA XII — minimal offline service worker */
-const CACHE = 'aetheria-xii-v2';
+const CACHE = 'aetheria-xii-v3';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
