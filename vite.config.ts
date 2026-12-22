@@ -8,6 +8,8 @@ export default defineConfig({
     port: 5173,
   },
   build: {
+    sourcemap: false,
+    minify: 'esbuild',
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {

@@ -16,7 +16,6 @@ const ChapterPage = lazy(() => import('./components/ChapterPage').then((m) => ({
 const PracticePage = lazy(() => import('./components/PracticePage').then((m) => ({ default: m.PracticePage })));
 const QuestionPapersPage = lazy(() => import('./components/QuestionPapersPage').then((m) => ({ default: m.QuestionPapersPage })));
 const ContentSearch = lazy(() => import('./components/ContentSearch').then((m) => ({ default: m.ContentSearch })));
-const BackupRestore = lazy(() => import('./components/BackupRestore').then((m) => ({ default: m.BackupRestore })));
 const MasteryDashboard = lazy(() => import('./components/MasteryDashboard').then((m) => ({ default: m.MasteryDashboard })));
 
 import { goHome, navigateHash, openChapter, openHub, openPapers, openPractice, useHashRoute } from './lib/route';
@@ -292,9 +291,6 @@ export default function App() {
             <Search size={14} />
             Search
           </button>
-          <Suspense fallback={null}>
-            <BackupRestore />
-          </Suspense>
           <button className="quiz-trigger" onClick={() => setQuizOpen(view === 'hero' ? 'all' : view)}>
             <Sparkles size={14} />
             Quiz Lab
