@@ -490,7 +490,9 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
                 <button onClick={() => setPdfView(null)} aria-label="Close PDF viewer"><X size={16} /></button>
               </div>
             </div>
-            <iframe className="pq-pdf-frame" src={pdfView.url} title={pdfView.title} />
+            <object className="pq-pdf-frame" data={pdfView.url} type="application/pdf" title={pdfView.title}>
+              <p>PDF preview is not available in this browser. Use Open in new tab or Download.</p>
+            </object>
           </div>
         </div>
       )}
