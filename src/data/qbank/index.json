@@ -1,0 +1,551 @@
+{
+  "generatedBy": "scripts/generate-qbank.ts",
+  "version": 1,
+  "targets": {
+    "perSubject": 1000,
+    "total": 4000
+  },
+  "totals": {
+    "chemistry": 1000,
+    "physics": 1000,
+    "biology": 1000,
+    "mathematics": 1000
+  },
+  "total": 4000,
+  "chapters": [
+    {
+      "id": "chm-1",
+      "title": "Solutions",
+      "subject": "chemistry",
+      "order": 1,
+      "count": 100,
+      "shard": "chemistry/chm-1.json",
+      "topics": [
+        "Molarity",
+        "Molality",
+        "Mole fraction",
+        "Raoult’s law"
+      ]
+    },
+    {
+      "id": "chm-2",
+      "title": "Electrochemistry",
+      "subject": "chemistry",
+      "order": 2,
+      "count": 100,
+      "shard": "chemistry/chm-2.json",
+      "topics": [
+        "Cell potential",
+        "Nernst equation",
+        "Equilibrium constant from EMF",
+        "Gibbs energy and EMF",
+        "Faraday’s laws of electrolysis"
+      ]
+    },
+    {
+      "id": "chm-3",
+      "title": "Chemical Kinetics",
+      "subject": "chemistry",
+      "order": 3,
+      "count": 100,
+      "shard": "chemistry/chm-3.json",
+      "topics": [
+        "First order half-life",
+        "First order integrated rate law",
+        "Zero order kinetics",
+        "Second order half-life"
+      ]
+    },
+    {
+      "id": "chm-4",
+      "title": "d- and f-Block Elements",
+      "subject": "chemistry",
+      "order": 4,
+      "count": 100,
+      "shard": "chemistry/chm-4.json",
+      "topics": [
+        "d-block",
+        "f-block",
+        "d-block compounds",
+        "Magnetic moment",
+        "Oxidation states"
+      ]
+    },
+    {
+      "id": "chm-5",
+      "title": "Coordination Compounds",
+      "subject": "chemistry",
+      "order": 5,
+      "count": 100,
+      "shard": "chemistry/chm-5.json",
+      "topics": [
+        "Coordination compounds",
+        "Oxidation state in complexes",
+        "Magnetic moment of complexes"
+      ]
+    },
+    {
+      "id": "chm-6",
+      "title": "Haloalkanes & Haloarenes",
+      "subject": "chemistry",
+      "order": 6,
+      "count": 100,
+      "shard": "chemistry/chm-6.json",
+      "topics": [
+        "Haloalkanes",
+        "Haloarenes",
+        "Environmental effects"
+      ]
+    },
+    {
+      "id": "chm-7",
+      "title": "Alcohols, Phenols & Ethers",
+      "subject": "chemistry",
+      "order": 7,
+      "count": 100,
+      "shard": "chemistry/chm-7.json",
+      "topics": [
+        "Alcohols",
+        "Phenols",
+        "Ethers"
+      ]
+    },
+    {
+      "id": "chm-8",
+      "title": "Aldehydes, Ketones & Carboxylic Acids",
+      "subject": "chemistry",
+      "order": 8,
+      "count": 100,
+      "shard": "chemistry/chm-8.json",
+      "topics": [
+        "Aldehydes and ketones",
+        "Carboxylic acids"
+      ]
+    },
+    {
+      "id": "chm-9",
+      "title": "Organic Compounds Containing Nitrogen",
+      "subject": "chemistry",
+      "order": 9,
+      "count": 100,
+      "shard": "chemistry/chm-9.json",
+      "topics": [
+        "Amines",
+        "Diazonium salts"
+      ]
+    },
+    {
+      "id": "chm-10",
+      "title": "Biomolecules",
+      "subject": "chemistry",
+      "order": 10,
+      "count": 100,
+      "shard": "chemistry/chm-10.json",
+      "topics": [
+        "Biomolecules"
+      ]
+    },
+    {
+      "id": "phy-1",
+      "title": "Electrostatics",
+      "subject": "physics",
+      "order": 1,
+      "count": 112,
+      "shard": "physics/phy-1.json",
+      "topics": [
+        "Coulomb’s law",
+        "Electric field",
+        "Electric potential",
+        "Parallel-plate capacitor",
+        "Energy stored in a capacitor",
+        "Charge on a capacitor"
+      ]
+    },
+    {
+      "id": "phy-2",
+      "title": "Current Electricity",
+      "subject": "physics",
+      "order": 2,
+      "count": 111,
+      "shard": "physics/phy-2.json",
+      "topics": [
+        "Ohm’s law",
+        "Electric power"
+      ]
+    },
+    {
+      "id": "phy-3",
+      "title": "Magnetic Effects of Current & Magnetism",
+      "subject": "physics",
+      "order": 3,
+      "count": 111,
+      "shard": "physics/phy-3.json",
+      "topics": [
+        "Force on a moving charge",
+        "Force on a current-carrying wire",
+        "Magnetic field of a straight wire",
+        "Magnetic field at the centre of a loop"
+      ]
+    },
+    {
+      "id": "phy-4",
+      "title": "Electromagnetic Induction & Alternating Currents",
+      "subject": "physics",
+      "order": 4,
+      "count": 111,
+      "shard": "physics/phy-4.json",
+      "topics": [
+        "Faraday’s law",
+        "Motional EMF",
+        "Energy stored in an inductor",
+        "RMS values",
+        "Angular frequency"
+      ]
+    },
+    {
+      "id": "phy-5",
+      "title": "Electromagnetic Waves",
+      "subject": "physics",
+      "order": 5,
+      "count": 111,
+      "shard": "physics/phy-5.json",
+      "topics": [
+        "Maxwell’s theory",
+        "EM waves",
+        "Electromagnetic spectrum",
+        "Atmosphere",
+        "Communication context",
+        "Wave relation",
+        "Field ratio"
+      ]
+    },
+    {
+      "id": "phy-6",
+      "title": "Optics (Ray & Wave Optics)",
+      "subject": "physics",
+      "order": 6,
+      "count": 111,
+      "shard": "physics/phy-6.json",
+      "topics": [
+        "Mirror formula",
+        "Magnification (mirror)",
+        "Lens formula",
+        "Lens power",
+        "Combination of lenses",
+        "Critical angle",
+        "Brewster’s law",
+        "Young’s double slit"
+      ]
+    },
+    {
+      "id": "phy-7",
+      "title": "Dual Nature of Radiation & Matter",
+      "subject": "physics",
+      "order": 7,
+      "count": 111,
+      "shard": "physics/phy-7.json",
+      "topics": [
+        "Photon energy",
+        "Photoelectric equation",
+        "Stopping potential",
+        "Threshold wavelength",
+        "De Broglie wavelength (electron)",
+        "De Broglie wavelength (particle)",
+        "Dual nature concepts",
+        "Number of photons"
+      ]
+    },
+    {
+      "id": "phy-8",
+      "title": "Atoms & Nuclei",
+      "subject": "physics",
+      "order": 8,
+      "count": 111,
+      "shard": "physics/phy-8.json",
+      "topics": [
+        "Bohr energy levels",
+        "Hydrogen spectral lines",
+        "Number of spectral lines",
+        "Radioactive decay",
+        "Nuclear radius",
+        "Mass defect and binding energy",
+        "Atoms and nuclei concepts",
+        "Radioactive decay law",
+        "Activity",
+        "Bohr orbit radius"
+      ]
+    },
+    {
+      "id": "phy-9",
+      "title": "Electronic Devices",
+      "subject": "physics",
+      "order": 9,
+      "count": 111,
+      "shard": "physics/phy-9.json",
+      "topics": [
+        "Semiconductors",
+        "p-n junction",
+        "Rectifiers",
+        "Optoelectronic devices",
+        "Transistors",
+        "Logic gates"
+      ]
+    },
+    {
+      "id": "bio-1",
+      "title": "Reproduction",
+      "subject": "biology",
+      "order": 1,
+      "count": 200,
+      "shard": "biology/bio-1.json",
+      "topics": [
+        "Microsporogenesis",
+        "Spermatogenesis",
+        "Male gametophyte",
+        "Megasporogenesis",
+        "Ploidy",
+        "Mitosis",
+        "Meiosis",
+        "Menstrual cycle",
+        "Gestation",
+        "Oogenesis",
+        "Double fertilisation",
+        "Sexual reproduction in flowering plants",
+        "Human reproduction"
+      ]
+    },
+    {
+      "id": "bio-2",
+      "title": "Genetics & Evolution",
+      "subject": "biology",
+      "order": 2,
+      "count": 200,
+      "shard": "biology/bio-2.json",
+      "topics": [
+        "Monohybrid cross",
+        "Dihybrid cross",
+        "Gamete types",
+        "Genetic code",
+        "Base pairing",
+        "Hardy–Weinberg",
+        "Hardy–Weinberg (population)",
+        "Mendelian genetics",
+        "Inheritance patterns",
+        "Chromosomal genetics",
+        "Mutation",
+        "Chromosomal disorders",
+        "Sex determination and inheritance"
+      ]
+    },
+    {
+      "id": "bio-3",
+      "title": "Biology & Human Welfare",
+      "subject": "biology",
+      "order": 3,
+      "count": 200,
+      "shard": "biology/bio-3.json",
+      "topics": [
+        "Human diseases",
+        "Immunity",
+        "Drug abuse",
+        "Microbes in food",
+        "Microbes in industry",
+        "Microbes as biocontrol agents",
+        "Microbes as biofertilisers"
+      ]
+    },
+    {
+      "id": "bio-4",
+      "title": "Biotechnology & Its Applications",
+      "subject": "biology",
+      "order": 4,
+      "count": 200,
+      "shard": "biology/bio-4.json",
+      "topics": [
+        "Polymerase chain reaction",
+        "DNA length",
+        "Genetic code",
+        "Protein synthesis",
+        "Restriction digestion",
+        "Recombinant DNA technology",
+        "Tools of recombinant DNA technology",
+        "Cloning vectors",
+        "Host cells",
+        "Biotechnology processes",
+        "Applications of biotechnology"
+      ]
+    },
+    {
+      "id": "bio-5",
+      "title": "Ecology & Environment",
+      "subject": "biology",
+      "order": 5,
+      "count": 200,
+      "shard": "biology/bio-5.json",
+      "topics": [
+        "Population growth",
+        "Energy flow",
+        "Population density",
+        "Capture–recapture",
+        "Ecosystem productivity",
+        "Community ecology",
+        "Population ecology",
+        "Population structure",
+        "Ecosystems",
+        "Decomposition",
+        "Biodiversity and conservation",
+        "Environmental issues"
+      ]
+    },
+    {
+      "id": "mth-1",
+      "title": "Relations & Functions",
+      "subject": "mathematics",
+      "order": 1,
+      "count": 112,
+      "shard": "mathematics/mth-1.json",
+      "topics": [
+        "Relations",
+        "Functions",
+        "Inverse functions",
+        "Composition",
+        "Binary operations",
+        "One-one functions",
+        "Types of functions",
+        "Equivalence relations"
+      ]
+    },
+    {
+      "id": "mth-2",
+      "title": "Inverse Trigonometric Functions",
+      "subject": "mathematics",
+      "order": 2,
+      "count": 111,
+      "shard": "mathematics/mth-2.json",
+      "topics": [
+        "Principal values",
+        "Composed inverse functions",
+        "Derivatives",
+        "Identities",
+        "Double-angle forms",
+        "Principal value (numeric)",
+        "Addition formulae",
+        "Domains",
+        "Inverse trigonometric values"
+      ]
+    },
+    {
+      "id": "mth-3",
+      "title": "Matrices & Determinants",
+      "subject": "mathematics",
+      "order": 3,
+      "count": 111,
+      "shard": "mathematics/mth-3.json",
+      "topics": [
+        "Determinants",
+        "Inverse of a matrix",
+        "Matrix multiplication"
+      ]
+    },
+    {
+      "id": "mth-4",
+      "title": "Continuity, Differentiability & Applications",
+      "subject": "mathematics",
+      "order": 4,
+      "count": 111,
+      "shard": "mathematics/mth-4.json",
+      "topics": [
+        "Derivatives",
+        "Maxima and minima",
+        "Increasing functions",
+        "Chain rule"
+      ]
+    },
+    {
+      "id": "mth-5",
+      "title": "Integrals & Applications",
+      "subject": "mathematics",
+      "order": 5,
+      "count": 111,
+      "shard": "mathematics/mth-5.json",
+      "topics": [
+        "Definite integrals",
+        "Standard definite integrals",
+        "Area under a curve",
+        "Average value",
+        "Indefinite integrals",
+        "Riemann sums",
+        "Area between curves"
+      ]
+    },
+    {
+      "id": "mth-6",
+      "title": "Differential Equations",
+      "subject": "mathematics",
+      "order": 6,
+      "count": 111,
+      "shard": "mathematics/mth-6.json",
+      "topics": [
+        "Order and degree",
+        "Variable separable",
+        "Exponential growth",
+        "Particular solutions",
+        "Integrating factor",
+        "Forming differential equations",
+        "Separation of variables",
+        "Homogeneous equations",
+        "Exponential decay",
+        "Half-life from rate constant"
+      ]
+    },
+    {
+      "id": "mth-7",
+      "title": "Probability & Bayes’ Theorem",
+      "subject": "mathematics",
+      "order": 7,
+      "count": 111,
+      "shard": "mathematics/mth-7.json",
+      "topics": [
+        "Independent events",
+        "Addition rule",
+        "Binomial distribution",
+        "At least one success"
+      ]
+    },
+    {
+      "id": "mth-8",
+      "title": "Vectors, 3D Geometry & Area",
+      "subject": "mathematics",
+      "order": 8,
+      "count": 111,
+      "shard": "mathematics/mth-8.json",
+      "topics": [
+        "Dot product",
+        "Cross product",
+        "Angle between vectors",
+        "Projection",
+        "Scalar triple product"
+      ]
+    },
+    {
+      "id": "mth-9",
+      "title": "Application of Calculus, Regression & LPP",
+      "subject": "mathematics",
+      "order": 9,
+      "count": 111,
+      "shard": "mathematics/mth-9.json",
+      "topics": [
+        "Linear regression",
+        "Correlation",
+        "Marginal cost",
+        "Revenue and profit",
+        "Related rates",
+        "Linear programming",
+        "Tangent and normal",
+        "Revenue maximisation",
+        "Profit maximisation",
+        "Rate of change"
+      ]
+    }
+  ]
+}

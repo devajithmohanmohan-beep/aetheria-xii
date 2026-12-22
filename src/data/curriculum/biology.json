@@ -1,0 +1,1984 @@
+[
+  {
+    "id": "bio-1",
+    "subject": "biology",
+    "chapterTitle": "Reproduction",
+    "order": 1,
+    "branch": "Plant & Human Reproduction",
+    "iscUnitId": "bio-1",
+    "pilot": true,
+    "videoSpec": {
+      "stylePreset": "single-studio-dark-slate",
+      "cameraPreset": "locked-front-board",
+      "accent": "#34d399",
+      "voice": {
+        "id": "SOFT_FEMALE",
+        "engine": "Microsoft Edge neural TTS (edge-tts)",
+        "voiceName": "en-IN-NeerjaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "pacing": "About 135–145 words per minute, warm and unhurried. Short sentence groups with a calm breath between them.",
+        "delivery": [
+          "Softer, natural female voice across the whole runtime of every chapter video. No voice change between segments.",
+          "Calm articulation. Pronounce scientific terms, equations and biological names clearly and slowly.",
+          "Keep the tone encouraging and relaxed. No hype, no dramatic advertising style.",
+          "Pause briefly (1.5 s) before revealing a quiz answer, and (2.5 s) before a numerical answer.",
+          "Avoid harsh sibilance: keep the rate slightly slow and the pitch slightly low."
+        ]
+      },
+      "background": "md",
+      "totalSeconds": 846,
+      "runtime": "14:06",
+      "segments": [
+        {
+          "index": 1,
+          "kind": "intro",
+          "arcBeat": "hook",
+          "title": "Intro & Hook",
+          "narration": "Welcome to this AETHERIA lesson on Reproduction. Flowering plant reproduction, embryo sac, double fertilisation, human reproduction and reproductive health. One pollen grain carries two male gametes. One fertilises the egg, the other feeds the seed. This is double fertilisation, unique to flowering plants. This chapter is Unit 1 of ISC Class XII Biology and carries ~16 marks. In this lesson, we will build the core concepts, walk through the pollen germination in sucrose solution and T.S. of anther experiment, and finish with a short quiz. Keep a pen and paper ready. Let us begin calmly.",
+          "estSeconds": 42,
+          "duration": "0:42",
+          "equations": [],
+          "highlightCues": [
+            "Aria waves beside the chapter title card. Accent ring glows in the subject colour. Show the ISC unit number and marks chip.",
+            "Buddy: This chapter is Unit 01 of ISC Biology and carries ~16 marks. Notes, lab, quiz and this script are linked below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: INTRO / HOOK — This chapter is Unit 01 of ISC Biology and carries ~16 marks. Notes, lab, quiz and this script are linked below.]"
+        },
+        {
+          "index": 2,
+          "kind": "concept",
+          "arcBeat": "law",
+          "title": "Flower structure and microsporogenesis (male gametophyte)",
+          "narration": "First, Flower structure and microsporogenesis (male gametophyte). A typical angiosperm flower has four whorls: calyx (sepals), corolla (petals), androecium (stamens) and gynoecium (carpels). The stamen has a filament and a terminal two-lobed anther with four microsporangia (pollen sacs). A microsporangium wall has four layers: epidermis, endothecium, middle layers and tapetum. The tapetum is the innermost layer; it nourishes the developing pollen and contributes sporopollenin to the pollen wall. Microspore mother cells (2n) in the pollen sac undergo meiosis to form microspore tetrads (n). Each microspore develops into a pollen grain with a two-layered wall: the outer exine (sporopollenin, resistant to chemicals) and inner intine (cellulose and pectin), with a germ pore. At maturity, about 60% of angiosperm pollen grains are shed at the 2-celled stage (a large vegetative cell and a small generative cell); the rest are shed at the 3-celled stage after the generative cell divides. Pollen grains of many species cause allergies (for example Parthenium, Amaranthus); pollen tablets are used as food supplements and pollen banks store pollen in liquid nitrogen.",
+          "estSeconds": 77,
+          "duration": "1:17",
+          "equations": [
+            {
+              "label": "Labeled diagram: 7-celled, 8-nucleate embryo sac",
+              "expr": "Def: Micropyle: the entry point of the pollen tube; filiform apparatus guides it."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Flower structure and microsporogenesis (male gametophyte)\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Sporopollenin — A tough polymer in the exine of pollen grains; the most resistant organic material known. Labeled diagram: 7-celled, 8-nucleate embryo sac: Micropylar end (top):…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Sporopollenin — A tough polymer in the exine of pollen grains; the most resistant organic material known. Labeled diagram: 7-celled, 8-nucleate embryo sac: Micropylar end (top):…]"
+        },
+        {
+          "index": 3,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Megasporogenesis and the embryo sac (female gametophyte)",
+          "narration": "Next, Megasporogenesis and the embryo sac (female gametophyte). The ovule has a stalk (funicle), a basal hilum, protective integuments enclosing the nucellus, and a small opening called the micropyle. The region where the micropyle and funicle meet the ovule body is the chalaza. One megaspore mother cell (2n) in the nucellus undergoes meiosis to form four megaspores (n). Usually only one megaspore remains functional; the other three degenerate. The functional megaspore divides three times by mitosis to form an 8-nucleate, 7-celled embryo sac: one egg cell and two synergids at the micropylar end (the egg apparatus), three antipodal cells at the chalazal end, and a large central cell with two polar nuclei. The synergids have a special thickening at the micropylar tip called the filiform apparatus. It guides the pollen tube into the embryo sac. In a mature ovule, the egg apparatus lies close to the micropyle, the antipodals lie at the chalaza, and the polar nuclei lie in the central cell. This arrangement is the standard diagram for ISC.",
+          "estSeconds": 76,
+          "duration": "1:16",
+          "equations": [
+            {
+              "label": "Labeled diagram: T.S. of an anther (four layers)",
+              "expr": "Def: Four microsporangia per anther; two per lobe."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Megasporogenesis and the embryo sac (female gametophyte)\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Embryo sac — The female gametophyte of angiosperms, with 8 nuclei and 7 cells at maturity."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Embryo sac — The female gametophyte of angiosperms, with 8 nuclei and 7 cells at maturity.]"
+        },
+        {
+          "index": 4,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Pollination, double fertilisation and seed development",
+          "narration": "Next, Pollination, double fertilisation and seed development. Autogamy is pollination within the same flower; geitonogamy is between flowers of the same plant; xenogamy is between flowers of different plants. Xenogamy brings genetically different pollen and is the only type that requires a pollinating agent. Pollinating agents: abiotic (wind – anemophily, water – hydrophily) and biotic (animals – entomophily, including bees, butterflies and birds). Wind-pollinated flowers have small, dull, light pollen and feathery stigmas; water-pollinated plants include Vallisneria and Zostera. After compatible pollination, the pollen tube grows through the style and enters the ovule through the micropyle (porogamy). The pollen tube discharges two male gametes into the synergid. Double fertilisation: one male gamete fuses with the egg cell (syngamy) to form a diploid zygote (2n); the second male gamete fuses with the two polar nuclei (triple fusion) to form the triploid primary endosperm nucleus (3n). Post-fertilisation: the zygote develops into the embryo; the primary endosperm nucleus becomes the endosperm, which nourishes the embryo; the ovule becomes the seed and the ovary becomes the fruit. Parthenocarpy is fruit development without fertilisation (for example banana).",
+          "estSeconds": 81,
+          "duration": "1:21",
+          "equations": [
+            {
+              "label": "Ploidy summary for ISC",
+              "expr": "Def: Nucellus 2n; integuments 2n; endosperm 3n; embryo 2n."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Pollination, double fertilisation and seed development\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Double fertilisation — The occurrence of syngamy and triple fusion in the same embryo sac."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Double fertilisation — The occurrence of syngamy and triple fusion in the same embryo sac.]"
+        },
+        {
+          "index": 5,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Human reproduction and reproductive health",
+          "narration": "Finally, Human reproduction and reproductive health. Testis: seminiferous tubules contain spermatogonia, Sertoli cells (nourish germ cells) and Leydig cells (secrete testosterone). Spermatogenesis from a spermatogonium gives four sperm after meiosis. A sperm has head (nucleus + acrosome), neck, middle piece (mitochondria) and tail. Ovary: the primary oocyte completes meiosis I just before ovulation to form a secondary oocyte and a first polar body. The menstrual cycle is 28 days: follicular phase, ovulation on about day 14 triggered by an LH surge, and luteal phase with the corpus luteum secreting progesterone. Fertilisation occurs in the ampullary–isthmic junction of the fallopian tube. The zygote divides by cleavage to form a morula and then a blastocyst. Implantation occurs when the trophoblast invades the endometrium; the inner cell mass differentiates into the embryo. The placenta provides nutrition, respiration, excretion, endocrine function (hCG, hPL, progesterone, estrogens) and immunity. Gestation is about 9 months. Parturition is triggered by signals from the mature fetus and placenta, and oxytocin causes strong uterine contractions. Colostrum, the first milk, is rich in IgA antibodies. Reproductive health: family planning methods include physical barriers (condoms), IUDs (CuT), hormonal pills, surgical sterilisation (vasectomy, tubal ligation). ART includes IVF, ZIFT, GIFT and ICSI. Sexually transmitted infections (gonorrhoea, syphilis, chlamydiasis, genital herpes, HIV) need early diagnosis. Amniocentesis is for prenatal diagnosis; it is illegal in India for sex determination.",
+          "estSeconds": 100,
+          "duration": "1:40",
+          "equations": [
+            {
+              "label": "Terminology to write correctly",
+              "expr": "Def: Colostrum: first milk rich in IgA antibodies."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Human reproduction and reproductive health\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Parthenocarpy — Development of fruit without fertilisation, giving seedless fruit."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Parthenocarpy — Development of fruit without fertilisation, giving seedless fruit.]"
+        },
+        {
+          "index": 6,
+          "kind": "lab",
+          "arcBeat": "lab",
+          "title": "Virtual lab: pollen germination in sucrose solution and T.S. of anther",
+          "narration": "Now, let us step into the virtual lab. Virtual lab: pollen germination in sucrose solution and T.S. of anther. Our objective is simple. Observe the structure of a T.S. of anther under a virtual microscope and check pollen germination in sucrose solution. You will need Virtual compound microscope; Virtual permanent slide of T.S. of a mature anther; Hibiscus pollen grains; Sucrose solutions (5%, 10%, 15%) with a pinch of boric acid; Cavity slide, coverslip and dropper; Safranin stain and wash bottle. Follow these steps. Step 1. Mount the T.S. of anther on the virtual stage and focus first at low power, then at high power. Step 2. Identify the four layers of the anther wall and the pollen sacs. Count the layers and locate the tapetum. Step 3. Place a drop of 10% sucrose solution with a pinch of boric acid on a cavity slide. Dust Hibiscus pollen grains on it, cover, and leave for 15 minutes. Step 4. Observe under the virtual microscope: pollen grains germinate with pollen tubes growing through the germ pore. Step 5. Repeat with 5% and 15% sucrose and compare the germination percentage. Now look at the expected observations. Number of layers in anther wall: Four: epidermis, endothecium, middle layers, tapetum. Number of microsporangia: Four, two in each lobe. Pollen grains in 10% sucrose: High germination; pollen tubes emerge from the germ pore. Pollen grains in 5% sucrose: Low germination. Pollen grains in 15% sucrose: Germination lower than at 10%; tubes may burst at very high concentration. The key formulas are Microsporogenesis: 1 microspore mother cell (2n) → 4 microspores (n). Female gametophyte: 1 megaspore (n) → 3 mitoses → 8 nuclei, 7 cells. Double fertilisation: Egg (n) + male gamete (n) → zygote (2n); 2 polar nuclei (n + n) + male gamete (n) → PEN (3n). Watch for these error sources. Air bubbles under the coverslip mistaken for pollen grains. Sucrose concentration too high, causing pollen tubes to burst. Pollen grains collected from old dried flowers fail to germinate. Slide focused at the wrong plane, blurring the anther layers. Safety first. Handle glass slides and coverslips by the edges. Wear gloves when staining; safranin stains skin and clothes. Wash the slides and dispose of them in the marked container; do not leave broken glass on the bench. Before you move on, answer this viva question. Why is 10% sucrose used for pollen germination? It gives the right osmotic concentration and an energy source for the growing pollen tube. Very low sucrose gives poor germination; too high sucrose causes the tube to burst. What is the function of the tapetum? It nourishes the developing microspores and contributes sporopollenin to the exine. It also releases the enzyme callase to separate microspores from tetrads.",
+          "estSeconds": 204,
+          "duration": "3:24",
+          "equations": [
+            {
+              "label": "Microsporogenesis",
+              "expr": "1 microspore mother cell (2n) → 4 microspores (n)"
+            },
+            {
+              "label": "Female gametophyte",
+              "expr": "1 megaspore (n) → 3 mitoses → 8 nuclei, 7 cells"
+            },
+            {
+              "label": "Double fertilisation",
+              "expr": "Egg (n) + male gamete (n) → zygote (2n); 2 polar nuclei (n + n) + male gamete (n) → PEN (3n)"
+            }
+          ],
+          "highlightCues": [
+            "Virtual lab bench view with the apparatus. Safety strip at the top of the screen. Buddy highlights the first expected observation and the viva question.",
+            "Buddy: Safety: Handle glass slides and coverslips by the edges. Expected: Number of layers in anther wall → Four: epidermis, endothecium, middle layers, tapetum. Viva: Why is 10% sucrose used for…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: SUBJECT LAB — Safety: Handle glass slides and coverslips by the edges. Expected: Number of layers in anther wall → Four: epidermis, endothecium, middle layers, tapetum. Viva: Why is 10% sucrose used for…]"
+        },
+        {
+          "index": 7,
+          "kind": "quiz",
+          "arcBeat": "example",
+          "title": "Separate Quiz — MCQ and Drills",
+          "narration": "It is quiz time. I will read each question, then pause, so you can think of your answer before I reveal it. Question 1. The mature embryo sac of a typical angiosperm has: A. 8 cells and 8 nuclei. B. 7 cells and 8 nuclei. C. 7 cells and 7 nuclei. D. 8 cells and 7 nuclei. [PAUSE 1.5s] The correct answer is option B: 7 cells and 8 nuclei. The 8 nuclei are arranged in 7 cells: 3 antipodals, 2 synergids, 1 egg cell, and 1 central cell with 2 polar nuclei. So there are 7 cells and 8 nuclei. Question 2. The primary endosperm nucleus is formed by the fusion of: A. One male gamete with the egg cell. B. Two male gametes with the egg cell. C. One male gamete with two polar nuclei. D. Two polar nuclei only. [PAUSE 1.5s] The correct answer is option C: One male gamete with two polar nuclei. Triple fusion is the fusion of one male gamete with the two polar nuclei of the central cell. It produces the triploid primary endosperm nucleus (3n). Question 3. The innermost layer of the anther wall that nourishes the developing pollen is: A. Epidermis. B. Endothecium. C. Middle layers. D. Tapetum. [PAUSE 1.5s] The correct answer is option D: Tapetum. The tapetum is the innermost layer. It nourishes microspores and supplies sporopollenin to the exine. Question 4. Fertilisation in humans normally occurs in the: A. Uterus. B. Ampullary–isthmic junction of the fallopian tube. C. Ovary. D. Cervix. [PAUSE 1.5s] The correct answer is option B: Ampullary–isthmic junction of the fallopian tube. The sperm meets the ovum at the ampullary–isthmic junction. The zygote then travels to the uterus for implantation. Now for the short answer and numerical drills. Practice question 1. State the ploidy of (a) antipodal cell, (b) primary endosperm nucleus, (c) zygote, (d) nucellus. [PAUSE 2.5s] Answer: (a) n (haploid), (b) 3n (triploid), (c) 2n (diploid), (d) 2n (diploid).. Practice question 2. Why is the LH surge important in the menstrual cycle? [PAUSE 2.5s] Answer: A rapid rise in LH around day 14 triggers the rupture of the mature Graafian follicle and release of the secondary oocyte (ovulation). It also converts the ruptured follicle into the corpus luteum.. Practice question 3. List any three functions of the placenta. [PAUSE 2.5s] Answer: (1) Supplies oxygen and nutrients to the fetus and removes CO₂ and metabolic wastes. (2) Secretes hormones such as hCG, hPL, progesterone and estrogens. (3) Provides passive immunity to the fetus through antibodies. (It also acts as an endocrine gland and a barrier.). Count your score. If you scored below eighty percent, use the Retry Weak Topics filter on the chapter page and revise the matching notes.",
+          "estSeconds": 210,
+          "duration": "3:30",
+          "equations": [
+            {
+              "label": "Microsporogenesis",
+              "expr": "1 microspore mother cell (2n) → 4 microspores (n)"
+            },
+            {
+              "label": "Female gametophyte",
+              "expr": "1 megaspore (n) → 3 mitoses → 8 nuclei, 7 cells"
+            }
+          ],
+          "highlightCues": [
+            "Quiz card with one question at a time. A soft countdown ring marks each pause. Buddy shows a short hint on a wrong answer and the accuracy summary at the end.",
+            "Buddy: Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Embryo sac, Double fertilisation, Anther structure, Human reproduction, Ploidy, Menstrual…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: QUIZ — Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Embryo sac, Double fertilisation, Anther structure, Human reproduction, Ploidy, Menstrual…]"
+        },
+        {
+          "index": 8,
+          "kind": "recap",
+          "arcBeat": "recap",
+          "title": "Recap & Exam Tips",
+          "narration": "Before you go, here is the quick recap. Anther and embryo sac structure. Pollination types and agents. Double fertilisation and seed development. Human reproduction and reproductive health. Keep these exam traps in mind. Do not label the central cell as 2 cells. It is one cell with two polar nuclei. Tapetum is the innermost layer of the anther wall, and it is the one that nourishes pollen. Endothecium helps in dehiscence. In the menstrual cycle, ovulation is triggered by the LH surge on about day 14. Estrogen peaks just before it. You can download the notes, the lab sheet and this full script from the chapter page. Rewatch any segment from the guide, then try the practice quiz once more. Study calmly, and good luck.",
+          "estSeconds": 56,
+          "duration": "0:56",
+          "equations": [],
+          "highlightCues": [
+            "Formula board shows the three key formulas. Buddy gives a small nod. End card lists the download buttons and the Retry Weak Topics button.",
+            "Buddy: Revise: Anther and embryo sac structure, Pollination types and agents, Double fertilisation and seed development, Human reproduction and reproductive health. Exam traps to avoid: Do not label the central cell as 2 cells. It is one cell with two polar nuclei. Download the notes and this script below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: RECAP — Revise: Anther and embryo sac structure, Pollination types and agents, Double fertilisation and seed development, Human reproduction and reproductive health. Exam traps to avoid: Do not label the central cell as 2 cells. It is one cell with two polar nuclei. Download the notes and this script below.]"
+        }
+      ]
+    },
+    "labSpec": {
+      "title": "Virtual lab: pollen germination in sucrose solution and T.S. of anther",
+      "objective": "Observe the structure of a T.S. of anther under a virtual microscope and check pollen germination in sucrose solution.",
+      "interactive": true,
+      "pilotComponent": "Virtual microscopy of pollen grains",
+      "apparatus": [
+        "Virtual compound microscope",
+        "Virtual permanent slide of T.S. of a mature anther",
+        "Hibiscus pollen grains",
+        "Sucrose solutions (5%, 10%, 15%) with a pinch of boric acid",
+        "Cavity slide, coverslip and dropper",
+        "Safranin stain and wash bottle"
+      ],
+      "variables": [
+        {
+          "name": "Total magnification",
+          "unit": "×",
+          "control": "slider"
+        },
+        {
+          "name": "Fine focus knob",
+          "unit": "%",
+          "control": "slider"
+        },
+        {
+          "name": "Stain",
+          "unit": "acetocarmine / iodine / methylene blue",
+          "control": "choice"
+        },
+        {
+          "name": "Diagram labels",
+          "unit": "on / off",
+          "control": "toggle"
+        }
+      ],
+      "expectedResult": [
+        "Number of layers in anther wall: Four: epidermis, endothecium, middle layers, tapetum",
+        "Number of microsporangia: Four, two in each lobe",
+        "Pollen grains in 10% sucrose: High germination; pollen tubes emerge from the germ pore",
+        "Pollen grains in 5% sucrose: Low germination",
+        "Pollen grains in 15% sucrose: Germination lower than at 10%; tubes may burst at very high concentration"
+      ],
+      "formulas": [
+        {
+          "label": "Microsporogenesis",
+          "expr": "1 microspore mother cell (2n) → 4 microspores (n)"
+        },
+        {
+          "label": "Female gametophyte",
+          "expr": "1 megaspore (n) → 3 mitoses → 8 nuclei, 7 cells"
+        },
+        {
+          "label": "Double fertilisation",
+          "expr": "Egg (n) + male gamete (n) → zygote (2n); 2 polar nuclei (n + n) + male gamete (n) → PEN (3n)"
+        }
+      ],
+      "errors": [
+        "Air bubbles under the coverslip mistaken for pollen grains",
+        "Sucrose concentration too high, causing pollen tubes to burst",
+        "Pollen grains collected from old dried flowers fail to germinate",
+        "Slide focused at the wrong plane, blurring the anther layers"
+      ],
+      "safety": [
+        "Handle glass slides and coverslips by the edges.",
+        "Wear gloves when staining; safranin stains skin and clothes.",
+        "Wash the slides and dispose of them in the marked container; do not leave broken glass on the bench."
+      ],
+      "vivaQuestions": [
+        {
+          "question": "Why is 10% sucrose used for pollen germination?",
+          "answer": "It gives the right osmotic concentration and an energy source for the growing pollen tube. Very low sucrose gives poor germination; too high sucrose causes the tube to burst."
+        },
+        {
+          "question": "What is the function of the tapetum?",
+          "answer": "It nourishes the developing microspores and contributes sporopollenin to the exine. It also releases the enzyme callase to separate microspores from tetrads."
+        }
+      ]
+    },
+    "quizSpec": {
+      "separateFromNotesAndLabs": true,
+      "timerSupported": true,
+      "persistence": "localStorage",
+      "weakTopicRetry": true,
+      "questions": [
+        {
+          "id": "bio1-m1",
+          "type": "mcq",
+          "topicTags": [
+            "Embryo sac"
+          ],
+          "prompt": "The mature embryo sac of a typical angiosperm has:",
+          "options": [
+            "8 cells and 8 nuclei",
+            "7 cells and 8 nuclei",
+            "7 cells and 7 nuclei",
+            "8 cells and 7 nuclei"
+          ],
+          "answerIndex": 1,
+          "answerText": "7 cells and 8 nuclei",
+          "hint": "Focus on “Embryo sac”. Re-read the matching note block before you pick an option.",
+          "solution": "The 8 nuclei are arranged in 7 cells: 3 antipodals, 2 synergids, 1 egg cell, and 1 central cell with 2 polar nuclei. So there are 7 cells and 8 nuclei."
+        },
+        {
+          "id": "bio1-m2",
+          "type": "mcq",
+          "topicTags": [
+            "Double fertilisation"
+          ],
+          "prompt": "The primary endosperm nucleus is formed by the fusion of:",
+          "options": [
+            "One male gamete with the egg cell",
+            "Two male gametes with the egg cell",
+            "One male gamete with two polar nuclei",
+            "Two polar nuclei only"
+          ],
+          "answerIndex": 2,
+          "answerText": "One male gamete with two polar nuclei",
+          "hint": "Focus on “Double fertilisation”. Re-read the matching note block before you pick an option.",
+          "solution": "Triple fusion is the fusion of one male gamete with the two polar nuclei of the central cell. It produces the triploid primary endosperm nucleus (3n)."
+        },
+        {
+          "id": "bio1-m3",
+          "type": "mcq",
+          "topicTags": [
+            "Anther structure"
+          ],
+          "prompt": "The innermost layer of the anther wall that nourishes the developing pollen is:",
+          "options": [
+            "Epidermis",
+            "Endothecium",
+            "Middle layers",
+            "Tapetum"
+          ],
+          "answerIndex": 3,
+          "answerText": "Tapetum",
+          "hint": "Focus on “Anther structure”. Re-read the matching note block before you pick an option.",
+          "solution": "The tapetum is the innermost layer. It nourishes microspores and supplies sporopollenin to the exine."
+        },
+        {
+          "id": "bio1-m4",
+          "type": "mcq",
+          "topicTags": [
+            "Human reproduction"
+          ],
+          "prompt": "Fertilisation in humans normally occurs in the:",
+          "options": [
+            "Uterus",
+            "Ampullary–isthmic junction of the fallopian tube",
+            "Ovary",
+            "Cervix"
+          ],
+          "answerIndex": 1,
+          "answerText": "Ampullary–isthmic junction of the fallopian tube",
+          "hint": "Focus on “Human reproduction”. Re-read the matching note block before you pick an option.",
+          "solution": "The sperm meets the ovum at the ampullary–isthmic junction. The zygote then travels to the uterus for implantation."
+        },
+        {
+          "id": "bio1-d1",
+          "type": "short",
+          "topicTags": [
+            "Ploidy"
+          ],
+          "prompt": "State the ploidy of (a) antipodal cell, (b) primary endosperm nucleus, (c) zygote, (d) nucellus.",
+          "answerText": "(a) n (haploid), (b) 3n (triploid), (c) 2n (diploid), (d) 2n (diploid).",
+          "hint": "Write the formula or definition for “Ploidy” first, then substitute values with units.",
+          "solution": "(a) n (haploid), (b) 3n (triploid), (c) 2n (diploid), (d) 2n (diploid)."
+        },
+        {
+          "id": "bio1-d2",
+          "type": "short",
+          "topicTags": [
+            "Menstrual cycle"
+          ],
+          "prompt": "Why is the LH surge important in the menstrual cycle?",
+          "answerText": "A rapid rise in LH around day 14 triggers the rupture of the mature Graafian follicle and release of the secondary oocyte (ovulation). It also converts the ruptured follicle into the corpus luteum.",
+          "hint": "Write the formula or definition for “Menstrual cycle” first, then substitute values with units.",
+          "solution": "A rapid rise in LH around day 14 triggers the rupture of the mature Graafian follicle and release of the secondary oocyte (ovulation). It also converts the ruptured follicle into the corpus luteum."
+        },
+        {
+          "id": "bio1-d3",
+          "type": "short",
+          "topicTags": [
+            "Human reproduction"
+          ],
+          "prompt": "List any three functions of the placenta.",
+          "answerText": "(1) Supplies oxygen and nutrients to the fetus and removes CO₂ and metabolic wastes. (2) Secretes hormones such as hCG, hPL, progesterone and estrogens. (3) Provides passive immunity to the fetus through antibodies. (It also acts as an endocrine gland and a barrier.)",
+          "hint": "Write the formula or definition for “Human reproduction” first, then substitute values with units.",
+          "solution": "(1) Supplies oxygen and nutrients to the fetus and removes CO₂ and metabolic wastes. (2) Secretes hormones such as hCG, hPL, progesterone and estrogens. (3) Provides passive immunity to the fetus through antibodies. (It also acts as an endocrine gland and a barrier.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio-2",
+    "subject": "biology",
+    "chapterTitle": "Genetics & Evolution",
+    "order": 2,
+    "branch": "Genetics & Evolution",
+    "iscUnitId": "bio-2",
+    "pilot": true,
+    "videoSpec": {
+      "stylePreset": "single-studio-dark-slate",
+      "cameraPreset": "locked-front-board",
+      "accent": "#34d399",
+      "voice": {
+        "id": "SOFT_FEMALE",
+        "engine": "Microsoft Edge neural TTS (edge-tts)",
+        "voiceName": "en-IN-NeerjaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "pacing": "About 135–145 words per minute, warm and unhurried. Short sentence groups with a calm breath between them.",
+        "delivery": [
+          "Softer, natural female voice across the whole runtime of every chapter video. No voice change between segments.",
+          "Calm articulation. Pronounce scientific terms, equations and biological names clearly and slowly.",
+          "Keep the tone encouraging and relaxed. No hype, no dramatic advertising style.",
+          "Pause briefly (1.5 s) before revealing a quiz answer, and (2.5 s) before a numerical answer.",
+          "Avoid harsh sibilance: keep the rate slightly slow and the pitch slightly low."
+        ]
+      },
+      "background": "md",
+      "totalSeconds": 935,
+      "runtime": "15:35",
+      "segments": [
+        {
+          "index": 1,
+          "kind": "intro",
+          "arcBeat": "hook",
+          "title": "Intro & Hook",
+          "narration": "Welcome to this AETHERIA lesson on Genetics & Evolution. Mendel’s laws, linkage, sex determination, molecular basis of inheritance, lac operon and evolution. One letter of DNA changed, and a red blood cell bends into a sickle. That single change explains a whole disease. This chapter is Unit 2 of ISC Class XII Biology and carries ~18 marks. In this lesson, we will build the core concepts, walk through the monohybrid and dihybrid cross simulator with chi-square test experiment, and finish with a short quiz. Keep a pen and paper ready. Let us begin calmly.",
+          "estSeconds": 42,
+          "duration": "0:42",
+          "equations": [],
+          "highlightCues": [
+            "Aria waves beside the chapter title card. Accent ring glows in the subject colour. Show the ISC unit number and marks chip.",
+            "Buddy: This chapter is Unit 02 of ISC Biology and carries ~18 marks. Notes, lab, quiz and this script are linked below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: INTRO / HOOK — This chapter is Unit 02 of ISC Biology and carries ~18 marks. Notes, lab, quiz and this script are linked below.]"
+        },
+        {
+          "index": 2,
+          "kind": "concept",
+          "arcBeat": "law",
+          "title": "Mendelian inheritance and its extensions",
+          "narration": "First, Mendelian inheritance and its extensions. Mendel’s laws: law of dominance, law of segregation (alleles separate during gamete formation), and law of independent assortment (genes on different chromosomes assort independently). Monohybrid cross: phenotypic ratio 3 : 1, genotypic ratio 1 : 2 : 1. Dihybrid cross: 9 : 3 : 3 : 1. A test cross with the recessive parent identifies the genotype of a dominant individual. Incomplete dominance: the heterozygote shows an intermediate phenotype. Antirrhinum (snapdragon) flower colour gives red : pink : white = 1 : 2 : 1. Codominance: both alleles express, as in AB blood group (I^A and I^B). Multiple alleles: the ABO blood group has three alleles I^A, I^B and i, giving four blood groups and six genotypes. Pleiotropy: one gene affects many traits, as in phenylketonuria and sickle-cell anaemia. Polygenic inheritance: a trait is controlled by many genes, with additive effects. Human skin colour and kernel colour in wheat are examples. The distribution of phenotypes is continuous.",
+          "estSeconds": 72,
+          "duration": "1:12",
+          "equations": [
+            {
+              "label": "Diagram: dihybrid cross (round yellow × wrinkled green)",
+              "expr": "Def: Law of independent assortment holds because the two gene pairs lie on different chromosomes."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Mendelian inheritance and its extensions\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Allele — One of the alternative forms of a gene at a given locus. Diagram: dihybrid cross (round yellow × wrinkled green): Parents: RRYY (round, yellow) × rryy (wrinkled, green).…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Allele — One of the alternative forms of a gene at a given locus. Diagram: dihybrid cross (round yellow × wrinkled green): Parents: RRYY (round, yellow) × rryy (wrinkled, green).…]"
+        },
+        {
+          "index": 3,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Linkage, sex determination and genetic disorders",
+          "narration": "Next, Linkage, sex determination and genetic disorders. Sutton and Boveri proposed the chromosomal theory of inheritance. Morgan showed linkage in Drosophila: genes on the same chromosome tend to stay together in inheritance. Recombination frequency is inversely related to the distance between genes. Sex determination: XX–XY in humans (female XX, male XY), XX–XO in grasshoppers, ZZ–ZW in birds. In humans, the father determines the sex of the child because he contributes either X or Y. Mendelian disorders: haemophilia and red–green colour blindness are X-linked recessive, so males are affected more often. Sickle-cell anaemia is autosomal recessive: glutamic acid at the sixth position of the β-globin chain is replaced by valine in HbS. Sickle-cell anaemia: homozygous HbS/HbS shows the disease; heterozygotes are carriers and are protected against malaria. The HbA and HbS alleles are codominant at the molecular level. Chromosomal disorders: Down syndrome (trisomy of 21, 47 chromosomes), Klinefelter syndrome (XXY, 47), Turner syndrome (XO, 45). Thalassaemia is a quantitative defect with reduced globin chain synthesis.",
+          "estSeconds": 73,
+          "duration": "1:13",
+          "equations": [
+            {
+              "label": "Diagram: lac operon",
+              "expr": "Def: Inducer (lactose/allolactose) binds the repressor → transcription on."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Linkage, sex determination and genetic disorders\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Linkage — The tendency of genes located on the same chromosome to be inherited together."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Linkage — The tendency of genes located on the same chromosome to be inherited together.]"
+        },
+        {
+          "index": 4,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Molecular basis of inheritance",
+          "narration": "Next, Molecular basis of inheritance. DNA is a double helix with two antiparallel strands of deoxyribonucleotides. Adenine pairs with thymine by two hydrogen bonds and guanine with cytosine by three. The helix has a rise of 0.34 nm per base pair and a pitch of 3.4 nm (10 base pairs). DNA packaging: negatively charged DNA winds around positively charged histone octamers to form nucleosomes (about 200 bp), which pack into chromatin fibres. Meselson and Stahl proved semi-conservative replication using ¹⁵N in E. coli. Transcription in bacteria: RNA polymerase transcribes a gene from a promoter to a terminator. Initiation needs the sigma (σ) factor. RNA processing (splicing, capping, tailing) is needed in eukaryotes. The genetic code is triplet, degenerate and nearly universal. AUG is the start codon and also codes for methionine; UAA, UAG and UGA are stop codons. tRNA carries an anticodon loop and is called the adapter molecule. The lac operon contains structural genes z (β-galactosidase), y (permease) and a (transacetylase), plus promoter and operator. Lactose acts as the inducer; it binds the repressor and allows transcription. A mutation in the repressor gene (i) causes constitutive expression. DNA fingerprinting uses VNTR (variable number tandem repeats) and Southern blotting. The Human Genome Project (completed 2003) found about 3 × 10⁹ base pairs and roughly 30,000 genes; only about 1.5% of the genome codes for proteins.",
+          "estSeconds": 100,
+          "duration": "1:40",
+          "equations": [
+            {
+              "label": "Terminology for full marks",
+              "expr": "Def: Fitness: reproductive success of an individual relative to others in the population."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Molecular basis of inheritance\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Triplet codon — A sequence of three nucleotides in mRNA that specifies one amino acid or a stop signal."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Triplet codon — A sequence of three nucleotides in mRNA that specifies one amino acid or a stop signal.]"
+        },
+        {
+          "index": 5,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Evolution and population genetics",
+          "narration": "Finally, Evolution and population genetics. Evidence for evolution: fossils (paleontology), homologous organs (same structure, different function, e.g. forelimbs), analogous organs (different structure, same function, e.g. wings of butterfly and bird), embryology and biochemical similarities. Darwin’s theory of natural selection: variations exist in populations, some are inherited, more individuals are born than can survive, and individuals with favourable variations leave more offspring (fitness). Hardy–Weinberg principle: in a large, randomly mating population with no mutation, migration or selection, allele frequencies stay constant and p² + 2pq + q² = 1. Factors that change allele frequencies: gene migration (gene flow), genetic drift (sudden change in a small population, founder effect), mutation, genetic recombination and natural selection. Types of natural selection: stabilising (favours the mean), directional (shifts the mean) and disruptive (favours both extremes). Adaptive radiation produced Darwin’s finches and Australian marsupials. Human evolution: Dryopithecus and Ramapithecus (15 mya), Australopithecus (3–4 mya), Homo habilis (2 mya, 650–800 cc), Homo erectus (1.5 mya, 900 cc), Neanderthal (1400 cc), Homo sapiens (arose in Africa, spread across continents).",
+          "estSeconds": 76,
+          "duration": "1:16",
+          "equations": [
+            {
+              "label": "Exam traps",
+              "expr": "Def: Hardy–Weinberg applies only to large populations with random mating and no selection, mutation or migration. Do not apply it to a small isolated group with drift."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Evolution and population genetics\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Genetic drift — A random change in allele frequencies, important in small populations (founder effect, bottleneck effect)."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Genetic drift — A random change in allele frequencies, important in small populations (founder effect, bottleneck effect).]"
+        },
+        {
+          "index": 6,
+          "kind": "lab",
+          "arcBeat": "lab",
+          "title": "Virtual lab: monohybrid and dihybrid cross simulator with chi-square test",
+          "narration": "Now, let us step into the virtual lab. Virtual lab: monohybrid and dihybrid cross simulator with chi-square test. Our objective is simple. Simulate monohybrid and dihybrid crosses in pea plants, count offspring phenotypes and test the observed ratio against the expected ratio using chi-square. You will need Virtual Punnett square generator; Pea plant trait selector (height, seed shape, seed colour); Offspring counter (tall/dwarf, round/wrinkled, yellow/green); Chi-square calculator and table of critical values (df = 1, α = 0.05, critical χ² = 3.84). Follow these steps. Step 1. Select the monohybrid cross Tt × Tt. Generate 1000 offspring and record the number of tall and dwarf plants. Step 2. Calculate the expected numbers for a 3 : 1 ratio: 750 tall and 250 dwarf. Step 3. Compute χ² = Σ (O − E)²/E. Compare with the critical value 3.84 at 1 degree of freedom. A smaller χ² means the observed data fit the 3 : 1 ratio. Step 4. Select the dihybrid cross RrYy × RrYy. Generate 1000 offspring and count the four phenotypes. Step 5. Calculate the expected numbers for 9 : 3 : 3 : 1 and compute χ². Check that the data fit the 9 : 3 : 3 : 1 ratio. Now look at the expected observations. Monohybrid: tall : dwarf (1000 offspring): about 750 : 250 (3 : 1). Monohybrid χ²: Small (less than 3.84) → data fit 3 : 1. Dihybrid expected numbers: Round-yellow 562.5, round-green 187.5, wrinkled-yellow 187.5, wrinkled-green 62.5. Dihybrid observed numbers: Close to the expected values, with small random deviations. Dihybrid χ² (df = 3): Below the critical value (7.82) → data fit 9 : 3 : 3 : 1. Test cross Tt × tt: 1 tall : 1 dwarf (1 : 1). The key formulas are Monohybrid ratio: Tt × Tt → 3 tall : 1 dwarf; genotypes 1 TT : 2 Tt : 1 tt. Dihybrid ratio: RrYy × RrYy → 9 : 3 : 3 : 1. Test cross: Tt × tt → 1 tall : 1 dwarf. Chi-square: χ² = Σ (O − E)² / E; df = number of classes − 1. Hardy–Weinberg: p² + 2pq + q² = 1; p + q = 1. Watch for these error sources. Small sample size gives random deviations that fail the chi-square test. Wrong expected ratio (forgetting to multiply by the total number). Counting phenotypes inaccurately when traits overlap. Using the wrong degrees of freedom. Safety first. Use a large sample size for a reliable ratio; small samples vary a lot by chance. Accept the hypothesis when χ² is less than the critical value. Do not say the ratio is “exactly” 3 : 1; it is a statistical fit. Keep the counts in a clear table with observed and expected values side by side. Before you move on, answer this viva question. Why is the F₂ phenotypic ratio 3 : 1 in a monohybrid cross but 9 : 3 : 3 : 1 in a dihybrid cross? For one gene, only one allele is dominant, so three of the four genotype combinations show the dominant trait. For two independent genes, the two 3 : 1 ratios multiply: (3 : 1) × (3 : 1) = 9 : 3 : 3 : 1. What does a chi-square test tell you in genetics? It measures how far the observed numbers are from the expected Mendelian ratio. If χ² is less than the critical value, the deviation is small enough to be due to chance, so the data fit the expected ratio.",
+          "estSeconds": 262,
+          "duration": "4:22",
+          "equations": [
+            {
+              "label": "Monohybrid ratio",
+              "expr": "Tt × Tt → 3 tall : 1 dwarf; genotypes 1 TT : 2 Tt : 1 tt"
+            },
+            {
+              "label": "Dihybrid ratio",
+              "expr": "RrYy × RrYy → 9 : 3 : 3 : 1"
+            },
+            {
+              "label": "Test cross",
+              "expr": "Tt × tt → 1 tall : 1 dwarf"
+            }
+          ],
+          "highlightCues": [
+            "Virtual lab bench view with the apparatus. Safety strip at the top of the screen. Buddy highlights the first expected observation and the viva question.",
+            "Buddy: Safety: Use a large sample size for a reliable ratio; small samples vary a lot by chance. Expected: Monohybrid: tall : dwarf (1000 offspring) → about 750 : 250 (3 : 1). Viva: Why is the F₂…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: SUBJECT LAB — Safety: Use a large sample size for a reliable ratio; small samples vary a lot by chance. Expected: Monohybrid: tall : dwarf (1000 offspring) → about 750 : 250 (3 : 1). Viva: Why is the F₂…]"
+        },
+        {
+          "index": 7,
+          "kind": "quiz",
+          "arcBeat": "example",
+          "title": "Separate Quiz — MCQ and Drills",
+          "narration": "It is quiz time. I will read each question, then pause, so you can think of your answer before I reveal it. Question 1. In a dihybrid cross between two heterozygous individuals (RrYy × RrYy), the F₂ phenotypic ratio is: A. 3 : 1. B. 1 : 2 : 1. C. 9 : 3 : 3 : 1. D. 1 : 1 : 1 : 1. [PAUSE 1.5s] The correct answer is option C: 9 : 3 : 3 : 1. Two independent gene pairs assort independently. F₁ gametes are RY, Ry, rY and ry in equal numbers, giving 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green. Question 2. Sickle-cell anaemia is caused by the substitution of: A. Valine by glutamic acid at position 6 of the β chain. B. Glutamic acid by valine at position 6 of the β chain. C. Glutamic acid by valine at position 6 of the α chain. D. Lysine by valine at position 6 of the β chain. [PAUSE 1.5s] The correct answer is option B: Glutamic acid by valine at position 6 of the β chain. In HbS, glutamic acid at the sixth position of the β-globin chain is replaced by valine because of a single base substitution GAG → GUG. Question 3. Haemophilia in humans is inherited as: A. Autosomal dominant. B. Autosomal recessive. C. X-linked recessive. D. Y-linked. [PAUSE 1.5s] The correct answer is option C: X-linked recessive. The haemophilia allele is recessive and lies on the X chromosome. Males with one affected X are affected because they have no second X to mask it. Question 4. In the lac operon, the inducer is: A. Glucose. B. Lactose (allolactose). C. Galactose. D. Repressor protein. [PAUSE 1.5s] The correct answer is option B: Lactose (allolactose). Lactose (through its isomer allolactose) binds the repressor protein and stops it from binding the operator, so transcription of z, y and a begins. Now for the short answer and numerical drills. Practice question 1. In a population at Hardy–Weinberg equilibrium, 4% of individuals are homozygous recessive (aa). Find the frequency of the dominant allele A. [PAUSE 2.5s] Answer: p = 0.8 (80%). q² = 0.04 → q = 0.2. Since p + q = 1, p = 1 − 0.2 = 0.8. The frequency of heterozygotes is 2pq = 2 × 0.8 × 0.2 = 0.32 (32%). Practice question 2. A man with blood group AB marries a woman with blood group O. What blood groups can their children have? [PAUSE 2.5s] Answer: Blood group A (genotype I^A i) or blood group B (genotype I^B i), each with probability 1/2. No child can be AB or O.. Father I^A I^B × mother ii. Gametes: father I^A or I^B; mother i. Offspring: I^A i (A) and I^B i (B) in 1 : 1 ratio. Practice question 3. State the salient features of the genetic code. [PAUSE 2.5s] Answer: The code is triplet (3 bases per codon), degenerate (more than one codon for some amino acids), specific (AUG always methionine), nearly universal, non-overlapping and comma-less. AUG is the start codon; UAA, UAG and UGA are stop codons.. Count your score. If you scored below eighty percent, use the Retry Weak Topics filter on the chapter page and revise the matching notes.",
+          "estSeconds": 250,
+          "duration": "4:10",
+          "equations": [
+            {
+              "label": "Monohybrid ratio",
+              "expr": "Tt × Tt → 3 tall : 1 dwarf; genotypes 1 TT : 2 Tt : 1 tt"
+            },
+            {
+              "label": "Dihybrid ratio",
+              "expr": "RrYy × RrYy → 9 : 3 : 3 : 1"
+            }
+          ],
+          "highlightCues": [
+            "Quiz card with one question at a time. A soft countdown ring marks each pause. Buddy shows a short hint on a wrong answer and the accuracy summary at the end.",
+            "Buddy: Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Mendelian ratios, Sickle-cell anaemia, Sex-linked inheritance, lac operon, Hardy–Weinberg,…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: QUIZ — Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Mendelian ratios, Sickle-cell anaemia, Sex-linked inheritance, lac operon, Hardy–Weinberg,…]"
+        },
+        {
+          "index": 8,
+          "kind": "recap",
+          "arcBeat": "recap",
+          "title": "Recap & Exam Tips",
+          "narration": "Before you go, here is the quick recap. Mendel’s laws and deviations. Chromosomal disorders and pedigree analysis. DNA replication, transcription and translation. Hardy–Weinberg and natural selection. Keep these exam traps in mind. Do not use Punnett squares for linked genes as if they assort independently. Linked genes produce fewer recombinants than expected. DNA replication is semi-conservative: each new molecule has one old strand and one new strand. This was proved by the Meselson–Stahl experiment. Sickle-cell anaemia is caused by a single base substitution (GAG → GUG) in the β-globin gene, which changes glutamic acid to valine. It is not a chromosomal disorder. You can download the notes, the lab sheet and this full script from the chapter page. Rewatch any segment from the guide, then try the practice quiz once more. Study calmly, and good luck.",
+          "estSeconds": 60,
+          "duration": "1:00",
+          "equations": [],
+          "highlightCues": [
+            "Formula board shows the three key formulas. Buddy gives a small nod. End card lists the download buttons and the Retry Weak Topics button.",
+            "Buddy: Revise: Mendel’s laws and deviations, Chromosomal disorders and pedigree analysis, DNA replication, transcription and translation, Hardy–Weinberg and natural selection. Exam traps to avoid: Do not use Punnett squares for linked genes as if they assort independently. Linked genes produce fewer recombinants than expected. Download the notes and this script below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: RECAP — Revise: Mendel’s laws and deviations, Chromosomal disorders and pedigree analysis, DNA replication, transcription and translation, Hardy–Weinberg and natural selection. Exam traps to avoid: Do not use Punnett squares for linked genes as if they assort independently. Linked genes produce fewer recombinants than expected. Download the notes and this script below.]"
+        }
+      ]
+    },
+    "labSpec": {
+      "title": "Virtual lab: monohybrid and dihybrid cross simulator with chi-square test",
+      "objective": "Simulate monohybrid and dihybrid crosses in pea plants, count offspring phenotypes and test the observed ratio against the expected ratio using chi-square.",
+      "interactive": true,
+      "pilotComponent": "Punnett square simulator",
+      "apparatus": [
+        "Virtual Punnett square generator",
+        "Pea plant trait selector (height, seed shape, seed colour)",
+        "Offspring counter (tall/dwarf, round/wrinkled, yellow/green)",
+        "Chi-square calculator and table of critical values (df = 1, α = 0.05, critical χ² = 3.84)"
+      ],
+      "variables": [
+        {
+          "name": "Parent 1 genotype",
+          "unit": "AA / Aa / aa",
+          "control": "choice"
+        },
+        {
+          "name": "Parent 2 genotype",
+          "unit": "AA / Aa / aa",
+          "control": "choice"
+        },
+        {
+          "name": "Cross type",
+          "unit": "monohybrid / dihybrid",
+          "control": "choice"
+        }
+      ],
+      "expectedResult": [
+        "Monohybrid: tall : dwarf (1000 offspring): about 750 : 250 (3 : 1)",
+        "Monohybrid χ²: Small (less than 3.84) → data fit 3 : 1",
+        "Dihybrid expected numbers: Round-yellow 562.5, round-green 187.5, wrinkled-yellow 187.5, wrinkled-green 62.5",
+        "Dihybrid observed numbers: Close to the expected values, with small random deviations",
+        "Dihybrid χ² (df = 3): Below the critical value (7.82) → data fit 9 : 3 : 3 : 1",
+        "Test cross Tt × tt: 1 tall : 1 dwarf (1 : 1)"
+      ],
+      "formulas": [
+        {
+          "label": "Monohybrid ratio",
+          "expr": "Tt × Tt → 3 tall : 1 dwarf; genotypes 1 TT : 2 Tt : 1 tt"
+        },
+        {
+          "label": "Dihybrid ratio",
+          "expr": "RrYy × RrYy → 9 : 3 : 3 : 1"
+        },
+        {
+          "label": "Test cross",
+          "expr": "Tt × tt → 1 tall : 1 dwarf"
+        },
+        {
+          "label": "Chi-square",
+          "expr": "χ² = Σ (O − E)² / E; df = number of classes − 1"
+        },
+        {
+          "label": "Hardy–Weinberg",
+          "expr": "p² + 2pq + q² = 1; p + q = 1"
+        }
+      ],
+      "errors": [
+        "Small sample size gives random deviations that fail the chi-square test",
+        "Wrong expected ratio (forgetting to multiply by the total number)",
+        "Counting phenotypes inaccurately when traits overlap",
+        "Using the wrong degrees of freedom"
+      ],
+      "safety": [
+        "Use a large sample size for a reliable ratio; small samples vary a lot by chance.",
+        "Accept the hypothesis when χ² is less than the critical value. Do not say the ratio is “exactly” 3 : 1; it is a statistical fit.",
+        "Keep the counts in a clear table with observed and expected values side by side."
+      ],
+      "vivaQuestions": [
+        {
+          "question": "Why is the F₂ phenotypic ratio 3 : 1 in a monohybrid cross but 9 : 3 : 3 : 1 in a dihybrid cross?",
+          "answer": "For one gene, only one allele is dominant, so three of the four genotype combinations show the dominant trait. For two independent genes, the two 3 : 1 ratios multiply: (3 : 1) × (3 : 1) = 9 : 3 : 3 : 1."
+        },
+        {
+          "question": "What does a chi-square test tell you in genetics?",
+          "answer": "It measures how far the observed numbers are from the expected Mendelian ratio. If χ² is less than the critical value, the deviation is small enough to be due to chance, so the data fit the expected ratio."
+        }
+      ]
+    },
+    "quizSpec": {
+      "separateFromNotesAndLabs": true,
+      "timerSupported": true,
+      "persistence": "localStorage",
+      "weakTopicRetry": true,
+      "questions": [
+        {
+          "id": "bio2-m1",
+          "type": "mcq",
+          "topicTags": [
+            "Mendelian ratios"
+          ],
+          "prompt": "In a dihybrid cross between two heterozygous individuals (RrYy × RrYy), the F₂ phenotypic ratio is:",
+          "options": [
+            "3 : 1",
+            "1 : 2 : 1",
+            "9 : 3 : 3 : 1",
+            "1 : 1 : 1 : 1"
+          ],
+          "answerIndex": 2,
+          "answerText": "9 : 3 : 3 : 1",
+          "hint": "Focus on “Mendelian ratios”. Re-read the matching note block before you pick an option.",
+          "solution": "Two independent gene pairs assort independently. F₁ gametes are RY, Ry, rY and ry in equal numbers, giving 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green."
+        },
+        {
+          "id": "bio2-m2",
+          "type": "mcq",
+          "topicTags": [
+            "Sickle-cell anaemia"
+          ],
+          "prompt": "Sickle-cell anaemia is caused by the substitution of:",
+          "options": [
+            "Valine by glutamic acid at position 6 of the β chain",
+            "Glutamic acid by valine at position 6 of the β chain",
+            "Glutamic acid by valine at position 6 of the α chain",
+            "Lysine by valine at position 6 of the β chain"
+          ],
+          "answerIndex": 1,
+          "answerText": "Glutamic acid by valine at position 6 of the β chain",
+          "hint": "Focus on “Sickle-cell anaemia”. Re-read the matching note block before you pick an option.",
+          "solution": "In HbS, glutamic acid at the sixth position of the β-globin chain is replaced by valine because of a single base substitution GAG → GUG."
+        },
+        {
+          "id": "bio2-m3",
+          "type": "mcq",
+          "topicTags": [
+            "Sex-linked inheritance"
+          ],
+          "prompt": "Haemophilia in humans is inherited as:",
+          "options": [
+            "Autosomal dominant",
+            "Autosomal recessive",
+            "X-linked recessive",
+            "Y-linked"
+          ],
+          "answerIndex": 2,
+          "answerText": "X-linked recessive",
+          "hint": "Focus on “Sex-linked inheritance”. Re-read the matching note block before you pick an option.",
+          "solution": "The haemophilia allele is recessive and lies on the X chromosome. Males with one affected X are affected because they have no second X to mask it."
+        },
+        {
+          "id": "bio2-m4",
+          "type": "mcq",
+          "topicTags": [
+            "lac operon"
+          ],
+          "prompt": "In the lac operon, the inducer is:",
+          "options": [
+            "Glucose",
+            "Lactose (allolactose)",
+            "Galactose",
+            "Repressor protein"
+          ],
+          "answerIndex": 1,
+          "answerText": "Lactose (allolactose)",
+          "hint": "Focus on “lac operon”. Re-read the matching note block before you pick an option.",
+          "solution": "Lactose (through its isomer allolactose) binds the repressor protein and stops it from binding the operator, so transcription of z, y and a begins."
+        },
+        {
+          "id": "bio2-d1",
+          "type": "numerical",
+          "topicTags": [
+            "Hardy–Weinberg"
+          ],
+          "prompt": "In a population at Hardy–Weinberg equilibrium, 4% of individuals are homozygous recessive (aa). Find the frequency of the dominant allele A.",
+          "answerText": "p = 0.8 (80%)",
+          "hint": "Write the formula or definition for “Hardy–Weinberg” first, then substitute values with units.",
+          "solution": "q² = 0.04 → q = 0.2. Since p + q = 1, p = 1 − 0.2 = 0.8. The frequency of heterozygotes is 2pq = 2 × 0.8 × 0.2 = 0.32 (32%)."
+        },
+        {
+          "id": "bio2-d2",
+          "type": "short",
+          "topicTags": [
+            "Blood groups"
+          ],
+          "prompt": "A man with blood group AB marries a woman with blood group O. What blood groups can their children have?",
+          "answerText": "Blood group A (genotype I^A i) or blood group B (genotype I^B i), each with probability 1/2. No child can be AB or O.",
+          "hint": "Write the formula or definition for “Blood groups” first, then substitute values with units.",
+          "solution": "Father I^A I^B × mother ii. Gametes: father I^A or I^B; mother i. Offspring: I^A i (A) and I^B i (B) in 1 : 1 ratio."
+        },
+        {
+          "id": "bio2-d3",
+          "type": "short",
+          "topicTags": [
+            "Molecular genetics"
+          ],
+          "prompt": "State the salient features of the genetic code.",
+          "answerText": "The code is triplet (3 bases per codon), degenerate (more than one codon for some amino acids), specific (AUG always methionine), nearly universal, non-overlapping and comma-less. AUG is the start codon; UAA, UAG and UGA are stop codons.",
+          "hint": "Write the formula or definition for “Molecular genetics” first, then substitute values with units.",
+          "solution": "The code is triplet (3 bases per codon), degenerate (more than one codon for some amino acids), specific (AUG always methionine), nearly universal, non-overlapping and comma-less. AUG is the start codon; UAA, UAG and UGA are stop codons."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio-3",
+    "subject": "biology",
+    "chapterTitle": "Biology & Human Welfare",
+    "order": 3,
+    "branch": "Human Welfare & Immunity",
+    "iscUnitId": "bio-3",
+    "pilot": false,
+    "videoSpec": {
+      "stylePreset": "single-studio-dark-slate",
+      "cameraPreset": "locked-front-board",
+      "accent": "#34d399",
+      "voice": {
+        "id": "SOFT_FEMALE",
+        "engine": "Microsoft Edge neural TTS (edge-tts)",
+        "voiceName": "en-IN-NeerjaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "pacing": "About 135–145 words per minute, warm and unhurried. Short sentence groups with a calm breath between them.",
+        "delivery": [
+          "Softer, natural female voice across the whole runtime of every chapter video. No voice change between segments.",
+          "Calm articulation. Pronounce scientific terms, equations and biological names clearly and slowly.",
+          "Keep the tone encouraging and relaxed. No hype, no dramatic advertising style.",
+          "Pause briefly (1.5 s) before revealing a quiz answer, and (2.5 s) before a numerical answer.",
+          "Avoid harsh sibilance: keep the rate slightly slow and the pitch slightly low."
+        ]
+      },
+      "background": "md",
+      "totalSeconds": 812,
+      "runtime": "13:32",
+      "segments": [
+        {
+          "index": 1,
+          "kind": "intro",
+          "arcBeat": "hook",
+          "title": "Intro & Hook",
+          "narration": "Welcome to this AETHERIA lesson on Biology & Human Welfare. Microbes in human welfare, human health and disease, immunity, AIDS, cancer, drug abuse and food production. A tiny mould contaminated a petri dish and killed the bacteria around it. That accident gave medicine its first antibiotic. This chapter is Unit 3 of ISC Class XII Biology and carries ~14 marks. In this lesson, we will build the core concepts, walk through the microbial staining and identification of bacteria experiment, and finish with a short quiz. Keep a pen and paper ready. Let us begin calmly.",
+          "estSeconds": 42,
+          "duration": "0:42",
+          "equations": [],
+          "highlightCues": [
+            "Aria waves beside the chapter title card. Accent ring glows in the subject colour. Show the ISC unit number and marks chip.",
+            "Buddy: This chapter is Unit 03 of ISC Biology and carries ~14 marks. Notes, lab, quiz and this script are linked below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: INTRO / HOOK — This chapter is Unit 03 of ISC Biology and carries ~14 marks. Notes, lab, quiz and this script are linked below.]"
+        },
+        {
+          "index": 2,
+          "kind": "concept",
+          "arcBeat": "law",
+          "title": "Microbes in human welfare",
+          "narration": "First, Microbes in human welfare. Microbes in food: Lactobacillus and other lactic acid bacteria (LAB) curdle milk into curd and add vitamin B₁₂. Yeast (Saccharomyces cerevisiae) ferments dough for bread and produces alcohol. Moulds such as Penicillium roqueforti give flavour to cheese; idli–dosa batter is fermented by bacteria and yeast. Industrially useful products: antibiotics (penicillin from Penicillium notatum, discovered by Fleming, produced by Chain and Florey), citric acid (Aspergillus niger), ethanol (Saccharomyces cerevisiae), butyric acid, lactic acid and enzymes such as pectinase and protease. Biogas: methanogens such as Methanobacterium produce methane in anaerobic conditions from cow dung and sewage sludge. Biofertilisers include Rhizobium (legume root nodules), Azospirillum and Azotobacter (free-living), Azolla–Anabaena (rice paddy), mycorrhiza (phosphorus absorption) and Bacillus thuringiensis (insect control). Sewage treatment: primary treatment is physical (filtration and sedimentation); secondary or biological treatment uses aerobic bacteria and flocs in aeration tanks to reduce BOD. Activated sludge is recycled as inoculum; anaerobic sludge digesters produce biogas. Biocontrol and biofertilisers reduce chemical pesticide use. Baculovirus (NPV) is a species-specific biocontrol agent for insects; ladybird and Trichoderma are used against aphids and plant pathogens; neem and Bacillus thuringiensis are natural pest controls.",
+          "estSeconds": 84,
+          "duration": "1:24",
+          "equations": [
+            {
+              "label": "Diagram: life cycle of Plasmodium (malaria)",
+              "expr": "Def: Key point: the mosquito is the definitive host (sexual phase) and the human is the intermediate host (asexual phase)."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Microbes in human welfare\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Immunity — The ability of the body to resist and fight infection and foreign substances. Diagram: life cycle of Plasmodium (malaria): Human stage: sporozoites from mosquito saliv…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Immunity — The ability of the body to resist and fight infection and foreign substances. Diagram: life cycle of Plasmodium (malaria): Human stage: sporozoites from mosquito saliv…]"
+        },
+        {
+          "index": 3,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Human diseases and pathogens",
+          "narration": "Next, Human diseases and pathogens. Malaria: caused by Plasmodium species (P. vivax, P. malariae, P. falciparum — the most severe, malignant tertian malaria). The vector is the female Anopheles mosquito. The parasite multiplies in the liver and red blood cells; rupture of RBCs releases haemozoin, causing chills and fever. Typhoid: Salmonella typhi. It spreads through contaminated food and water. Widal test confirms it. Mary Mallon (Typhoid Mary) was a famous carrier who spread the disease through food. Common diseases: amoebiasis (Entamoeba histolytica from houseflies), ascariasis (Ascaris lumbricoides), filariasis or elephantiasis (Wuchereria bancrofti and W. malayi, vector mosquito), pneumonia (Streptococcus pneumoniae and Haemophilus influenzae), common cold (Rhinovirus), ringworm (Microsporum, Trichophyton, Epidermophyton) and AIDS (HIV). Prevention and control: personal hygiene, clean drinking water, vector control (pesticides, nets, larvicides), vaccination, and prompt treatment. For malaria, the life cycle in the mosquito and human must be interrupted.",
+          "estSeconds": 64,
+          "duration": "1:04",
+          "equations": [
+            {
+              "label": "Diagram: antibody structure and immune response",
+              "expr": "Def: Humoral immunity: B cells → plasma cells → antibodies; cell-mediated immunity: T cells → cytotoxic T cells kill infected cells."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Human diseases and pathogens\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Vaccination — Deliberate introduction of an antigen (or weakened pathogen) to develop adaptive immunity and memory cells."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Vaccination — Deliberate introduction of an antigen (or weakened pathogen) to develop adaptive immunity and memory cells.]"
+        },
+        {
+          "index": 4,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Immunity and AIDS",
+          "narration": "Next, Immunity and AIDS. Innate immunity is non-specific and present from birth: physical barriers (skin, mucous membranes), physiological barriers (stomach acid, tears), cellular barriers (phagocytes such as neutrophils and macrophages, natural killer cells) and inflammatory response. Acquired immunity is specific and develops after exposure. It has two branches: B-lymphocytes produce antibodies (humoral or antibody-mediated immunity) and T-lymphocytes mediate cell-mediated immunity. Helper T cells activate B cells and cytotoxic T cells. Antibody structure: an antibody has two heavy chains and two light chains (H₂L₂). The antigen-binding site is formed by the variable regions. Primary immune response is slow and of low intensity; the secondary response is quick and strong, which is why vaccines work. Active immunity develops when the body makes its own antibodies (infection or vaccination). Passive immunity is acquired ready-made (maternal antibodies through the placenta and colostrum, or antiserum). Lymphoid organs: primary (bone marrow, thymus, where lymphocytes mature) and secondary (spleen, lymph nodes, tonsils, Peyer’s patches, MALT). Allergy involves IgE antibodies and histamine released by mast cells; antihistamines reduce symptoms. Autoimmune diseases include rheumatoid arthritis and Hashimoto’s thyroiditis. AIDS: caused by HIV (a retrovirus with reverse transcriptase). HIV attacks helper T lymphocytes (CD4⁺), weakening immunity. Transmission by sexual contact, infected blood or needles, and from mother to fetus. Diagnosis by ELISA and Western blot. Treatment uses antiretroviral drugs, but there is no cure yet.",
+          "estSeconds": 100,
+          "duration": "1:40",
+          "equations": [
+            {
+              "label": "Terminology for full marks",
+              "expr": "Def: Metastasis: spreading of malignant cancer cells to distant organs through the blood."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Immunity and AIDS\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Oncogenes — Genes that can cause cancer when activated or mutated; proto-oncogenes are their normal cell-growth counterparts."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Oncogenes — Genes that can cause cancer when activated or mutated; proto-oncogenes are their normal cell-growth counterparts.]"
+        },
+        {
+          "index": 5,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Cancer, drug abuse and food production",
+          "narration": "Finally, Cancer, drug abuse and food production. Cancer is uncontrolled cell division. A benign tumour stays at its site; a malignant tumour invades and spreads through metastasis. Causes include physical carcinogens (radiation), chemical carcinogens (tobacco, benzopyrene) and biological oncogenic viruses. Genes involved are oncogenes (cancer-causing) and proto-oncogenes (normal growth genes). Detection and treatment: biopsy, imaging (CT, MRI), monoclonal antibodies; treatment by surgery, radiotherapy, chemotherapy and immunotherapy. Early detection improves the chance of cure. Drug and alcohol abuse: opioids (morphine from Papaver somniferum, heroin, codeine), cannabinoids (from Cannabis sativa), coca alkaloids (cocaine from Erythroxylum coca). Effects include euphoria, slowed breathing, dependence and withdrawal. Adolescence is a high-risk period; counselling, de-addiction and rehabilitation help. Improvement in food production: plant breeding steps (germplasm collection, evaluation, hybridisation, selection, testing, release). Green revolution from semi-dwarf, high-yielding wheat and rice. Biofortification improves nutritional quality (for example protein-rich wheat and iron-rich crops). Tissue culture and micropropagation produce disease-free plants. Animal husbandry: apiculture (beekeeping), poultry farming, fisheries. Inbreeding depression is corrected by outbreeding; MOET (multiple ovulation and embryo transfer) improves herd quality.",
+          "estSeconds": 77,
+          "duration": "1:17",
+          "equations": [
+            {
+              "label": "Exam traps",
+              "expr": "Def: The malarial parasite reproduces sexually in the mosquito and asexually in humans. Do not reverse the hosts."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Cancer, drug abuse and food production\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Biofortification — Breeding crops to increase their content of vitamins, minerals or proteins for better nutrition."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Biofortification — Breeding crops to increase their content of vitamins, minerals or proteins for better nutrition.]"
+        },
+        {
+          "index": 6,
+          "kind": "lab",
+          "arcBeat": "lab",
+          "title": "Virtual lab: microbial staining and identification of bacteria",
+          "narration": "Now, let us step into the virtual lab. Virtual lab: microbial staining and identification of bacteria. Our objective is simple. Observe the shape and arrangement of common bacteria under a virtual microscope and classify them by Gram staining. You will need Virtual compound microscope (oil-immersion lens); Curd or water sample; Glass slide, inoculating loop and Bunsen burner; Crystal violet, Gram’s iodine, 95% ethanol and safranin stain; Wash bottle, blotting paper and autoclave. Follow these steps. Step 1. Prepare a thin smear of the sample (dilute curd in water) on a clean, grease-free slide. Air-dry and heat-fix quickly. Step 2. Cover the smear with crystal violet for 1 minute, then wash gently with water. Step 3. Add Gram’s iodine for 30 seconds, then decolourise with 95% ethanol for 10–20 seconds and wash. Step 4. Counterstain with safranin for 30 seconds, wash, blot dry and observe under the virtual microscope at 100× oil immersion. Step 5. Record the shape (coccus, bacillus, spirillum, vibrio) and the Gram reaction (purple = Gram-positive, pink/red = Gram-negative). Now look at the expected observations. Lactobacillus in curd (Gram stain): Gram-positive rod-shaped bacteria (purple). Colour of Gram-positive bacteria: Purple (retain crystal violet). Colour of Gram-negative bacteria: Pink/red (take up safranin). Old culture or dead cells: May stain Gram-negative or unevenly. Shape of common bacteria: Cocci (spherical), bacilli (rod), spirilla (spiral), vibrio (comma). The key formulas are Gram-positive: Thick peptidoglycan wall retains crystal violet–iodine complex (purple). Gram-negative: Thin peptidoglycan; alcohol removes violet, counterstain safranin gives pink. BOD relation: BOD ∝ organic load in water; higher BOD = more pollution. Watch for these error sources. Over-decolourisation makes Gram-positive cells look pink. Smear too thick, so light cannot pass through. Heat-fixing too strongly distorts cell shape. Old cultures give variable and misleading staining. Safety first. Do not touch bacterial cultures or smear slides with bare hands. Wear gloves. Ethanol is flammable; keep it away from the Bunsen flame. Do not open culture plates near the face. Autoclave contaminated material before disposal. Before you move on, answer this viva question. Why do Gram-positive bacteria stain purple? They have a thick peptidoglycan cell wall. After crystal violet and iodine form a complex inside the cell, ethanol cannot easily remove it, so the cells stay purple. Why a heat-fixed smear and not a wet mount for staining? Heat fixation kills the bacteria, attaches them to the slide and makes the cells permeable to stains, so the shape and Gram reaction can be seen clearly.",
+          "estSeconds": 182,
+          "duration": "3:02",
+          "equations": [
+            {
+              "label": "Gram-positive",
+              "expr": "Thick peptidoglycan wall retains crystal violet–iodine complex (purple)"
+            },
+            {
+              "label": "Gram-negative",
+              "expr": "Thin peptidoglycan; alcohol removes violet, counterstain safranin gives pink"
+            },
+            {
+              "label": "BOD relation",
+              "expr": "BOD ∝ organic load in water; higher BOD = more pollution"
+            }
+          ],
+          "highlightCues": [
+            "Virtual lab bench view with the apparatus. Safety strip at the top of the screen. Buddy highlights the first expected observation and the viva question.",
+            "Buddy: Safety: Do not touch bacterial cultures or smear slides with bare hands. Wear gloves. Expected: Lactobacillus in curd (Gram stain) → Gram-positive rod-shaped bacteria (purple). Viva: Why do…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: SUBJECT LAB — Safety: Do not touch bacterial cultures or smear slides with bare hands. Wear gloves. Expected: Lactobacillus in curd (Gram stain) → Gram-positive rod-shaped bacteria (purple). Viva: Why do…]"
+        },
+        {
+          "index": 7,
+          "kind": "quiz",
+          "arcBeat": "example",
+          "title": "Separate Quiz — MCQ and Drills",
+          "narration": "It is quiz time. I will read each question, then pause, so you can think of your answer before I reveal it. Question 1. The antibiotic penicillin is obtained from: A. Penicillium notatum. B. Aspergillus niger. C. Saccharomyces cerevisiae. D. Methanobacterium. [PAUSE 1.5s] The correct answer is option A: Penicillium notatum. Penicillin was discovered by Alexander Fleming from the mould Penicillium notatum. Aspergillus niger gives citric acid; yeast gives ethanol. Question 2. Malaria is caused by Plasmodium and transmitted by: A. Male Anopheles mosquito. B. Female Anopheles mosquito. C. Female Aedes mosquito. D. Housefly. [PAUSE 1.5s] The correct answer is option B: Female Anopheles mosquito. The female Anopheles mosquito is the vector of malaria. It needs a blood meal for egg development and transmits sporozoites from its salivary glands. Question 3. Antibodies are produced by: A. T-lymphocytes. B. B-lymphocytes (plasma cells). C. Macrophages. D. Neutrophils. [PAUSE 1.5s] The correct answer is option B: B-lymphocytes (plasma cells). B-lymphocytes differentiate into plasma cells, which secrete antibodies. T cells mediate cell-mediated immunity. Question 4. HIV mainly destroys: A. Red blood cells. B. Helper T-lymphocytes (CD4⁺). C. B-lymphocytes. D. Neutrophils. [PAUSE 1.5s] The correct answer is option B: Helper T-lymphocytes (CD4⁺). HIV attaches to CD4 receptors on helper T cells and multiplies inside them. Their destruction weakens the whole immune system. Now for the short answer and numerical drills. Practice question 1. Differentiate between active and passive immunity with one example each. [PAUSE 2.5s] Answer: Active immunity: the body produces its own antibodies after exposure to an antigen; long-lasting; example: vaccination against measles or immunity after infection. Passive immunity: ready-made antibodies are given from outside; short-lived; example: maternal antibodies to the fetus through the placenta, or antitetanus serum.. Practice question 2. What is metastasis? Why is it dangerous? [PAUSE 2.5s] Answer: Metastasis is the spread of malignant cancer cells from the primary tumour to distant parts of the body through the blood or lymph. It makes cancer hard to treat because secondary tumours form in many organs.. Practice question 3. Name the plant source of (a) morphine and (b) cocaine, and state one harmful effect of each. [PAUSE 2.5s] Answer: (a) Morphine comes from the opium poppy Papaver somniferum. It depresses the central nervous system; overdose causes slowed breathing and coma, and it is highly addictive. (b) Cocaine comes from the coca plant Erythroxylum coca. It stimulates the CNS, raises blood pressure and heart rate, and causes severe addiction and anxiety.. Count your score. If you scored below eighty percent, use the Retry Weak Topics filter on the chapter page and revise the matching notes.",
+          "estSeconds": 199,
+          "duration": "3:19",
+          "equations": [
+            {
+              "label": "Gram-positive",
+              "expr": "Thick peptidoglycan wall retains crystal violet–iodine complex (purple)"
+            },
+            {
+              "label": "Gram-negative",
+              "expr": "Thin peptidoglycan; alcohol removes violet, counterstain safranin gives pink"
+            }
+          ],
+          "highlightCues": [
+            "Quiz card with one question at a time. A soft countdown ring marks each pause. Buddy shows a short hint on a wrong answer and the accuracy summary at the end.",
+            "Buddy: Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Microbes in human welfare, Malaria, Immunity, AIDS, Cancer, Drug abuse. Target: 80% accura…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: QUIZ — Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Microbes in human welfare, Malaria, Immunity, AIDS, Cancer, Drug abuse. Target: 80% accura…]"
+        },
+        {
+          "index": 8,
+          "kind": "recap",
+          "arcBeat": "recap",
+          "title": "Recap & Exam Tips",
+          "narration": "Before you go, here is the quick recap. Microbes in food, biogas and sewage treatment. Malaria, typhoid and other pathogens. Immunity and the structure of antibodies. AIDS, cancer and drug abuse. Keep these exam traps in mind. Do not confuse innate and acquired immunity. Innate is non-specific and present at birth; acquired is specific and develops after exposure. In malaria, the sexual cycle occurs in the mosquito. The human is the intermediate host where asexual reproduction occurs. For sewage treatment, primary treatment is physical removal of solids; secondary treatment is biological oxidation that reduces BOD. Antibiotics are effective against bacterial infections. They do not kill viruses; misuse creates antibiotic resistance. You can download the notes, the lab sheet and this full script from the chapter page. Rewatch any segment from the guide, then try the practice quiz once more. Study calmly, and good luck.",
+          "estSeconds": 64,
+          "duration": "1:04",
+          "equations": [],
+          "highlightCues": [
+            "Formula board shows the three key formulas. Buddy gives a small nod. End card lists the download buttons and the Retry Weak Topics button.",
+            "Buddy: Revise: Microbes in food, biogas and sewage treatment, Malaria, typhoid and other pathogens, Immunity and the structure of antibodies, AIDS, cancer and drug abuse. Exam traps to avoid: Do not confuse innate and acquired immunity. Innate is non-specific and present at birth; acquired is specific and develops after exposure. Download the notes and this script below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: RECAP — Revise: Microbes in food, biogas and sewage treatment, Malaria, typhoid and other pathogens, Immunity and the structure of antibodies, AIDS, cancer and drug abuse. Exam traps to avoid: Do not confuse innate and acquired immunity. Innate is non-specific and present at birth; acquired is specific and develops after exposure. Download the notes and this script below.]"
+        }
+      ]
+    },
+    "labSpec": {
+      "title": "Virtual lab: microbial staining and identification of bacteria",
+      "objective": "Observe the shape and arrangement of common bacteria under a virtual microscope and classify them by Gram staining.",
+      "interactive": false,
+      "pilotComponent": null,
+      "apparatus": [
+        "Virtual compound microscope (oil-immersion lens)",
+        "Curd or water sample",
+        "Glass slide, inoculating loop and Bunsen burner",
+        "Crystal violet, Gram’s iodine, 95% ethanol and safranin stain",
+        "Wash bottle, blotting paper and autoclave"
+      ],
+      "variables": [
+        {
+          "name": "Gram-positive",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Gram-negative",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "BOD relation",
+          "unit": "",
+          "control": "slider"
+        }
+      ],
+      "expectedResult": [
+        "Lactobacillus in curd (Gram stain): Gram-positive rod-shaped bacteria (purple)",
+        "Colour of Gram-positive bacteria: Purple (retain crystal violet)",
+        "Colour of Gram-negative bacteria: Pink/red (take up safranin)",
+        "Old culture or dead cells: May stain Gram-negative or unevenly",
+        "Shape of common bacteria: Cocci (spherical), bacilli (rod), spirilla (spiral), vibrio (comma)"
+      ],
+      "formulas": [
+        {
+          "label": "Gram-positive",
+          "expr": "Thick peptidoglycan wall retains crystal violet–iodine complex (purple)"
+        },
+        {
+          "label": "Gram-negative",
+          "expr": "Thin peptidoglycan; alcohol removes violet, counterstain safranin gives pink"
+        },
+        {
+          "label": "BOD relation",
+          "expr": "BOD ∝ organic load in water; higher BOD = more pollution"
+        }
+      ],
+      "errors": [
+        "Over-decolourisation makes Gram-positive cells look pink",
+        "Smear too thick, so light cannot pass through",
+        "Heat-fixing too strongly distorts cell shape",
+        "Old cultures give variable and misleading staining"
+      ],
+      "safety": [
+        "Do not touch bacterial cultures or smear slides with bare hands. Wear gloves.",
+        "Ethanol is flammable; keep it away from the Bunsen flame.",
+        "Do not open culture plates near the face. Autoclave contaminated material before disposal."
+      ],
+      "vivaQuestions": [
+        {
+          "question": "Why do Gram-positive bacteria stain purple?",
+          "answer": "They have a thick peptidoglycan cell wall. After crystal violet and iodine form a complex inside the cell, ethanol cannot easily remove it, so the cells stay purple."
+        },
+        {
+          "question": "Why a heat-fixed smear and not a wet mount for staining?",
+          "answer": "Heat fixation kills the bacteria, attaches them to the slide and makes the cells permeable to stains, so the shape and Gram reaction can be seen clearly."
+        }
+      ]
+    },
+    "quizSpec": {
+      "separateFromNotesAndLabs": true,
+      "timerSupported": true,
+      "persistence": "localStorage",
+      "weakTopicRetry": true,
+      "questions": [
+        {
+          "id": "bio3-m1",
+          "type": "mcq",
+          "topicTags": [
+            "Microbes in human welfare"
+          ],
+          "prompt": "The antibiotic penicillin is obtained from:",
+          "options": [
+            "Penicillium notatum",
+            "Aspergillus niger",
+            "Saccharomyces cerevisiae",
+            "Methanobacterium"
+          ],
+          "answerIndex": 0,
+          "answerText": "Penicillium notatum",
+          "hint": "Focus on “Microbes in human welfare”. Re-read the matching note block before you pick an option.",
+          "solution": "Penicillin was discovered by Alexander Fleming from the mould Penicillium notatum. Aspergillus niger gives citric acid; yeast gives ethanol."
+        },
+        {
+          "id": "bio3-m2",
+          "type": "mcq",
+          "topicTags": [
+            "Malaria"
+          ],
+          "prompt": "Malaria is caused by Plasmodium and transmitted by:",
+          "options": [
+            "Male Anopheles mosquito",
+            "Female Anopheles mosquito",
+            "Female Aedes mosquito",
+            "Housefly"
+          ],
+          "answerIndex": 1,
+          "answerText": "Female Anopheles mosquito",
+          "hint": "Focus on “Malaria”. Re-read the matching note block before you pick an option.",
+          "solution": "The female Anopheles mosquito is the vector of malaria. It needs a blood meal for egg development and transmits sporozoites from its salivary glands."
+        },
+        {
+          "id": "bio3-m3",
+          "type": "mcq",
+          "topicTags": [
+            "Immunity"
+          ],
+          "prompt": "Antibodies are produced by:",
+          "options": [
+            "T-lymphocytes",
+            "B-lymphocytes (plasma cells)",
+            "Macrophages",
+            "Neutrophils"
+          ],
+          "answerIndex": 1,
+          "answerText": "B-lymphocytes (plasma cells)",
+          "hint": "Focus on “Immunity”. Re-read the matching note block before you pick an option.",
+          "solution": "B-lymphocytes differentiate into plasma cells, which secrete antibodies. T cells mediate cell-mediated immunity."
+        },
+        {
+          "id": "bio3-m4",
+          "type": "mcq",
+          "topicTags": [
+            "AIDS"
+          ],
+          "prompt": "HIV mainly destroys:",
+          "options": [
+            "Red blood cells",
+            "Helper T-lymphocytes (CD4⁺)",
+            "B-lymphocytes",
+            "Neutrophils"
+          ],
+          "answerIndex": 1,
+          "answerText": "Helper T-lymphocytes (CD4⁺)",
+          "hint": "Focus on “AIDS”. Re-read the matching note block before you pick an option.",
+          "solution": "HIV attaches to CD4 receptors on helper T cells and multiplies inside them. Their destruction weakens the whole immune system."
+        },
+        {
+          "id": "bio3-d1",
+          "type": "short",
+          "topicTags": [
+            "Immunity"
+          ],
+          "prompt": "Differentiate between active and passive immunity with one example each.",
+          "answerText": "Active immunity: the body produces its own antibodies after exposure to an antigen; long-lasting; example: vaccination against measles or immunity after infection. Passive immunity: ready-made antibodies are given from outside; short-lived; example: maternal antibodies to the fetus through the placenta, or antitetanus serum.",
+          "hint": "Write the formula or definition for “Immunity” first, then substitute values with units.",
+          "solution": "Active immunity: the body produces its own antibodies after exposure to an antigen; long-lasting; example: vaccination against measles or immunity after infection. Passive immunity: ready-made antibodies are given from outside; short-lived; example: maternal antibodies to the fetus through the placenta, or antitetanus serum."
+        },
+        {
+          "id": "bio3-d2",
+          "type": "short",
+          "topicTags": [
+            "Cancer"
+          ],
+          "prompt": "What is metastasis? Why is it dangerous?",
+          "answerText": "Metastasis is the spread of malignant cancer cells from the primary tumour to distant parts of the body through the blood or lymph. It makes cancer hard to treat because secondary tumours form in many organs.",
+          "hint": "Write the formula or definition for “Cancer” first, then substitute values with units.",
+          "solution": "Metastasis is the spread of malignant cancer cells from the primary tumour to distant parts of the body through the blood or lymph. It makes cancer hard to treat because secondary tumours form in many organs."
+        },
+        {
+          "id": "bio3-d3",
+          "type": "short",
+          "topicTags": [
+            "Drug abuse"
+          ],
+          "prompt": "Name the plant source of (a) morphine and (b) cocaine, and state one harmful effect of each.",
+          "answerText": "(a) Morphine comes from the opium poppy Papaver somniferum. It depresses the central nervous system; overdose causes slowed breathing and coma, and it is highly addictive. (b) Cocaine comes from the coca plant Erythroxylum coca. It stimulates the CNS, raises blood pressure and heart rate, and causes severe addiction and anxiety.",
+          "hint": "Write the formula or definition for “Drug abuse” first, then substitute values with units.",
+          "solution": "(a) Morphine comes from the opium poppy Papaver somniferum. It depresses the central nervous system; overdose causes slowed breathing and coma, and it is highly addictive. (b) Cocaine comes from the coca plant Erythroxylum coca. It stimulates the CNS, raises blood pressure and heart rate, and causes severe addiction and anxiety."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio-4",
+    "subject": "biology",
+    "chapterTitle": "Biotechnology & Its Applications",
+    "order": 4,
+    "branch": "Biotechnology",
+    "iscUnitId": "bio-4",
+    "pilot": false,
+    "videoSpec": {
+      "stylePreset": "single-studio-dark-slate",
+      "cameraPreset": "locked-front-board",
+      "accent": "#34d399",
+      "voice": {
+        "id": "SOFT_FEMALE",
+        "engine": "Microsoft Edge neural TTS (edge-tts)",
+        "voiceName": "en-IN-NeerjaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "pacing": "About 135–145 words per minute, warm and unhurried. Short sentence groups with a calm breath between them.",
+        "delivery": [
+          "Softer, natural female voice across the whole runtime of every chapter video. No voice change between segments.",
+          "Calm articulation. Pronounce scientific terms, equations and biological names clearly and slowly.",
+          "Keep the tone encouraging and relaxed. No hype, no dramatic advertising style.",
+          "Pause briefly (1.5 s) before revealing a quiz answer, and (2.5 s) before a numerical answer.",
+          "Avoid harsh sibilance: keep the rate slightly slow and the pitch slightly low."
+        ]
+      },
+      "background": "md",
+      "totalSeconds": 920,
+      "runtime": "15:20",
+      "segments": [
+        {
+          "index": 1,
+          "kind": "intro",
+          "arcBeat": "hook",
+          "title": "Intro & Hook",
+          "narration": "Welcome to this AETHERIA lesson on Biotechnology & Its Applications. Recombinant DNA tools, PCR, bioreactors, insulin, gene therapy, Bt crops and biopiracy. A cut-and-paste job on DNA gave bacteria the ability to make human insulin. That is genetic engineering. This chapter is Unit 4 of ISC Class XII Biology and carries ~10 marks. In this lesson, we will build the core concepts, walk through the agarose gel electrophoresis of DNA and PCR amplification experiment, and finish with a short quiz. Keep a pen and paper ready. Let us begin calmly.",
+          "estSeconds": 40,
+          "duration": "0:40",
+          "equations": [],
+          "highlightCues": [
+            "Aria waves beside the chapter title card. Accent ring glows in the subject colour. Show the ISC unit number and marks chip.",
+            "Buddy: This chapter is Unit 04 of ISC Biology and carries ~10 marks. Notes, lab, quiz and this script are linked below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: INTRO / HOOK — This chapter is Unit 04 of ISC Biology and carries ~10 marks. Notes, lab, quiz and this script are linked below.]"
+        },
+        {
+          "index": 2,
+          "kind": "concept",
+          "arcBeat": "law",
+          "title": "Principles and tools of genetic engineering",
+          "narration": "First, Principles and tools of genetic engineering. Genetic engineering is the manipulation of genes to produce desired products or traits. The three basic steps are: identify and isolate the gene, insert it into a vector with a suitable promoter, transfer the recombinant DNA into a host, and select and maintain the transformed cells. Restriction enzymes (molecular scissors): cut DNA at specific palindromic sequences, leaving sticky ends. EcoRI (from Escherichia coli RY13) recognises GAATTC and cuts between G and A. Restriction endonuclease cuts inside the DNA; exonuclease removes nucleotides from the ends. Cloning vector: must have an origin of replication (ori), a selectable marker (antibiotic resistance genes such as ampᴿ, tetᴿ) and unique recognition sites. pBR322 is a common plasmid vector. Agrobacterium tumefaciens Ti plasmid is a natural vector for plant cells; it is disarmed before use. Host cells: bacteria, yeast, animal or plant cells. Bacterial cells are made competent with CaCl₂ and heat shock so that DNA can enter. Other methods: microinjection, biolistics (gene gun) and disarmed pathogen vectors. Gel electrophoresis separates DNA fragments by size. Negatively charged DNA moves towards the anode through an agarose gel; smaller fragments move farther. Bands are visualised with ethidium bromide under UV light.",
+          "estSeconds": 89,
+          "duration": "1:29",
+          "equations": [
+            {
+              "label": "Diagram: PCR — three steps per cycle",
+              "expr": "Def: Taq polymerase is thermostable because it comes from Thermus aquaticus, a bacterium of hot springs."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Principles and tools of genetic engineering\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Palindrome in DNA — A base sequence that reads the same on both strands when read in the 5′→3′ direction (for example GAATTC and its complement CTTAAG). Diagram: PCR — three step…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Palindrome in DNA — A base sequence that reads the same on both strands when read in the 5′→3′ direction (for example GAATTC and its complement CTTAAG). Diagram: PCR — three step…]"
+        },
+        {
+          "index": 3,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "PCR, bioreactors and the rDNA workflow",
+          "narration": "Next, PCR, bioreactors and the rDNA workflow. Polymerase chain reaction (PCR): denaturation at about 94 °C, annealing of primers at about 50–55 °C, and extension at 72 °C using thermostable Taq polymerase from Thermus aquaticus. Thirty cycles amplify DNA about a billion times (2³⁰). Isolation of genetic material: bacterial cells are treated with lysozyme; plant cells with cellulase; fungal cells with chitinase. RNA is removed with ribonuclease and protein with protease. DNA is then precipitated with chilled ethanol as fine fibres. Ligation: DNA fragments with complementary sticky ends are joined by DNA ligase. The recombinant DNA is transferred into the host, and transformed cells are selected using antibiotic markers. Bioreactor: a large vessel with an agitator (impeller), sparger (for air), oxygen, pH and temperature sensors, sampling ports and a cooling jacket. It gives a sterile environment for large-scale culture. Downstream processing: separation and purification, quality control, formulation with suitable preservatives, and clinical trials for drugs. The final product must be tested for safety and potency.",
+          "estSeconds": 73,
+          "duration": "1:13",
+          "equations": [
+            {
+              "label": "Diagram: pBR322 cloning vector",
+              "expr": "Def: A vector needs a marker and ori; without them the host cannot be selected or maintained."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"PCR, bioreactors and the rDNA workflow\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Vector — A carrier DNA molecule (plasmid, phage or cosmid) that can replicate in a host and carry a foreign gene."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Vector — A carrier DNA molecule (plasmid, phage or cosmid) that can replicate in a host and carry a foreign gene.]"
+        },
+        {
+          "index": 4,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Applications: medicine and agriculture",
+          "narration": "Next, Applications: medicine and agriculture. Human insulin (Humulin, Eli Lilly, 1983): the first genetically engineered insulin. Human insulin has two short polypeptide chains: A chain with 21 amino acids and B chain with 30 amino acids. In the human body, C peptide is removed during maturation. In bacteria, the two chains are produced separately and joined by disulphide bonds. Gene therapy: correction of a genetic defect by inserting a normal gene into cells. First done in 1990 for ADA (adenosine deaminase) deficiency, which causes SCID. Gene therapy is still experimental and raises ethical concerns. Molecular diagnosis: PCR detects very low amounts of pathogen DNA or RNA early (for example HIV, hepatitis, tuberculosis). ELISA detects antigens or antibodies, often based on enzyme-linked colour change. Transgenic animals: animals with foreign genes, used for medicine, vaccines and biological products. Rosie, a transgenic cow, produced human α-lactalbumin-enriched milk. Transgenic mice and sheep are also used as models and for organ transplantation research. Bt cotton: Bacillus thuringiensis contains cry genes (cryIAc, cryIIAb) that make a crystal protein toxic to bollworm larvae. The gene is inserted into cotton. Bt toxin is activated by the alkaline gut pH of the insect. Pest-resistant crops reduce pesticide use. RNA interference (RNAi): double-stranded RNA binds and silences a specific mRNA. It is used to protect tobacco from the nematode Meloidogyne incognita. Golden rice is GM rice fortified with β-carotene (vitamin A).",
+          "estSeconds": 103,
+          "duration": "1:43",
+          "equations": [
+            {
+              "label": "Terminology for full marks",
+              "expr": "Def: Bioreactor: a vessel for large-scale culture of genetically modified cells with controlled sterile conditions."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Applications: medicine and agriculture\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Transformation — The process by which a cell takes up and expresses foreign DNA from its surroundings."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Transformation — The process by which a cell takes up and expresses foreign DNA from its surroundings.]"
+        },
+        {
+          "index": 5,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Tissue culture, ethics and biopiracy",
+          "narration": "Finally, Tissue culture, ethics and biopiracy. Plant tissue culture: totipotency allows any plant cell to form a whole plant in a nutrient medium with auxins and cytokinins. Micropropagation produces thousands of plants from a small explant; meristem culture gives virus-free plants. Somaclonal variation is genetic variation in plants regenerated from tissue culture; it can create useful new varieties. Somatic hybridisation fuses protoplasts of different species to form a somatic hybrid (for example pomato from potato and tomato). Biopiracy: use of another country’s bioresources or traditional knowledge without permission or patent rights. Examples: Basmati rice and neem patents. GEAC (Genetic Engineering Approval Committee) regulates GM research and the release of GM organisms in India. Ethical issues: human cloning, genetic testing and privacy, bioweapons, release of GM organisms into the environment and the safety of GM foods. The Cartagena Protocol deals with biosafety. Question types: arrange the steps of rDNA technology in order, explain the role of restriction enzymes and ligase, write the PCR steps with temperatures, and discuss the advantages and risks of transgenic crops.",
+          "estSeconds": 77,
+          "duration": "1:17",
+          "equations": [
+            {
+              "label": "Exam traps",
+              "expr": "Def: Eli Lilly produced the first genetically engineered insulin in 1983. Do not call it a hormone made by recombinant bacteria without mentioning the two chains and disulphide bonds."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Tissue culture, ethics and biopiracy\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Biopiracy — Exploitation of biological resources or traditional knowledge without fair payment or permission."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Biopiracy — Exploitation of biological resources or traditional knowledge without fair payment or permission.]"
+        },
+        {
+          "index": 6,
+          "kind": "lab",
+          "arcBeat": "lab",
+          "title": "Virtual lab: agarose gel electrophoresis of DNA and PCR amplification",
+          "narration": "Now, let us step into the virtual lab. Virtual lab: agarose gel electrophoresis of DNA and PCR amplification. Our objective is simple. Separate DNA fragments of known sizes on a virtual agarose gel and calculate the amplification of a gene after a given number of PCR cycles. You will need Virtual electrophoresis apparatus with agarose gel; DNA sample and a DNA ladder (100 bp to 3000 bp); Loading dye, micropipette and power supply (100 V); TBE buffer; Ethidium bromide or safer stain and UV transilluminator; PCR tube simulator with temperature cycles. Follow these steps. Step 1. Prepare a 1% agarose gel and place it in the electrophoresis tank with TBE buffer. Step 2. Load the DNA ladder in the first lane and your sample in the next lane using a micropipette. Record the loading order. Step 3. Run the gel at 100 V for 45 minutes. In the virtual tank, watch the dye fronts move from the cathode (negative) to the anode (positive). Step 4. View the gel under UV. Compare the positions of the sample bands with the ladder bands and estimate the fragment sizes in base pairs. Step 5. In the PCR simulator, set the temperatures 94 °C, 55 °C and 72 °C for 30 cycles. Calculate the number of copies after 10, 20 and 30 cycles. Now look at the expected observations. Direction of DNA migration: From the negative electrode (cathode) to the positive electrode (anode). Smallest fragments: Move the farthest down the gel. Ladder bands: A series of known sizes (for example 100, 500, 1000, 2000 bp). Sample bands: Line up with ladder bands of the matching size. Copies after 10 PCR cycles: 2¹⁰ = 1024 copies from one template. Copies after 30 cycles: 2³⁰ ≈ 1.07 × 10⁹ copies. The key formulas are PCR amplification: Number of copies = 2ⁿ, where n = number of cycles. Mobility: Smaller fragments travel farther; distance is roughly proportional to 1/log(size). Human insulin chains: A chain: 21 amino acids; B chain: 30 amino acids; linked by disulphide bonds. Restriction site (EcoRI): 5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′ → sticky end AATT. Watch for these error sources. Loading too much DNA, giving thick smears instead of clear bands. Running the gel too long, so small fragments run off the gel. Forgotten loading dye, so the sample sinks or floats. Using the wrong buffer concentration or voltage, causing heating. Safety first. Ethidium bromide is a mutagen. Wear gloves and handle it in a fume hood; wash hands after use. UV light damages eyes and skin. Use a face shield and never look directly at the transilluminator. The electrophoresis tank uses high voltage. Turn off the power before opening the lid or touching the gel. Before you move on, answer this viva question. Why does DNA move towards the anode in gel electrophoresis? DNA molecules are negatively charged because of their phosphate groups. In an electric field, they move towards the positive electrode (anode). Smaller fragments move through the gel pores more easily, so they travel farther. Why is Taq polymerase used in PCR? PCR needs a DNA polymerase that survives repeated heating at 94 °C during denaturation. Taq polymerase, from the hot-spring bacterium Thermus aquaticus, is heat stable and works best near 72 °C.",
+          "estSeconds": 240,
+          "duration": "4:00",
+          "equations": [
+            {
+              "label": "PCR amplification",
+              "expr": "Number of copies = 2ⁿ, where n = number of cycles"
+            },
+            {
+              "label": "Mobility",
+              "expr": "Smaller fragments travel farther; distance is roughly proportional to 1/log(size)"
+            },
+            {
+              "label": "Human insulin chains",
+              "expr": "A chain: 21 amino acids; B chain: 30 amino acids; linked by disulphide bonds"
+            }
+          ],
+          "highlightCues": [
+            "Virtual lab bench view with the apparatus. Safety strip at the top of the screen. Buddy highlights the first expected observation and the viva question.",
+            "Buddy: Safety: Ethidium bromide is a mutagen. Wear gloves and handle it in a fume hood; wash hands after use. Expected: Direction of DNA migration → From the negative electrode (cathode) to the po…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: SUBJECT LAB — Safety: Ethidium bromide is a mutagen. Wear gloves and handle it in a fume hood; wash hands after use. Expected: Direction of DNA migration → From the negative electrode (cathode) to the po…]"
+        },
+        {
+          "index": 7,
+          "kind": "quiz",
+          "arcBeat": "example",
+          "title": "Separate Quiz — MCQ and Drills",
+          "narration": "It is quiz time. I will read each question, then pause, so you can think of your answer before I reveal it. Question 1. The three steps of a PCR cycle in the correct order are: A. Annealing, denaturation, extension. B. Denaturation, annealing, extension. C. Extension, denaturation, annealing. D. Denaturation, extension, annealing. [PAUSE 1.5s] The correct answer is option B: Denaturation, annealing, extension. First the double-stranded DNA is separated at 94 °C (denaturation), then primers bind at 50–55 °C (annealing), and Taq polymerase extends the new strand at 72 °C. Question 2. EcoRI cuts DNA at the sequence: A. GAATTC. B. GGATCC. C. AAGCTT. D. GTCGAC. [PAUSE 1.5s] The correct answer is option A: GAATTC. EcoRI recognises the palindromic sequence 5′-GAATTC-3′ and cuts between G and A, producing sticky ends with the overhang AATT. Question 3. Bt toxin in Bt cotton is harmful to insects because it: A. Blocks photosynthesis. B. Is activated by the alkaline pH of the insect gut and damages gut cells. C. Acts as a contact poison on the leaf surface. D. Prevents the insect from laying eggs. [PAUSE 1.5s] The correct answer is option B: Is activated by the alkaline pH of the insect gut and damages gut cells. The inactive crystal protein is eaten by the larva. The alkaline pH of the insect gut converts it into the active toxin, which binds gut epithelial cells and creates pores. Question 4. Human insulin is made of how many polypeptide chains, and what joins them? A. One chain; peptide bond. B. Two chains (A and B); disulphide bonds. C. Two chains; hydrogen bonds. D. Three chains; disulphide bonds. [PAUSE 1.5s] The correct answer is option B: Two chains (A and B); disulphide bonds. Mature human insulin has an A chain (21 amino acids) and a B chain (30 amino acids), linked by two interchain disulphide bonds and one intrachain disulphide bond in the A chain. Now for the short answer and numerical drills. Practice question 1. A single DNA molecule is amplified by PCR for 20 cycles. How many copies are produced? [PAUSE 2.5s] Answer: 2²⁰ = 1,048,576 copies (about 1.05 × 10⁶). Each cycle doubles the number of molecules. After n cycles, number = 2ⁿ. For n = 20, 2²⁰ = 1,048,576. Practice question 2. Arrange the steps of recombinant DNA technology in the correct order: ligation, isolation of DNA, transformation, cutting with restriction enzymes, selection of transformants, bioreactor. [PAUSE 2.5s] Answer: Isolation of DNA → cutting with restriction enzymes → ligation (insertion of the gene into the vector) → transformation (transfer into host) → selection of transformants → culture in a bioreactor → downstream processing.. Practice question 3. What is gene therapy? Give one example. [PAUSE 2.5s] Answer: Gene therapy is the correction of a genetic defect by delivering a normal gene into the cells or tissues of a patient. Example: ADA (adenosine deaminase) deficiency causing SCID was treated in 1990 by introducing a functional ADA gene into the patient’s lymphocytes, which were then returned to the body.. Count your score. If you scored below eighty percent, use the Retry Weak Topics filter on the chapter page and revise the matching notes.",
+          "estSeconds": 242,
+          "duration": "4:02",
+          "equations": [
+            {
+              "label": "PCR amplification",
+              "expr": "Number of copies = 2ⁿ, where n = number of cycles"
+            },
+            {
+              "label": "Mobility",
+              "expr": "Smaller fragments travel farther; distance is roughly proportional to 1/log(size)"
+            }
+          ],
+          "highlightCues": [
+            "Quiz card with one question at a time. A soft countdown ring marks each pause. Buddy shows a short hint on a wrong answer and the accuracy summary at the end.",
+            "Buddy: Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: PCR, Restriction enzymes, Bt crops, Insulin, PCR numerical, rDNA steps, Gene therapy. Targ…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: QUIZ — Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: PCR, Restriction enzymes, Bt crops, Insulin, PCR numerical, rDNA steps, Gene therapy. Targ…]"
+        },
+        {
+          "index": 8,
+          "kind": "recap",
+          "arcBeat": "recap",
+          "title": "Recap & Exam Tips",
+          "narration": "Before you go, here is the quick recap. Restriction enzymes, vectors and hosts. PCR and gel electrophoresis. Insulin, gene therapy and molecular diagnosis. Bt crops, RNAi and biopiracy. Keep these exam traps in mind. In PCR, denaturation is at 94 °C, annealing at 50–55 °C and extension at 72 °C. Do not mix the temperatures. Restriction enzymes cut at specific sites and leave sticky ends. DNA ligase joins the ends. Cuts require Mg²⁺ as a cofactor. Gel electrophoresis separates fragments by size, not by sequence. Smaller fragments travel farther towards the anode. You can download the notes, the lab sheet and this full script from the chapter page. Rewatch any segment from the guide, then try the practice quiz once more. Study calmly, and good luck.",
+          "estSeconds": 56,
+          "duration": "0:56",
+          "equations": [],
+          "highlightCues": [
+            "Formula board shows the three key formulas. Buddy gives a small nod. End card lists the download buttons and the Retry Weak Topics button.",
+            "Buddy: Revise: Restriction enzymes, vectors and hosts, PCR and gel electrophoresis, Insulin, gene therapy and molecular diagnosis, Bt crops, RNAi and biopiracy. Exam traps to avoid: In PCR, denaturation is at 94 °C, annealing at 50–55 °C and extension at 72 °C. Do not mix the temperatures. Download the notes and this script below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: RECAP — Revise: Restriction enzymes, vectors and hosts, PCR and gel electrophoresis, Insulin, gene therapy and molecular diagnosis, Bt crops, RNAi and biopiracy. Exam traps to avoid: In PCR, denaturation is at 94 °C, annealing at 50–55 °C and extension at 72 °C. Do not mix the temperatures. Download the notes and this script below.]"
+        }
+      ]
+    },
+    "labSpec": {
+      "title": "Virtual lab: agarose gel electrophoresis of DNA and PCR amplification",
+      "objective": "Separate DNA fragments of known sizes on a virtual agarose gel and calculate the amplification of a gene after a given number of PCR cycles.",
+      "interactive": false,
+      "pilotComponent": null,
+      "apparatus": [
+        "Virtual electrophoresis apparatus with agarose gel",
+        "DNA sample and a DNA ladder (100 bp to 3000 bp)",
+        "Loading dye, micropipette and power supply (100 V)",
+        "TBE buffer",
+        "Ethidium bromide or safer stain and UV transilluminator",
+        "PCR tube simulator with temperature cycles"
+      ],
+      "variables": [
+        {
+          "name": "PCR amplification",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Mobility",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Human insulin chains",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Restriction site (EcoRI)",
+          "unit": "",
+          "control": "slider"
+        }
+      ],
+      "expectedResult": [
+        "Direction of DNA migration: From the negative electrode (cathode) to the positive electrode (anode)",
+        "Smallest fragments: Move the farthest down the gel",
+        "Ladder bands: A series of known sizes (for example 100, 500, 1000, 2000 bp)",
+        "Sample bands: Line up with ladder bands of the matching size",
+        "Copies after 10 PCR cycles: 2¹⁰ = 1024 copies from one template",
+        "Copies after 30 cycles: 2³⁰ ≈ 1.07 × 10⁹ copies"
+      ],
+      "formulas": [
+        {
+          "label": "PCR amplification",
+          "expr": "Number of copies = 2ⁿ, where n = number of cycles"
+        },
+        {
+          "label": "Mobility",
+          "expr": "Smaller fragments travel farther; distance is roughly proportional to 1/log(size)"
+        },
+        {
+          "label": "Human insulin chains",
+          "expr": "A chain: 21 amino acids; B chain: 30 amino acids; linked by disulphide bonds"
+        },
+        {
+          "label": "Restriction site (EcoRI)",
+          "expr": "5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′ → sticky end AATT"
+        }
+      ],
+      "errors": [
+        "Loading too much DNA, giving thick smears instead of clear bands",
+        "Running the gel too long, so small fragments run off the gel",
+        "Forgotten loading dye, so the sample sinks or floats",
+        "Using the wrong buffer concentration or voltage, causing heating"
+      ],
+      "safety": [
+        "Ethidium bromide is a mutagen. Wear gloves and handle it in a fume hood; wash hands after use.",
+        "UV light damages eyes and skin. Use a face shield and never look directly at the transilluminator.",
+        "The electrophoresis tank uses high voltage. Turn off the power before opening the lid or touching the gel."
+      ],
+      "vivaQuestions": [
+        {
+          "question": "Why does DNA move towards the anode in gel electrophoresis?",
+          "answer": "DNA molecules are negatively charged because of their phosphate groups. In an electric field, they move towards the positive electrode (anode). Smaller fragments move through the gel pores more easily, so they travel farther."
+        },
+        {
+          "question": "Why is Taq polymerase used in PCR?",
+          "answer": "PCR needs a DNA polymerase that survives repeated heating at 94 °C during denaturation. Taq polymerase, from the hot-spring bacterium Thermus aquaticus, is heat stable and works best near 72 °C."
+        }
+      ]
+    },
+    "quizSpec": {
+      "separateFromNotesAndLabs": true,
+      "timerSupported": true,
+      "persistence": "localStorage",
+      "weakTopicRetry": true,
+      "questions": [
+        {
+          "id": "bio4-m1",
+          "type": "mcq",
+          "topicTags": [
+            "PCR"
+          ],
+          "prompt": "The three steps of a PCR cycle in the correct order are:",
+          "options": [
+            "Annealing, denaturation, extension",
+            "Denaturation, annealing, extension",
+            "Extension, denaturation, annealing",
+            "Denaturation, extension, annealing"
+          ],
+          "answerIndex": 1,
+          "answerText": "Denaturation, annealing, extension",
+          "hint": "Focus on “PCR”. Re-read the matching note block before you pick an option.",
+          "solution": "First the double-stranded DNA is separated at 94 °C (denaturation), then primers bind at 50–55 °C (annealing), and Taq polymerase extends the new strand at 72 °C."
+        },
+        {
+          "id": "bio4-m2",
+          "type": "mcq",
+          "topicTags": [
+            "Restriction enzymes"
+          ],
+          "prompt": "EcoRI cuts DNA at the sequence:",
+          "options": [
+            "GAATTC",
+            "GGATCC",
+            "AAGCTT",
+            "GTCGAC"
+          ],
+          "answerIndex": 0,
+          "answerText": "GAATTC",
+          "hint": "Focus on “Restriction enzymes”. Re-read the matching note block before you pick an option.",
+          "solution": "EcoRI recognises the palindromic sequence 5′-GAATTC-3′ and cuts between G and A, producing sticky ends with the overhang AATT."
+        },
+        {
+          "id": "bio4-m3",
+          "type": "mcq",
+          "topicTags": [
+            "Bt crops"
+          ],
+          "prompt": "Bt toxin in Bt cotton is harmful to insects because it:",
+          "options": [
+            "Blocks photosynthesis",
+            "Is activated by the alkaline pH of the insect gut and damages gut cells",
+            "Acts as a contact poison on the leaf surface",
+            "Prevents the insect from laying eggs"
+          ],
+          "answerIndex": 1,
+          "answerText": "Is activated by the alkaline pH of the insect gut and damages gut cells",
+          "hint": "Focus on “Bt crops”. Re-read the matching note block before you pick an option.",
+          "solution": "The inactive crystal protein is eaten by the larva. The alkaline pH of the insect gut converts it into the active toxin, which binds gut epithelial cells and creates pores."
+        },
+        {
+          "id": "bio4-m4",
+          "type": "mcq",
+          "topicTags": [
+            "Insulin"
+          ],
+          "prompt": "Human insulin is made of how many polypeptide chains, and what joins them?",
+          "options": [
+            "One chain; peptide bond",
+            "Two chains (A and B); disulphide bonds",
+            "Two chains; hydrogen bonds",
+            "Three chains; disulphide bonds"
+          ],
+          "answerIndex": 1,
+          "answerText": "Two chains (A and B); disulphide bonds",
+          "hint": "Focus on “Insulin”. Re-read the matching note block before you pick an option.",
+          "solution": "Mature human insulin has an A chain (21 amino acids) and a B chain (30 amino acids), linked by two interchain disulphide bonds and one intrachain disulphide bond in the A chain."
+        },
+        {
+          "id": "bio4-d1",
+          "type": "numerical",
+          "topicTags": [
+            "PCR numerical"
+          ],
+          "prompt": "A single DNA molecule is amplified by PCR for 20 cycles. How many copies are produced?",
+          "answerText": "2²⁰ = 1,048,576 copies (about 1.05 × 10⁶)",
+          "hint": "Write the formula or definition for “PCR numerical” first, then substitute values with units.",
+          "solution": "Each cycle doubles the number of molecules. After n cycles, number = 2ⁿ. For n = 20, 2²⁰ = 1,048,576."
+        },
+        {
+          "id": "bio4-d2",
+          "type": "short",
+          "topicTags": [
+            "rDNA steps"
+          ],
+          "prompt": "Arrange the steps of recombinant DNA technology in the correct order: ligation, isolation of DNA, transformation, cutting with restriction enzymes, selection of transformants, bioreactor.",
+          "answerText": "Isolation of DNA → cutting with restriction enzymes → ligation (insertion of the gene into the vector) → transformation (transfer into host) → selection of transformants → culture in a bioreactor → downstream processing.",
+          "hint": "Write the formula or definition for “rDNA steps” first, then substitute values with units.",
+          "solution": "Isolation of DNA → cutting with restriction enzymes → ligation (insertion of the gene into the vector) → transformation (transfer into host) → selection of transformants → culture in a bioreactor → downstream processing."
+        },
+        {
+          "id": "bio4-d3",
+          "type": "short",
+          "topicTags": [
+            "Gene therapy"
+          ],
+          "prompt": "What is gene therapy? Give one example.",
+          "answerText": "Gene therapy is the correction of a genetic defect by delivering a normal gene into the cells or tissues of a patient. Example: ADA (adenosine deaminase) deficiency causing SCID was treated in 1990 by introducing a functional ADA gene into the patient’s lymphocytes, which were then returned to the body.",
+          "hint": "Write the formula or definition for “Gene therapy” first, then substitute values with units.",
+          "solution": "Gene therapy is the correction of a genetic defect by delivering a normal gene into the cells or tissues of a patient. Example: ADA (adenosine deaminase) deficiency causing SCID was treated in 1990 by introducing a functional ADA gene into the patient’s lymphocytes, which were then returned to the body."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio-5",
+    "subject": "biology",
+    "chapterTitle": "Ecology & Environment",
+    "order": 5,
+    "branch": "Ecology & Environment",
+    "iscUnitId": "bio-5",
+    "pilot": false,
+    "videoSpec": {
+      "stylePreset": "single-studio-dark-slate",
+      "cameraPreset": "locked-front-board",
+      "accent": "#34d399",
+      "voice": {
+        "id": "SOFT_FEMALE",
+        "engine": "Microsoft Edge neural TTS (edge-tts)",
+        "voiceName": "en-IN-NeerjaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "pacing": "About 135–145 words per minute, warm and unhurried. Short sentence groups with a calm breath between them.",
+        "delivery": [
+          "Softer, natural female voice across the whole runtime of every chapter video. No voice change between segments.",
+          "Calm articulation. Pronounce scientific terms, equations and biological names clearly and slowly.",
+          "Keep the tone encouraging and relaxed. No hype, no dramatic advertising style.",
+          "Pause briefly (1.5 s) before revealing a quiz answer, and (2.5 s) before a numerical answer.",
+          "Avoid harsh sibilance: keep the rate slightly slow and the pitch slightly low."
+        ]
+      },
+      "background": "md",
+      "totalSeconds": 894,
+      "runtime": "14:54",
+      "segments": [
+        {
+          "index": 1,
+          "kind": "intro",
+          "arcBeat": "hook",
+          "title": "Intro & Hook",
+          "narration": "Welcome to this AETHERIA lesson on Ecology & Environment. Populations, ecosystems, energy flow, biodiversity, conservation and environmental issues. Only one-tenth of the energy in a blade of grass reaches the deer that eats it. That simple rule limits the length of every food chain. This chapter is Unit 5 of ISC Class XII Biology and carries ~12 marks. In this lesson, we will build the core concepts, walk through the quadrat sampling — population density and species diversity experiment, and finish with a short quiz. Keep a pen and paper ready. Let us begin calmly.",
+          "estSeconds": 42,
+          "duration": "0:42",
+          "equations": [],
+          "highlightCues": [
+            "Aria waves beside the chapter title card. Accent ring glows in the subject colour. Show the ISC unit number and marks chip.",
+            "Buddy: This chapter is Unit 05 of ISC Biology and carries ~12 marks. Notes, lab, quiz and this script are linked below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: INTRO / HOOK — This chapter is Unit 05 of ISC Biology and carries ~12 marks. Notes, lab, quiz and this script are linked below.]"
+        },
+        {
+          "index": 2,
+          "kind": "concept",
+          "arcBeat": "law",
+          "title": "Organisms, populations and interactions",
+          "narration": "First, Organisms, populations and interactions. Adaptations can be morphological (cactus spines, camouflage), physiological (desert animals excreting concentrated urine, aestivation) or behavioural (migration, courtship). Organisms are also classified by thermal tolerance (eurythermal and stenothermal) and water tolerance (euryhaline and stenohaline). Population attributes: size (N), natality, mortality, sex ratio and age distribution (pyramids: expanding, stable, declining). Exponential growth: N_t = N₀ e^(rt), where r is the intrinsic rate of natural increase. Logistic growth adds carrying capacity K: dN/dt = rN[(K − N)/K], giving a sigmoid (S-shaped) curve. Population interactions: mutualism (lichen: alga + fungus; mycorrhiza; fig–wasp; sea anemone–clownfish), competition (Darwin’s finches; Gause’s competitive exclusion principle: two competing species cannot coexist indefinitely on the same limiting resource), predation (starfish Pisaster controls mussels), parasitism (Cuscuta on hedge plants, liver fluke, malaria parasite; brood parasitism in koel), commensalism (clownfish with sea anemone, cattle egret with cattle), amensalism (secretions of Penicillium harm bacteria). Predation is a community-level interaction; the prey population is regulated by the predator, and the predator population follows the prey (cyclic fluctuations).",
+          "estSeconds": 75,
+          "duration": "1:15",
+          "equations": [
+            {
+              "label": "Diagram: energy flow and trophic levels",
+              "expr": "Def: Pyramid of energy is always upright; pyramids of number and biomass can be inverted."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Organisms, populations and interactions\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Carrying capacity (K) — The maximum population size that an environment can sustain indefinitely. Diagram: energy flow and trophic levels: Sun → producers (first trophic level) →…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Carrying capacity (K) — The maximum population size that an environment can sustain indefinitely. Diagram: energy flow and trophic levels: Sun → producers (first trophic level) →…]"
+        },
+        {
+          "index": 3,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Ecosystem: structure, energy flow and productivity",
+          "narration": "Next, Ecosystem: structure, energy flow and productivity. Ecosystem components: abiotic factors (temperature, water, light, soil) and biotic factors (producers, consumers, decomposers). Producers (autotrophs) fix solar energy; consumers are herbivores (primary), carnivores (secondary, tertiary); decomposers (bacteria and fungi) break down dead organic matter. Food chains are grazing (Grassland: grass → grasshopper → frog → snake → hawk) or detritus (dead leaves → earthworm → bird). Trophic levels are levels of energy transfer. Food webs are inter-connected food chains and are more stable. Energy flow is unidirectional: sun → producers → consumers → decomposers. Lindeman’s 10% law: only about 10% of the energy at one trophic level is transferred to the next; the rest is lost as heat in respiration. Ecological pyramids: pyramid of number (may be inverted, as in a single banyan tree supporting many insects), pyramid of biomass (may be inverted in ocean, where phytoplankton have less biomass than zooplankton) and pyramid of energy (always upright). Gross primary productivity (GPP) is the total organic matter fixed; net primary productivity (NPP) = GPP − respiration. Standing crop is the biomass present at a given time. Decomposition steps: fragmentation, leaching, catabolism, humification (humus is resistant to microbes) and mineralisation (inorganic nutrients released). Ecological succession: primary succession begins on bare rock with pioneer species (lichens and mosses) and takes a long time; secondary succession begins where vegetation was destroyed (faster). Hydrarch succession moves from water to forest; xerarch moves from dry rock to forest. Climax community is self-sustaining; the pioneer stage is not.",
+          "estSeconds": 111,
+          "duration": "1:51",
+          "equations": [
+            {
+              "label": "Diagram: logistic (S-shaped) population growth",
+              "expr": "Def: Exponential growth N_t = N₀ e^(rt) applies when resources are unlimited; no real population grows this way for long."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Ecosystem: structure, energy flow and productivity\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Ecosystem services — Benefits people get from ecosystems, such as oxygen, pollination, clean water and climate control."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Ecosystem services — Benefits people get from ecosystems, such as oxygen, pollination, clean water and climate control.]"
+        },
+        {
+          "index": 4,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Biodiversity and its conservation",
+          "narration": "Next, Biodiversity and its conservation. Levels of biodiversity: genetic (variation within a species), species (variety of species) and ecological (variety of ecosystems). India has about 8.1% of global species diversity and is one of the mega-diverse countries. Patterns: species diversity decreases from the equator to the poles (latitudinal gradient); the tropical Amazon rain forest has the greatest biodiversity. Species–area relationship: log S = log C + Z log A. For small areas, the slope Z is 0.1–0.2; for large areas such as entire continents, Z is 0.6–1.2. Causes of biodiversity loss: habitat loss and fragmentation (most important), over-exploitation (teak, rhinos), alien species invasion (Nile perch in Lake Victoria; water hyacinth), co-extinction (host–parasite, plant–pollinator). The IUCN Red List classifies species as extinct, critically endangered, endangered, vulnerable, etc. In-situ conservation: biodiversity hotspots (Western Ghats–Sri Lanka, Himalaya, Indo-Burma), biosphere reserves, national parks, wildlife sanctuaries and sacred groves. Ex-situ conservation: captive breeding, zoos, botanical gardens, gene banks, tissue culture and cryopreservation. Biodiversity hotspots have high species richness, high endemism and a high rate of habitat loss. India has two of the world’s hotspots (Western Ghats–Sri Lanka and Himalaya; some lists add Indo-Burma and Sundaland).",
+          "estSeconds": 84,
+          "duration": "1:24",
+          "equations": [
+            {
+              "label": "Terminology for full marks",
+              "expr": "Def: Biomagnification: increase in the concentration of a toxic substance at successive trophic levels."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Biodiversity and its conservation\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Hotspot — A biogeographic region with high species richness and high endemism that is under severe habitat threat."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Hotspot — A biogeographic region with high species richness and high endemism that is under severe habitat threat.]"
+        },
+        {
+          "index": 5,
+          "kind": "concept",
+          "arcBeat": "derive",
+          "title": "Environmental issues and their management",
+          "narration": "Finally, Environmental issues and their management. Air pollution: gases and dust cause respiratory diseases. Control methods: electrostatic precipitators (remove fine particles), scrubbers (remove SO₂), catalytic converters with unleaded petrol in vehicles. The Taj Mahal is affected by acid rain from SO₂ and NO₂. Water pollution: sewage adds organic matter and raises BOD; biomagnification of DDT increases its concentration at each trophic level (maximum in humans). Eutrophication from fertilisers causes algal blooms and fish deaths. Solid waste management: sanitary landfills, incineration and composting. E-waste and radioactive waste need special disposal. Recycling reduces the load on landfills. Greenhouse effect and global warming: CO₂, CH₄, CFCs and N₂O trap infrared radiation and raise global temperature. The Montreal Protocol (1987) phases out ozone-depleting substances such as CFCs. The ozone shield in the stratosphere absorbs UV radiation; its thinning causes the Antarctic ozone hole. Deforestation causes loss of habitat, soil erosion and floods. The Chipko movement (1970s) protected Himalayan forests through non-violent resistance; Joint Forest Management involves local communities in forest protection.",
+          "estSeconds": 74,
+          "duration": "1:14",
+          "equations": [
+            {
+              "label": "Exam traps",
+              "expr": "Def: 10% law: only about 10% of energy is transferred to the next trophic level, so the top consumer gets very little of the Sun’s energy."
+            }
+          ],
+          "highlightCues": [
+            "Formula board shows the key line for \"Environmental issues and their management\". Buddy points to the term chip at the side. Do not cover the equation.",
+            "Buddy: Key terms: Ecological succession — The gradual change in the species composition of a community over time, leading to a climax community."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: CONCEPT & DERIVATION — Key terms: Ecological succession — The gradual change in the species composition of a community over time, leading to a climax community.]"
+        },
+        {
+          "index": 6,
+          "kind": "lab",
+          "arcBeat": "lab",
+          "title": "Virtual lab: quadrat sampling — population density and species diversity",
+          "narration": "Now, let us step into the virtual lab. Virtual lab: quadrat sampling — population density and species diversity. Our objective is simple. Sample a virtual grassland with 1 m × 1 m quadrats, estimate the density and frequency of plant species, and calculate the Simpson index of diversity. You will need Virtual grassland with 10 random 1 m × 1 m quadrats; Quadrat frame (25 cm × 25 cm or 1 m × 1 m); Field notebook and identification chart; Calculator / spreadsheet for density and diversity index. Follow these steps. Step 1. Lay the quadrat frame at randomly chosen positions in the grassland. Count the number of individuals of each species inside each quadrat. Step 2. Compute density for each species: number of individuals / total area sampled. Express in individuals per m². Step 3. Compute frequency: percentage of quadrats in which a species occurs = (number of quadrats containing the species / total quadrats) × 100. Step 4. Tabulate the counts (nᵢ) and total individuals (N). Compute Simpson’s index D = 1 − Σ(nᵢ/N)² (higher D means higher diversity). Step 5. Compare a grazed and an ungrazed area: record which area has higher diversity and which has a dominant species. Now look at the expected observations. Number of quadrats sampled: 10 quadrats of 1 m × 1 m = 10 m² total area. Species A count per quadrat: Example: 4, 5, 3, 6, 4, 5, 3, 4, 5, 4 → mean 4.3 m⁻². Frequency of species A: Present in 10/10 quadrats = 100%. Simpson’s diversity index: Between 0 and 1; closer to 1 means higher diversity. Grazed vs ungrazed area: Ungrazed area usually shows higher species richness and diversity. The key formulas are Density: Density = total individuals of a species / total area sampled. Frequency: Frequency (%) = (quadrats with the species / total quadrats) × 100. Simpson’s index: D = 1 − Σ (nᵢ / N)², where nᵢ = individuals of species i, N = total individuals. Species–area relationship: log S = log C + Z log A. Logistic growth: dN/dt = rN[(K − N)/K]. Watch for these error sources. Non-random placement of quadrats (choosing only convenient spots). Species misidentification, especially of similar grasses. Counting edge plants inside the frame twice. Too few quadrats give an unreliable estimate of diversity. Safety first. Do not sample protected areas without permission. Avoid trampling vegetation and never pick endangered plants. Watch for snakes, insects and thorny plants in the field. Wear closed shoes and carry a first-aid kit. Wash hands after fieldwork and do not taste any plant material. Before you move on, answer this viva question. Why must quadrats be placed randomly? Random placement avoids bias. If quadrats are placed only in convenient spots, the counts over- or underestimate the real population. Random sampling gives a representative estimate. What does a high Simpson index mean? The Simpson index D = 1 − Σ(nᵢ/N)² measures evenness and diversity. When many species are present in similar numbers, Σ(nᵢ/N)² is small, so D is close to 1, showing high diversity.",
+          "estSeconds": 226,
+          "duration": "3:46",
+          "equations": [
+            {
+              "label": "Density",
+              "expr": "Density = total individuals of a species / total area sampled"
+            },
+            {
+              "label": "Frequency",
+              "expr": "Frequency (%) = (quadrats with the species / total quadrats) × 100"
+            },
+            {
+              "label": "Simpson’s index",
+              "expr": "D = 1 − Σ (nᵢ / N)², where nᵢ = individuals of species i, N = total individuals"
+            }
+          ],
+          "highlightCues": [
+            "Virtual lab bench view with the apparatus. Safety strip at the top of the screen. Buddy highlights the first expected observation and the viva question.",
+            "Buddy: Safety: Do not sample protected areas without permission. Avoid trampling vegetation and never pick endangered plants. Expected: Number of quadrats sampled → 10 quadrats of 1 m × 1 m = 10 m…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: SUBJECT LAB — Safety: Do not sample protected areas without permission. Avoid trampling vegetation and never pick endangered plants. Expected: Number of quadrats sampled → 10 quadrats of 1 m × 1 m = 10 m…]"
+        },
+        {
+          "index": 7,
+          "kind": "quiz",
+          "arcBeat": "example",
+          "title": "Separate Quiz — MCQ and Drills",
+          "narration": "It is quiz time. I will read each question, then pause, so you can think of your answer before I reveal it. Question 1. According to Lindeman’s 10% law, if producers fix 20,000 kJ of energy, the energy available to the secondary consumer is about: A. 2000 kJ. B. 200 kJ. C. 20 kJ. D. 2 kJ. [PAUSE 1.5s] The correct answer is option B: 200 kJ. Producers → primary consumer: 10% of 20,000 = 2000 kJ. Primary → secondary consumer: 10% of 2000 = 200 kJ. Question 2. The logistic growth equation dN/dt = rN[(K − N)/K] gives a curve that is: A. J-shaped with no limit. B. S-shaped (sigmoid) and levels off at K. C. Straight line. D. Exponential without carrying capacity. [PAUSE 1.5s] The correct answer is option B: S-shaped (sigmoid) and levels off at K. As N approaches the carrying capacity K, the term (K − N)/K falls towards zero and growth slows. The resulting curve is sigmoid (S-shaped). Question 3. The relationship between a clownfish and a sea anemone is an example of: A. Parasitism. B. Mutualism. C. Commensalism. D. Competition. [PAUSE 1.5s] The correct answer is option C: Commensalism. The clownfish gains protection from predators by living among the anemone’s stinging tentacles, while the anemone is not harmed or helped. One gains, the other is unaffected: commensalism. Question 4. Which of the following is an ex-situ method of conservation? A. National park. B. Biosphere reserve. C. Sacred grove. D. Cryopreservation in a gene bank. [PAUSE 1.5s] The correct answer is option D: Cryopreservation in a gene bank. Ex-situ conservation keeps species outside their natural habitat: zoos, botanical gardens, gene banks and cryopreservation. National parks, biosphere reserves and sacred groves are in-situ. Now for the short answer and numerical drills. Practice question 1. In a quadrat sample, species A has 30 individuals, species B has 20 and species C has 50. Find Simpson’s index D. [PAUSE 2.5s] Answer: D = 0.62. N = 100. Σ(nᵢ/N)² = (0.3)² + (0.2)² + (0.5)² = 0.09 + 0.04 + 0.25 = 0.38. D = 1 − 0.38 = 0.62. Practice question 2. What is carrying capacity? How does it limit population growth? [PAUSE 2.5s] Answer: Carrying capacity (K) is the maximum population size that an environment can support with the available resources. As N approaches K, resources become limiting, natality falls and mortality rises, so growth slows and the population levels off near K.. Practice question 3. What is biomagnification? Give one example and one harmful effect. [PAUSE 2.5s] Answer: Biomagnification is the increase in concentration of a toxic, non-degradable substance at successive trophic levels of a food chain. Example: DDT accumulates from water to plankton to fish to fish-eating birds, causing eggshell thinning. Mercury accumulates as methyl mercury and causes Minamata disease in humans.. Count your score. If you scored below eighty percent, use the Retry Weak Topics filter on the chapter page and revise the matching notes.",
+          "estSeconds": 226,
+          "duration": "3:46",
+          "equations": [
+            {
+              "label": "Density",
+              "expr": "Density = total individuals of a species / total area sampled"
+            },
+            {
+              "label": "Frequency",
+              "expr": "Frequency (%) = (quadrats with the species / total quadrats) × 100"
+            }
+          ],
+          "highlightCues": [
+            "Quiz card with one question at a time. A soft countdown ring marks each pause. Buddy shows a short hint on a wrong answer and the accuracy summary at the end.",
+            "Buddy: Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Energy flow, Population growth, Population interactions, Biodiversity, Simpson’s index, Lo…"
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: QUIZ — Try the quiz once without notes. If you miss one, Buddy gives a gentle hint. Weak topics to retry: Energy flow, Population growth, Population interactions, Biodiversity, Simpson’s index, Lo…]"
+        },
+        {
+          "index": 8,
+          "kind": "recap",
+          "arcBeat": "recap",
+          "title": "Recap & Exam Tips",
+          "narration": "Before you go, here is the quick recap. Population growth and interactions. Energy flow and ecological pyramids. Biodiversity hotspots and conservation. Pollution, ozone and climate change. Keep these exam traps in mind. Exponential growth is J-shaped and has no carrying capacity; logistic growth is S-shaped and slows as N approaches K. In decomposition, humus is formed by humification and is resistant to microbial action. Mineralisation releases inorganic nutrients from humus. Methyl mercury poisoning (Minamata disease) is a classic example of biomagnification. DDT concentration also increases from water to fish to birds. You can download the notes, the lab sheet and this full script from the chapter page. Rewatch any segment from the guide, then try the practice quiz once more. Study calmly, and good luck.",
+          "estSeconds": 56,
+          "duration": "0:56",
+          "equations": [],
+          "highlightCues": [
+            "Formula board shows the three key formulas. Buddy gives a small nod. End card lists the download buttons and the Retry Weak Topics button.",
+            "Buddy: Revise: Population growth and interactions, Energy flow and ecological pyramids, Biodiversity hotspots and conservation, Pollution, ozone and climate change. Exam traps to avoid: Exponential growth is J-shaped and has no carrying capacity; logistic growth is S-shaped and slows as N approaches K. Download the notes and this script below."
+          ],
+          "voiceTag": "[VOICE: SOFT_FEMALE]",
+          "buddyCue": "[BUDDY_CUE: RECAP — Revise: Population growth and interactions, Energy flow and ecological pyramids, Biodiversity hotspots and conservation, Pollution, ozone and climate change. Exam traps to avoid: Exponential growth is J-shaped and has no carrying capacity; logistic growth is S-shaped and slows as N approaches K. Download the notes and this script below.]"
+        }
+      ]
+    },
+    "labSpec": {
+      "title": "Virtual lab: quadrat sampling — population density and species diversity",
+      "objective": "Sample a virtual grassland with 1 m × 1 m quadrats, estimate the density and frequency of plant species, and calculate the Simpson index of diversity.",
+      "interactive": false,
+      "pilotComponent": null,
+      "apparatus": [
+        "Virtual grassland with 10 random 1 m × 1 m quadrats",
+        "Quadrat frame (25 cm × 25 cm or 1 m × 1 m)",
+        "Field notebook and identification chart",
+        "Calculator / spreadsheet for density and diversity index"
+      ],
+      "variables": [
+        {
+          "name": "Density",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Frequency",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Simpson’s index",
+          "unit": "",
+          "control": "slider"
+        },
+        {
+          "name": "Species–area relationship",
+          "unit": "",
+          "control": "slider"
+        }
+      ],
+      "expectedResult": [
+        "Number of quadrats sampled: 10 quadrats of 1 m × 1 m = 10 m² total area",
+        "Species A count per quadrat: Example: 4, 5, 3, 6, 4, 5, 3, 4, 5, 4 → mean 4.3 m⁻²",
+        "Frequency of species A: Present in 10/10 quadrats = 100%",
+        "Simpson’s diversity index: Between 0 and 1; closer to 1 means higher diversity",
+        "Grazed vs ungrazed area: Ungrazed area usually shows higher species richness and diversity"
+      ],
+      "formulas": [
+        {
+          "label": "Density",
+          "expr": "Density = total individuals of a species / total area sampled"
+        },
+        {
+          "label": "Frequency",
+          "expr": "Frequency (%) = (quadrats with the species / total quadrats) × 100"
+        },
+        {
+          "label": "Simpson’s index",
+          "expr": "D = 1 − Σ (nᵢ / N)², where nᵢ = individuals of species i, N = total individuals"
+        },
+        {
+          "label": "Species–area relationship",
+          "expr": "log S = log C + Z log A"
+        },
+        {
+          "label": "Logistic growth",
+          "expr": "dN/dt = rN[(K − N)/K]"
+        }
+      ],
+      "errors": [
+        "Non-random placement of quadrats (choosing only convenient spots)",
+        "Species misidentification, especially of similar grasses",
+        "Counting edge plants inside the frame twice",
+        "Too few quadrats give an unreliable estimate of diversity"
+      ],
+      "safety": [
+        "Do not sample protected areas without permission. Avoid trampling vegetation and never pick endangered plants.",
+        "Watch for snakes, insects and thorny plants in the field. Wear closed shoes and carry a first-aid kit.",
+        "Wash hands after fieldwork and do not taste any plant material."
+      ],
+      "vivaQuestions": [
+        {
+          "question": "Why must quadrats be placed randomly?",
+          "answer": "Random placement avoids bias. If quadrats are placed only in convenient spots, the counts over- or underestimate the real population. Random sampling gives a representative estimate."
+        },
+        {
+          "question": "What does a high Simpson index mean?",
+          "answer": "The Simpson index D = 1 − Σ(nᵢ/N)² measures evenness and diversity. When many species are present in similar numbers, Σ(nᵢ/N)² is small, so D is close to 1, showing high diversity."
+        }
+      ]
+    },
+    "quizSpec": {
+      "separateFromNotesAndLabs": true,
+      "timerSupported": true,
+      "persistence": "localStorage",
+      "weakTopicRetry": true,
+      "questions": [
+        {
+          "id": "bio5-m1",
+          "type": "mcq",
+          "topicTags": [
+            "Energy flow"
+          ],
+          "prompt": "According to Lindeman’s 10% law, if producers fix 20,000 kJ of energy, the energy available to the secondary consumer is about:",
+          "options": [
+            "2000 kJ",
+            "200 kJ",
+            "20 kJ",
+            "2 kJ"
+          ],
+          "answerIndex": 1,
+          "answerText": "200 kJ",
+          "hint": "Focus on “Energy flow”. Re-read the matching note block before you pick an option.",
+          "solution": "Producers → primary consumer: 10% of 20,000 = 2000 kJ. Primary → secondary consumer: 10% of 2000 = 200 kJ."
+        },
+        {
+          "id": "bio5-m2",
+          "type": "mcq",
+          "topicTags": [
+            "Population growth"
+          ],
+          "prompt": "The logistic growth equation dN/dt = rN[(K − N)/K] gives a curve that is:",
+          "options": [
+            "J-shaped with no limit",
+            "S-shaped (sigmoid) and levels off at K",
+            "Straight line",
+            "Exponential without carrying capacity"
+          ],
+          "answerIndex": 1,
+          "answerText": "S-shaped (sigmoid) and levels off at K",
+          "hint": "Focus on “Population growth”. Re-read the matching note block before you pick an option.",
+          "solution": "As N approaches the carrying capacity K, the term (K − N)/K falls towards zero and growth slows. The resulting curve is sigmoid (S-shaped)."
+        },
+        {
+          "id": "bio5-m3",
+          "type": "mcq",
+          "topicTags": [
+            "Population interactions"
+          ],
+          "prompt": "The relationship between a clownfish and a sea anemone is an example of:",
+          "options": [
+            "Parasitism",
+            "Mutualism",
+            "Commensalism",
+            "Competition"
+          ],
+          "answerIndex": 2,
+          "answerText": "Commensalism",
+          "hint": "Focus on “Population interactions”. Re-read the matching note block before you pick an option.",
+          "solution": "The clownfish gains protection from predators by living among the anemone’s stinging tentacles, while the anemone is not harmed or helped. One gains, the other is unaffected: commensalism."
+        },
+        {
+          "id": "bio5-m4",
+          "type": "mcq",
+          "topicTags": [
+            "Biodiversity"
+          ],
+          "prompt": "Which of the following is an ex-situ method of conservation?",
+          "options": [
+            "National park",
+            "Biosphere reserve",
+            "Sacred grove",
+            "Cryopreservation in a gene bank"
+          ],
+          "answerIndex": 3,
+          "answerText": "Cryopreservation in a gene bank",
+          "hint": "Focus on “Biodiversity”. Re-read the matching note block before you pick an option.",
+          "solution": "Ex-situ conservation keeps species outside their natural habitat: zoos, botanical gardens, gene banks and cryopreservation. National parks, biosphere reserves and sacred groves are in-situ."
+        },
+        {
+          "id": "bio5-d1",
+          "type": "numerical",
+          "topicTags": [
+            "Simpson’s index"
+          ],
+          "prompt": "In a quadrat sample, species A has 30 individuals, species B has 20 and species C has 50. Find Simpson’s index D.",
+          "answerText": "D = 0.62",
+          "hint": "Write the formula or definition for “Simpson’s index” first, then substitute values with units.",
+          "solution": "N = 100. Σ(nᵢ/N)² = (0.3)² + (0.2)² + (0.5)² = 0.09 + 0.04 + 0.25 = 0.38. D = 1 − 0.38 = 0.62."
+        },
+        {
+          "id": "bio5-d2",
+          "type": "short",
+          "topicTags": [
+            "Logistic growth"
+          ],
+          "prompt": "What is carrying capacity? How does it limit population growth?",
+          "answerText": "Carrying capacity (K) is the maximum population size that an environment can support with the available resources. As N approaches K, resources become limiting, natality falls and mortality rises, so growth slows and the population levels off near K.",
+          "hint": "Write the formula or definition for “Logistic growth” first, then substitute values with units.",
+          "solution": "Carrying capacity (K) is the maximum population size that an environment can support with the available resources. As N approaches K, resources become limiting, natality falls and mortality rises, so growth slows and the population levels off near K."
+        },
+        {
+          "id": "bio5-d3",
+          "type": "short",
+          "topicTags": [
+            "Environmental issues"
+          ],
+          "prompt": "What is biomagnification? Give one example and one harmful effect.",
+          "answerText": "Biomagnification is the increase in concentration of a toxic, non-degradable substance at successive trophic levels of a food chain. Example: DDT accumulates from water to plankton to fish to fish-eating birds, causing eggshell thinning. Mercury accumulates as methyl mercury and causes Minamata disease in humans.",
+          "hint": "Write the formula or definition for “Environmental issues” first, then substitute values with units.",
+          "solution": "Biomagnification is the increase in concentration of a toxic, non-degradable substance at successive trophic levels of a food chain. Example: DDT accumulates from water to plankton to fish to fish-eating birds, causing eggshell thinning. Mercury accumulates as methyl mercury and causes Minamata disease in humans."
+        }
+      ]
+    }
+  }
+]

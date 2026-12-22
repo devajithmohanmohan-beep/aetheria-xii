@@ -1,0 +1,448 @@
+{
+  "generatedBy": "scripts/generate-curriculum.ts",
+  "voice": "en-IN-NeerjaNeural (SOFT_FEMALE)",
+  "stylePreset": "single-studio-dark-slate",
+  "subjects": [
+    "chemistry",
+    "physics",
+    "biology",
+    "mathematics"
+  ],
+  "totalChapters": 33,
+  "playablePilotChapters": [
+    "chm-2",
+    "chm-3",
+    "phy-4",
+    "phy-7",
+    "bio-1",
+    "bio-2",
+    "mth-4",
+    "mth-5"
+  ],
+  "queuedForInteractiveLabs": [
+    {
+      "id": "chm-1",
+      "title": "Solutions",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-4",
+      "title": "d- and f-Block Elements",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-5",
+      "title": "Coordination Compounds",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-6",
+      "title": "Haloalkanes & Haloarenes",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-7",
+      "title": "Alcohols, Phenols & Ethers",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-8",
+      "title": "Aldehydes, Ketones & Carboxylic Acids",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-9",
+      "title": "Organic Compounds Containing Nitrogen",
+      "subject": "chemistry"
+    },
+    {
+      "id": "chm-10",
+      "title": "Biomolecules",
+      "subject": "chemistry"
+    },
+    {
+      "id": "phy-1",
+      "title": "Electrostatics",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-2",
+      "title": "Current Electricity",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-3",
+      "title": "Magnetic Effects of Current & Magnetism",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-5",
+      "title": "Electromagnetic Waves",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-6",
+      "title": "Optics (Ray & Wave Optics)",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-8",
+      "title": "Atoms & Nuclei",
+      "subject": "physics"
+    },
+    {
+      "id": "phy-9",
+      "title": "Electronic Devices",
+      "subject": "physics"
+    },
+    {
+      "id": "bio-3",
+      "title": "Biology & Human Welfare",
+      "subject": "biology"
+    },
+    {
+      "id": "bio-4",
+      "title": "Biotechnology & Its Applications",
+      "subject": "biology"
+    },
+    {
+      "id": "bio-5",
+      "title": "Ecology & Environment",
+      "subject": "biology"
+    },
+    {
+      "id": "mth-1",
+      "title": "Relations & Functions",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-2",
+      "title": "Inverse Trigonometric Functions",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-3",
+      "title": "Matrices & Determinants",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-6",
+      "title": "Differential Equations",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-7",
+      "title": "Probability & Bayes’ Theorem",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-8",
+      "title": "Vectors, 3D Geometry & Area",
+      "subject": "mathematics"
+    },
+    {
+      "id": "mth-9",
+      "title": "Application of Calculus, Regression & LPP",
+      "subject": "mathematics"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chm-1",
+      "subject": "chemistry",
+      "chapterTitle": "Solutions",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "11:13",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-2",
+      "subject": "chemistry",
+      "chapterTitle": "Electrochemistry",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "11:40",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-3",
+      "subject": "chemistry",
+      "chapterTitle": "Chemical Kinetics",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "11:51",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-4",
+      "subject": "chemistry",
+      "chapterTitle": "d- and f-Block Elements",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "11:03",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-5",
+      "subject": "chemistry",
+      "chapterTitle": "Coordination Compounds",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "10:50",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-6",
+      "subject": "chemistry",
+      "chapterTitle": "Haloalkanes & Haloarenes",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "12:17",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-7",
+      "subject": "chemistry",
+      "chapterTitle": "Alcohols, Phenols & Ethers",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "11:36",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-8",
+      "subject": "chemistry",
+      "chapterTitle": "Aldehydes, Ketones & Carboxylic Acids",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "11:31",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-9",
+      "subject": "chemistry",
+      "chapterTitle": "Organic Compounds Containing Nitrogen",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "12:58",
+      "quizQuestions": 7
+    },
+    {
+      "id": "chm-10",
+      "subject": "chemistry",
+      "chapterTitle": "Biomolecules",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "12:56",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-1",
+      "subject": "physics",
+      "chapterTitle": "Electrostatics",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:23",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-2",
+      "subject": "physics",
+      "chapterTitle": "Current Electricity",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:23",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-3",
+      "subject": "physics",
+      "chapterTitle": "Magnetic Effects of Current & Magnetism",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:16",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-4",
+      "subject": "physics",
+      "chapterTitle": "Electromagnetic Induction & Alternating Currents",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "13:19",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-5",
+      "subject": "physics",
+      "chapterTitle": "Electromagnetic Waves",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "12:55",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-6",
+      "subject": "physics",
+      "chapterTitle": "Optics (Ray & Wave Optics)",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "14:07",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-7",
+      "subject": "physics",
+      "chapterTitle": "Dual Nature of Radiation & Matter",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "12:59",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-8",
+      "subject": "physics",
+      "chapterTitle": "Atoms & Nuclei",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:07",
+      "quizQuestions": 7
+    },
+    {
+      "id": "phy-9",
+      "subject": "physics",
+      "chapterTitle": "Electronic Devices",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "14:13",
+      "quizQuestions": 7
+    },
+    {
+      "id": "bio-1",
+      "subject": "biology",
+      "chapterTitle": "Reproduction",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "14:06",
+      "quizQuestions": 7
+    },
+    {
+      "id": "bio-2",
+      "subject": "biology",
+      "chapterTitle": "Genetics & Evolution",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "15:35",
+      "quizQuestions": 7
+    },
+    {
+      "id": "bio-3",
+      "subject": "biology",
+      "chapterTitle": "Biology & Human Welfare",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:32",
+      "quizQuestions": 7
+    },
+    {
+      "id": "bio-4",
+      "subject": "biology",
+      "chapterTitle": "Biotechnology & Its Applications",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "15:20",
+      "quizQuestions": 7
+    },
+    {
+      "id": "bio-5",
+      "subject": "biology",
+      "chapterTitle": "Ecology & Environment",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "14:54",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-1",
+      "subject": "mathematics",
+      "chapterTitle": "Relations & Functions",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "14:45",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-2",
+      "subject": "mathematics",
+      "chapterTitle": "Inverse Trigonometric Functions",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "11:35",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-3",
+      "subject": "mathematics",
+      "chapterTitle": "Matrices & Determinants",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "12:50",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-4",
+      "subject": "mathematics",
+      "chapterTitle": "Continuity, Differentiability & Applications",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "13:51",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-5",
+      "subject": "mathematics",
+      "chapterTitle": "Integrals & Applications",
+      "pilot": true,
+      "segments": 8,
+      "runtime": "13:33",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-6",
+      "subject": "mathematics",
+      "chapterTitle": "Differential Equations",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:21",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-7",
+      "subject": "mathematics",
+      "chapterTitle": "Probability & Bayes’ Theorem",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "13:03",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-8",
+      "subject": "mathematics",
+      "chapterTitle": "Vectors, 3D Geometry & Area",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "15:37",
+      "quizQuestions": 7
+    },
+    {
+      "id": "mth-9",
+      "subject": "mathematics",
+      "chapterTitle": "Application of Calculus, Regression & LPP",
+      "pilot": false,
+      "segments": 8,
+      "runtime": "14:32",
+      "quizQuestions": 7
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+/* ================================================================
+   AETHERIA XII — Buddy PiP overlay, video library link, responsive
+   ================================================================ */
+
+/* ---------- Buddy PiP overlay (fixed, above hub and library) ---------- */
+.buddy-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  font-family: var(--font-body);
+}
+.buddy-card {
+  background: rgba(8, 12, 22, 0.97);
+  border: 1px solid color-mix(in srgb, var(--buddy-accent) 55%, transparent);
+  border-radius: 18px;
+  padding: 12px 13px 13px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(18px);
+}
+.buddy-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.buddy-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #05070d;
+  background: radial-gradient(circle at 35% 30%, #ffffff, color-mix(in srgb, var(--buddy-accent) 75%, #0b1220) 72%);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--buddy-accent) 55%, transparent);
+}
+.buddy-avatar.talking {
+  animation: buddyPulse 1s ease-in-out infinite;
+}
+@keyframes buddyPulse {
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 24px var(--buddy-accent);
+  }
+}
+.buddy-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.buddy-who strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+.buddy-who span {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.buddy-controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.buddy-ctrl {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  color: var(--text-dim);
+}
+.buddy-ctrl:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-bright);
+}
+.buddy-ctrl:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.buddy-role {
+  margin: 9px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--buddy-accent);
+}
+.buddy-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  max-height: 118px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.buddy-detail {
+  margin: 8px 0 0;
+  padding: 8px 0 0 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-height: 140px;
+  overflow-y: auto;
+}
+.buddy-detail li {
+  margin-bottom: 5px;
+}
+.buddy-dock.minimized {
+  width: auto;
+}
+.buddy-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.97);
+  border: 1px solid color-mix(in srgb, var(--buddy-accent) 55%, transparent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.buddy-mini-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+.buddy-mini-label em {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 9.5px;
+  color: var(--text-dim);
+}
+
+/* ---------- Video Library integration ---------- */
+.player-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fef3c7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.player-hub-btn:hover {
+  background: rgba(251, 191, 36, 0.22);
+}
+.player-topbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+/* Keep player content clear of the fixed Buddy dock (no overlapping overlays). */
+.player-wrap.has-buddy .player-tabbody {
+  padding-bottom: 210px;
+}
+.player-wrap.has-buddy .player-title-block {
+  margin-bottom: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hub-notes-layout,
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cq-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cq-scoreboard {
+    max-width: 320px;
+  }
+  .hub-hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hub-hero-num {
+    font-size: 44px;
+  }
+  .hub-tabs {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .hub-tab {
+    flex: 0 0 auto;
+    min-width: 150px;
+  }
+  .hub-tab-text em {
+    display: none;
+  }
+  .hub-page {
+    padding: 20px 16px 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hub-screen {
+    padding-bottom: 190px;
+  }
+  .hub-topbar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    row-gap: 8px;
+  }
+  .hub-breadcrumb {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .hub-breadcrumb em {
+    display: none;
+  }
+  .hub-card,
+  .cq-wrap {
+    padding: 16px 15px;
+  }
+  .chapter-hero,
+  .hub-hero {
+    padding: 18px 16px;
+  }
+  .hub-footer-nav {
+    grid-template-columns: 1fr;
+  }
+  .hub-tab {
+    min-width: 136px;
+    padding: 10px 11px;
+  }
+  .buddy-dock {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-width: none;
+  }
+  .buddy-dock.minimized {
+    left: auto;
+    right: 10px;
+  }
+  .buddy-text {
+    max-height: 96px;
+  }
+  .buddy-detail {
+    max-height: 110px;
+  }
+  .player-wrap.has-buddy {
+    padding-bottom: 170px;
+  }
+  .player-wrap.has-buddy .player-tabbody {
+    padding-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy-avatar.talking {
+    animation: none;
+  }
+  .hub-chapter-card,
+  .hub-trigger {
+    transition: none;
+  }
+}
