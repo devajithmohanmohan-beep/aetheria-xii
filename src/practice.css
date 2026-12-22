@@ -629,7 +629,10 @@
 .pq-pdf-head h3 { margin: 0; font-size: 0.95rem; color: #f1f5f9; }
 .pq-pdf-actions { display: flex; gap: 8px; align-items: center; }
 .pq-pdf-actions a, .pq-pdf-actions button { color: #e2e8f0; text-decoration: none; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.25); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer; }
-.pq-pdf-frame { flex: 1; width: 100%; border: none; background: #fff; }
+.pq-pdf-viewer { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; overflow: auto; padding: 12px; background: #0b1220; }
+.pq-pdf-canvas { max-width: 100%; height: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.pq-pdf-status { color: #e2e8f0; margin: 24px 0; }
+.pq-pdf-pager { display: flex; gap: 10px; align-items: center; color: #e2e8f0; }
 @media (max-width: 640px) {
   .pq-pdf-panel { height: 92vh; }
 }

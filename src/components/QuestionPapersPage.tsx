@@ -5,6 +5,9 @@ import type { PapersSubject } from '../lib/route';
 import { HUB_SUBJECT_META } from '../data/hub';
 import { goHome, openChapter, openHub, openPapers, openPractice } from '../lib/route';
 import { downloadText } from '../lib/download';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 import { loadSubjectBank, shardsForSubject, QBANK_TOTALS } from '../qbank/loadBank';
 import type { BankQuestion } from '../qbank/types';
 
@@ -145,6 +148,11 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
   });
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [pdfView, setPdfView] = useState<{ title: string; url: string } | null>(null);
+  const [pdfDoc, setPdfDoc] = useState<any>(null);
+  const [pdfPage, setPdfPage] = useState(1);
+  const [pdfPages, setPdfPages] = useState(0);
+  const [pdfError, setPdfError] = useState('');
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     if (!pdfView) return;
@@ -154,6 +162,49 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [pdfView]);
+
+  useEffect(() => {
+    if (!pdfView) {
+      setPdfDoc(null);
+      setPdfPages(0);
+      setPdfPage(1);
+      setPdfError('');
+      return;
+    }
+    let cancelled = false;
+    setPdfDoc(null);
+    setPdfPages(0);
+    setPdfPage(1);
+    setPdfError('');
+    const proxyUrl = `/pdf-proxy?url=${encodeURIComponent(pdfView.url)}`;
+    pdfjsLib.getDocument({ url: proxyUrl }).promise
+      .then((doc: any) => {
+        if (cancelled) return;
+        setPdfDoc(doc);
+        setPdfPages(doc.numPages);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setPdfError(err instanceof Error ? err.message : 'Failed to load PDF');
+      });
+    return () => { cancelled = true; };
+  }, [pdfView]);
+
+  useEffect(() => {
+    if (!pdfDoc || !canvasRef.current) return;
+    let cancelled = false;
+    pdfDoc.getPage(pdfPage).then((page: any) => {
+      if (cancelled || !canvasRef.current) return;
+      const viewport = page.getViewport({ scale: 1.25 });
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      page.render({ canvasContext: ctx, viewport }).promise.catch(() => {});
+    });
+    return () => { cancelled = true; };
+  }, [pdfDoc, pdfPage]);
 
   useEffect(() => {
     let alive = true;
@@ -490,9 +541,18 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
                 <button onClick={() => setPdfView(null)} aria-label="Close PDF viewer"><X size={16} /></button>
               </div>
             </div>
-            <object className="pq-pdf-frame" data={pdfView.url} type="application/pdf" title={pdfView.title}>
-              <p>PDF preview is not available in this browser. Use Open in new tab or Download.</p>
-            </object>
+            <div className="pq-pdf-viewer">
+              {pdfError && <p className="pq-pdf-status">Could not load PDF: {pdfError}</p>}
+              {!pdfDoc && !pdfError && <p className="pq-pdf-status">Loading PDF...</p>}
+              <canvas ref={canvasRef} className="pq-pdf-canvas" />
+              {pdfPages > 1 && (
+                <div className="pq-pdf-pager">
+                  <button onClick={() => setPdfPage((p) => Math.max(1, p - 1))} disabled={pdfPage <= 1}>Previous</button>
+                  <span>Page {pdfPage} of {pdfPages}</span>
+                  <button onClick={() => setPdfPage((p) => Math.min(pdfPages, p + 1))} disabled={pdfPage >= pdfPages}>Next</button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
