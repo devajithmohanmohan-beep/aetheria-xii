@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Atom, BookOpen, Clock, Compass, FileText, Film, Menu, Pause, Play, Sparkles, Target, X, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Atom, BarChart3, BookOpen, Clock, Compass, FileText, Film, Menu, Pause, Play, Search, Sparkles, Target, X, Zap } from 'lucide-react';
 import { SUBJECTS, SubjectId, WeightTier, getSubjectById } from './data/syllabus';
 import { AI_LESSONS, LIBRARY_SUBJECT_META, SCENE_LABELS, LibrarySubject, getLessonById } from './data/library';
 import { getChapter } from './data/hub';
@@ -7,6 +7,7 @@ import type { HubTab } from './data/hub/types';
 import type { SceneManager } from './three/SceneManager';
 import { ActiveView, DEFAULT_LAB_CONFIG, HoverInfo, LabConfig, MotionMode } from './three/types';
 import { SyllabusDrawer } from './components/SyllabusDrawer';
+import { ErrorBoundary } from './components/ErrorBoundary';
 const LabControls = lazy(() => import('./components/LabControls').then((m) => ({ default: m.LabControls })));
 const QuizModal = lazy(() => import('./components/QuizModal').then((m) => ({ default: m.QuizModal })));
 const VideoLibrary = lazy(() => import('./components/VideoLibrary').then((m) => ({ default: m.VideoLibrary })));
@@ -14,9 +15,12 @@ const SubjectHub = lazy(() => import('./components/SubjectHub').then((m) => ({ d
 const ChapterPage = lazy(() => import('./components/ChapterPage').then((m) => ({ default: m.ChapterPage })));
 const PracticePage = lazy(() => import('./components/PracticePage').then((m) => ({ default: m.PracticePage })));
 const QuestionPapersPage = lazy(() => import('./components/QuestionPapersPage').then((m) => ({ default: m.QuestionPapersPage })));
+const ContentSearch = lazy(() => import('./components/ContentSearch').then((m) => ({ default: m.ContentSearch })));
+const BackupRestore = lazy(() => import('./components/BackupRestore').then((m) => ({ default: m.BackupRestore })));
+const MasteryDashboard = lazy(() => import('./components/MasteryDashboard').then((m) => ({ default: m.MasteryDashboard })));
 
 import { goHome, navigateHash, openChapter, openHub, openPapers, openPractice, useHashRoute } from './lib/route';
-import { setSeo } from './lib/seo';
+import { setSeo, courseJsonLd } from './lib/seo';
 
 const STORAGE_KEY = 'aetheria_xii_mastered_v1';
 
@@ -39,6 +43,8 @@ export default function App() {
   const [config, setConfig] = useState<LabConfig>(DEFAULT_LAB_CONFIG);
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [masteryOpen, setMasteryOpen] = useState(false);
   const [hoverInfo, setHoverInfo] = useState<HoverInfo | null>(null);
   const [quizOpen, setQuizOpen] = useState<null | 'all' | SubjectId>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
@@ -47,20 +53,31 @@ export default function App() {
 
   useEffect(() => {
     if (route.name === 'practice') {
-      setSeo('Question Bank — AETHERIA XII', 'Practice ISC Class XII questions by subject, chapter and difficulty.');
+      setSeo('Question Bank — AETHERIA XII', 'Practice ISC Class XII questions by subject, chapter and difficulty.', courseJsonLd('ISC Question Bank', 'Practice ISC Class XII questions by subject, chapter and difficulty.'));
     } else if (route.name === 'papers') {
-      setSeo('Question Papers — AETHERIA XII', 'Year-wise mock papers and official past paper sources.');
+      setSeo('Question Papers — AETHERIA XII', 'Year-wise mock papers and official past paper sources.', courseJsonLd('ISC Question Papers', 'Year-wise mock papers and official past paper sources.'));
     } else if (route.name === 'hub') {
-      setSeo('Study Hub — AETHERIA XII', 'Chapter-wise notes, labs and quizzes for ISC Class XII.');
+      setSeo('Study Hub — AETHERIA XII', 'Chapter-wise notes, labs and quizzes for ISC Class XII.', courseJsonLd('ISC Study Hub', 'Chapter-wise notes, labs and quizzes for ISC Class XII.'));
     } else if (route.name === 'chapter' && routeChapter) {
-      setSeo(`${routeChapter.title} — AETHERIA XII`, routeChapter.tagline);
+      setSeo(`${routeChapter.title} — AETHERIA XII`, routeChapter.tagline, courseJsonLd(routeChapter.title, routeChapter.tagline));
     } else if (view !== 'hero') {
       const s = getSubjectById(view);
-      setSeo(s ? `${s.name} 3D Lab — AETHERIA XII` : 'AETHERIA XII', s?.tagline ?? 'Interactive ISC Class XII learning sanctuary.');
+      setSeo(s ? `${s.name} 3D Lab — AETHERIA XII` : 'AETHERIA XII', s?.tagline ?? 'Interactive ISC Class XII learning sanctuary.', s ? courseJsonLd(`${s.name} 3D Lab`, s.tagline) : undefined);
     } else {
-      setSeo('AETHERIA XII — Interactive 3D ISC Class 12 Sanctuary', 'An interactive 3D learning universe for ISC Class 12 Physics, Chemistry, Mathematics, and Biology.');
+      setSeo('AETHERIA XII — Interactive 3D ISC Class 12 Sanctuary', 'An interactive 3D learning universe for ISC Class 12 Physics, Chemistry, Mathematics, and Biology.', courseJsonLd('AETHERIA XII', 'Interactive 3D ISC Class 12 learning sanctuary.'));
     }
   }, [route, view, routeChapter]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const [libraryInitial, setLibraryInitial] = useState<{ lessonId: string | null; subject: LibrarySubject | 'all' }>({
     lessonId: null,
     subject: 'all',
@@ -81,14 +98,22 @@ export default function App() {
     let manager: SceneManager | null = null;
     import('./three/SceneManager').then(({ SceneManager: SceneManagerCtor }) => {
       if (disposed || !container) return;
-      manager = new SceneManagerCtor(container, DEFAULT_LAB_CONFIG, {
-        onSelectSubject: (id) => {
-          setView(id);
-          setDrawerOpen(true);
-        },
-        onHoverSubject: (info) => setHoverInfo(info),
-      });
-      managerRef.current = manager;
+      try {
+        manager = new SceneManagerCtor(container, DEFAULT_LAB_CONFIG, {
+          onSelectSubject: (id) => {
+            setView(id);
+            setDrawerOpen(true);
+          },
+          onHoverSubject: (info) => setHoverInfo(info),
+        });
+        managerRef.current = manager;
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error('[SceneManager] failed to initialise', err);
+      }
+    }).catch((err) => {
+      // eslint-disable-next-line no-console
+      console.error('[SceneManager] failed to load', err);
     });
     return () => {
       disposed = true;
@@ -170,6 +195,8 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <div id="main-content" tabIndex={-1} className="sr-only-target" />
       {/* Persistent Live 3D WebGL Stage */}
       <div className="canvas-stage" ref={containerRef} />
       <div className="stage-vignette" />
@@ -240,10 +267,10 @@ export default function App() {
         </nav>
 
         <div className="topbar-actions">
-          <div className="progress-chip">
-            <span>Mastery</span>
-            <strong>{overallPct}%</strong>
-          </div>
+          <button className="hub-trigger" onClick={() => setMasteryOpen(true)} title="Mastery dashboard">
+            <BarChart3 size={14} />
+            Mastery {overallPct}%
+          </button>
           <button className="hub-trigger" onClick={() => openHub(view === 'hero' ? 'chemistry' : view)}>
             <BookOpen size={14} />
             Study Hub
@@ -261,6 +288,13 @@ export default function App() {
             <FileText size={14} />
             Question Papers
           </button>
+          <button className="hub-trigger" onClick={() => setSearchOpen(true)} title="Search (Ctrl/Cmd+K)">
+            <Search size={14} />
+            Search
+          </button>
+          <Suspense fallback={null}>
+            <BackupRestore />
+          </Suspense>
           <button className="quiz-trigger" onClick={() => setQuizOpen(view === 'hero' ? 'all' : view)}>
             <Sparkles size={14} />
             Quiz Lab
@@ -698,15 +732,17 @@ export default function App() {
             <p className="lab-desc">{activeSubject.labSubtitle}</p>
           </div>
 
-          <Suspense fallback={null}>
-            <LabControls
-              subject={activeSubject}
-              config={config}
-              drawerOpen={drawerOpen}
-              onChange={setConfig}
-              onResetCamera={() => managerRef.current?.resetCamera()}
-            />
-          </Suspense>
+          <ErrorBoundary label="3D lab controls">
+            <Suspense fallback={null}>
+              <LabControls
+                subject={activeSubject}
+                config={config}
+                drawerOpen={drawerOpen}
+                onChange={setConfig}
+                onResetCamera={() => managerRef.current?.resetCamera()}
+              />
+            </Suspense>
+          </ErrorBoundary>
 
           <SyllabusDrawer
             key={activeSubject.id}
@@ -723,65 +759,97 @@ export default function App() {
 
       {/* SUBJECT CHAPTER HUB (hash route #/hub/<subject>) */}
       {route.name === 'hub' && (
-        <Suspense fallback={null}>
-          <SubjectHub
-            subject={route.subject}
-            onClose={goHome}
-            onOpenHub={openHub}
-            onOpenChapter={openChapterFromAnywhere}
-            onOpenSubjectLab={openSubjectLabFromHub}
-          />
-        </Suspense>
+        <ErrorBoundary label="Study Hub">
+          <Suspense fallback={null}>
+            <SubjectHub
+              subject={route.subject}
+              onClose={goHome}
+              onOpenHub={openHub}
+              onOpenChapter={openChapterFromAnywhere}
+              onOpenSubjectLab={openSubjectLabFromHub}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {/* QUESTION BANK PRACTICE (#/practice/<subject>) — separate from notes and labs */}
       {route.name === 'practice' && (
-        <Suspense fallback={null}>
-          <PracticePage subject={route.subject} />
-        </Suspense>
+        <ErrorBoundary label="Question Bank">
+          <Suspense fallback={null}>
+            <PracticePage subject={route.subject} />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {/* QUESTION PAPERS (#/papers/<subject>) */}
       {route.name === 'papers' && (
-        <Suspense fallback={null}>
-          <QuestionPapersPage subject={route.subject} />
-        </Suspense>
+        <ErrorBoundary label="Question Papers">
+          <Suspense fallback={null}>
+            <QuestionPapersPage subject={route.subject} />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {/* CHAPTER PAGE (hash route #/chapter/<unitId>/<notes|lab|quiz|video>) */}
       {route.name === 'chapter' && routeChapter && (
-        <Suspense fallback={null}>
-          <ChapterPage
-            chapter={routeChapter}
-            tab={route.tab}
-            onTab={(tab) => navigateHash(`#/chapter/${routeChapter.id}/${tab}`)}
-            onClose={goHome}
-            onOpenHub={openHub}
-            onOpenSubjectLab={openSubjectLabFromHub}
-            onOpenLesson={openLessonFromChapter}
-            onOpenChapter={openChapterFromAnywhere}
-          />
-        </Suspense>
+        <ErrorBoundary label="Chapter page">
+          <Suspense fallback={null}>
+            <ChapterPage
+              chapter={routeChapter}
+              tab={route.tab}
+              onTab={(tab) => navigateHash(`#/chapter/${routeChapter.id}/${tab}`)}
+              onClose={goHome}
+              onOpenHub={openHub}
+              onOpenSubjectLab={openSubjectLabFromHub}
+              onOpenLesson={openLessonFromChapter}
+              onOpenChapter={openChapterFromAnywhere}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {/* AI VIDEO LECTURE LIBRARY */}
       {libraryOpen && (
+        <ErrorBoundary label="AI Video Library">
+          <Suspense fallback={null}>
+            <VideoLibrary
+              key={`${libraryInitial.lessonId ?? 'grid'}-${libraryInitial.subject}`}
+              initialLessonId={libraryInitial.lessonId}
+              initialSubject={libraryInitial.subject}
+              onClose={() => setLibraryOpen(false)}
+              onOpenChapter={openChapterFromAnywhere}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {/* CONTENT SEARCH */}
+      {searchOpen && (
         <Suspense fallback={null}>
-          <VideoLibrary
-            key={`${libraryInitial.lessonId ?? 'grid'}-${libraryInitial.subject}`}
-            initialLessonId={libraryInitial.lessonId}
-            initialSubject={libraryInitial.subject}
-            onClose={() => setLibraryOpen(false)}
-            onOpenChapter={openChapterFromAnywhere}
+          <ContentSearch
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onOpenChapter={(id) => openChapterFromAnywhere(id, 'notes')}
+            onOpenLesson={(id) => openLessonFromChapter(id)}
+            onOpenSubject={(id) => openSubject(id as SubjectId)}
           />
+        </Suspense>
+      )}
+
+      {/* MASTERY DASHBOARD */}
+      {masteryOpen && (
+        <Suspense fallback={null}>
+          <MasteryDashboard open={masteryOpen} onClose={() => setMasteryOpen(false)} mastered={mastered} />
         </Suspense>
       )}
 
       {/* QUIZ LAB MODAL */}
       {quizOpen && (
-        <Suspense fallback={null}>
-          <QuizModal initialFilter={quizOpen} onClose={() => setQuizOpen(null)} />
-        </Suspense>
+        <ErrorBoundary label="Quiz Lab">
+          <Suspense fallback={null}>
+            <QuizModal initialFilter={quizOpen} onClose={() => setQuizOpen(null)} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );

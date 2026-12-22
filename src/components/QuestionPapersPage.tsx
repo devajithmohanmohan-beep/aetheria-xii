@@ -113,7 +113,7 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
   const [difficulty, setDifficulty] = useState<string>('all');
   const [showKey, setShowKey] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
-  const [attempted, setAttempted] = useState<Record<string, number>>({});
+  const [attempted, setAttempted] = useState<Record<string, string>>({});
   const [bookmarks, setBookmarks] = useState<Set<string>>(() => {
     try {
       const raw = localStorage.getItem(`aetheria_papers_bookmarks_v1_${subject}`);
@@ -168,7 +168,7 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
   useEffect(() => {
     try {
       const raw = localStorage.getItem(storageKey);
-      if (raw) setAttempted(JSON.parse(raw) as Record<string, number>);
+      if (raw) setAttempted(JSON.parse(raw) as Record<string, string>);
       else setAttempted({});
     } catch {
       setAttempted({});
@@ -199,8 +199,8 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
     });
   };
 
-  const recordAttempt = (q: BankQuestion, idx: number) => {
-    setAttempted((prev) => ({ ...prev, [q.id]: idx }));
+  const recordAttempt = (q: BankQuestion, value: string | number) => {
+    setAttempted((prev) => ({ ...prev, [q.id]: String(value) }));
   };
 
   const exportJSON = () => {
@@ -330,7 +330,7 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
                   {isMcq && q.options && (
                     <div className="pq-options" role="group" aria-label="Answer options">
                       {q.options.map((opt, idx) => {
-                        const picked = given === idx;
+                        const picked = given === String(idx);
                         const correct = showKey && idx === q.answerIndex;
                         let cls = 'cq-opt pq-opt';
                         if (picked) cls += ' picked-wrong';
@@ -347,8 +347,26 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
                   )}
                   {q.type === 'numerical' && (
                     <div className="pq-numeric">
-                      <input type="text" inputMode="decimal" placeholder="Type your answer" value={given !== undefined ? String(given) : ''} onChange={(e) => { const v = Number(e.target.value); if (!Number.isNaN(v)) recordAttempt(q, v); }} aria-label="Numerical answer" />
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        placeholder="Type your answer"
+                        value={attempted[q.id] ?? ''}
+                        onChange={(e) => recordAttempt(q, e.target.value)}
+                        aria-label="Numerical answer"
+                      />
                       {q.unit && <span className="pq-unit">{q.unit}</span>}
+                      {showKey && (() => {
+                        const got = Number(attempted[q.id]);
+                        const want = Number(q.answerText);
+                        const tol = q.tolerance ?? 0.01;
+                        const ok = !Number.isNaN(got) && Math.abs(got - want) <= tol;
+                        return (
+                          <span className={`pq-numeric-verdict ${ok ? 'ok' : 'bad'}`}>
+                            {ok ? 'Correct' : `Expected ${q.answerText}${q.unit ? ' ' + q.unit : ''}`}
+                          </span>
+                        );
+                      })()}
                     </div>
                   )}
                   {showSteps && (

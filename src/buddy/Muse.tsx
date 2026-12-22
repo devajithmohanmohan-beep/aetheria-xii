@@ -331,6 +331,24 @@ export const Muse: React.FC<Props> = ({
       window.setTimeout(() => inputRef.current?.focus(), 80);
       return;
     }
+    // Request microphone permission explicitly so the browser prompt appears
+    // before recognition starts (avoids silent denied states).
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
+      navigator.mediaDevices
+        .getUserMedia({ audio: true })
+        .then((stream) => {
+          stream.getTracks().forEach((t) => t.stop());
+          enterListening();
+          window.setTimeout(() => listenerRef.current?.captureOnce(), 140);
+        })
+        .catch(() => {
+          setExpanded(true);
+          expandedRef.current = true;
+          setPhase('listening');
+          // listener state will be set to 'denied' by the recognition error path
+        });
+      return;
+    }
     enterListening();
     window.setTimeout(() => listenerRef.current?.captureOnce(), 140);
   };
@@ -431,7 +449,7 @@ export const Muse: React.FC<Props> = ({
             )}
 
             {phase !== 'listening' && (
-              <div className="muse-message">
+              <div className="muse-message" aria-live="polite" aria-atomic="true">
                 {phase === 'answered' && answer ? (
                   <>
                     <p className="muse-question">You asked: {question}</p>

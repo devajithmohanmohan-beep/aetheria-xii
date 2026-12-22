@@ -14,18 +14,27 @@ Last verified: tsc 0, build OK, qa-check 31/31.
 - [x] Responsive layer (responsive.css) + mobile drawer.
 
 ## Active queue (mandatory deliverables)
-- [ ] QP-1: Add English subject to Question Papers (subject tabs, route, sitemap).
-- [ ] QP-2: Year/topic/difficulty filters; answer-key & step-by-step solution toggles; localStorage bookmarks; printable formatting.
-- [ ] QP-3: Official/reference links + original exam-grade practice sets (high availability).
-- [ ] MUSE-1: Sleek floating orb/pill companion, docked, collapsible, non-blocking.
-- [ ] MUSE-2: 60fps breathing/glow states idle/listening/thinking/explaining/solved; prefers-reduced-motion.
-- [ ] MUSE-3: Fast doubt trigger: button, shortcut, text-selection "Ask Buddy", phrases; context-aware streaming answer; quick chips (Simpler, Analogy, Step-by-step, Quiz me); local cache.
-- [ ] VIDEO-1: Continuous scene timeline range scrubber.
-- [ ] VIDEO-2: "Ask Buddy on this scene" wired to Muse.
-- [ ] VIDEO-3: Multi-scene synchronized animations (already scene canvas; verify no single-frame).
-- [ ] SEC-1: Harden _headers (CSP etc.) — done; re-verify.
-- [ ] RESP-1: Zero horizontal overflow at 390/768/1280/1920.
-- [ ] SEO-2: Per-route meta tags — done; re-verify.
+- [x] QP-1: Add English subject to Question Papers (subject tabs, route, sitemap).
+- [x] QP-2: Year/topic/difficulty filters; answer-key & step-by-step solution toggles; localStorage bookmarks; printable formatting.
+- [x] QP-3: Official/reference links + original exam-grade practice sets (high availability).
+- [x] MUSE-1: Sleek floating orb/pill companion, docked, collapsible, non-blocking.
+- [x] MUSE-2: 60fps breathing/glow states idle/listening/thinking/explaining/solved; prefers-reduced-motion.
+- [x] MUSE-3: Fast doubt trigger: button, shortcut, text-selection "Ask Buddy", phrases; context-aware streaming answer; quick chips (Simpler, Analogy, Step-by-step, Quiz me); local cache.
+- [x] VIDEO-1: Continuous scene timeline range scrubber.
+- [x] VIDEO-2: "Ask Buddy on this scene" wired to Muse.
+- [x] VIDEO-3: Multi-scene synchronized animations (already scene canvas; verify no single-frame).
+- [x] SEC-1: Harden _headers (CSP etc.) — done; re-verify.
+- [x] RESP-1: Zero horizontal overflow at 390/768/1280/1920 (code-level; visual unverified due to preview stall).
+- [x] SEO-2: Per-route meta tags — done; re-verify.
+- [x] ERR-1: Error boundaries around routes and scenes.
+- [x] A11Y-1: Skip link, aria-live, focus-visible, keyboard shortcuts.
+- [x] PWA-1: Service worker + manifest for offline caching.
+- [x] SEARCH-1: Content search across chapters, lessons, subjects.
+- [x] BACKUP-1: Full progress backup and restore.
+- [x] DASH-1: Mastery dashboard over existing progress data.
+- [x] JSONLD-1: Structured data and per-route social previews.
+- [x] TEST-1: Runtime tests (vitest) for doubt and wake phrase.
+- [x] QP-4: Refined numeric entry and print layout.
 
 ## Blockers
 - (none)

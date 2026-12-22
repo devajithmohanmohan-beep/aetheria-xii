@@ -3,6 +3,34 @@
    Desktop 1024–1440px layout is preserved by scoping overrides.
    ================================================================ */
 
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background: #0ea5e9;
+  color: #030712;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 8px;
+}
+.sr-only-target {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Base media scaling */
 img,
 video,
@@ -381,6 +409,31 @@ table {
 .lab-table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Print layout for question papers */
+@media print {
+  .topbar,
+  .hub-topbar,
+  .practice-filters,
+  .pq-toggle,
+  .pq-bookmark,
+  .muse-orb-dock,
+  .muse-always-listen {
+    display: none !important;
+  }
+  .practice-page {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .pq-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }
 
 /* Respect reduced motion */
