@@ -33,3 +33,4 @@ Last verified: tsc 0, build OK, qa-check 31/31.
 ## Cycle log
 - 2026-12-22: Baseline verified. Created AGENT_LOOP_STATE.md. Pending main.tsx/responsive.css committed next.
 - 2026-12-22: Cycle 1 - continuous scene scrubber + Ask Buddy button in VideoLibrary; Muse askRef, local answer cache, quick chips, text-selection Ask Buddy, shortcut Ctrl/Cmd+Shift+D, breathing/glow states, default corner mode. QuestionPapers: English subject, difficulty filter, bookmarks, step-by-step toggle, print, official links. tsc 0, build OK, qa 31/31, audit 0.
+- 2026-12-22: Cycle 2 - Muse compact orb glow polish. tsc, build pass.
