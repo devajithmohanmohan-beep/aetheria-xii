@@ -8,6 +8,7 @@ import './hub-quiz.css';
 import './hub-buddy.css';
 import './studio.css';
 import './practice.css';
+import './responsive.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

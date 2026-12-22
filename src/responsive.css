@@ -1,0 +1,394 @@
+/* ================================================================
+   AETHERIA XII — Responsive layer (mobile, tablet, TV/large screens)
+   Desktop 1024–1440px layout is preserved by scoping overrides.
+   ================================================================ */
+
+/* Base media scaling */
+img,
+video,
+svg,
+iframe,
+embed,
+object {
+  max-width: 100%;
+  height: auto;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+/* Prevent horizontal overflow while keeping sticky elements working */
+html,
+body,
+#root {
+  overflow-x: hidden;
+}
+
+.app-root {
+  overflow-x: hidden;
+}
+
+/* Fluid, relative base sizing helpers */
+:root {
+  --content-max: 1180px;
+  --content-max-wide: 1440px;
+}
+
+/* Visible keyboard / D-pad focus states for TV remotes */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Mobile navigation (hidden on desktop via media query below) */
+.topbar-menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass, rgba(11, 16, 28, 0.72));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(18px);
+  color: var(--text, #f1f5f9);
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  right: 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--glass-strong, rgba(8, 12, 22, 0.88));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-link {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim, #94a3b8);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mobile-nav-link.active {
+  color: #04070e;
+  background: var(--active-bg, #f8fafc);
+}
+
+.mobile-nav-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  padding-top: 12px;
+}
+
+.mobile-nav-action {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text, #f1f5f9);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Tablet and below: show hamburger, hide desktop nav pills */
+@media (max-width: 1024px) {
+  .topbar-menu-btn {
+    display: inline-flex;
+  }
+
+  .nav-pills {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .hub-trigger,
+  .library-trigger,
+  .quiz-trigger {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* Stack common two-column layouts */
+  .hub-notes-layout,
+  .hub-lab-layout,
+  .hub-video-layout,
+  .lab-grid,
+  .player-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hub-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-hero-num {
+    font-size: 42px;
+  }
+
+  .subject-band-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .subject-band-right {
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .organized-subjects-list,
+  .section-heading-wrap {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .topbar {
+    left: 10px !important;
+    right: 10px !important;
+    top: 10px !important;
+    gap: 8px !important;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .progress-chip {
+    display: none;
+  }
+
+  .topbar-actions .hub-trigger,
+  .topbar-actions .library-trigger,
+  .topbar-actions .quiz-trigger {
+    display: none;
+  }
+
+  .hero-motion-stage {
+    padding: 76px 16px 16px;
+  }
+
+  .subjects-section {
+    padding: 56px 16px 48px;
+  }
+
+  .subject-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .priority-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .band-units-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-library-grid,
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-page {
+    width: calc(100% - 20px);
+  }
+
+  .practice-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hub-page {
+    padding: 16px 12px 24px;
+  }
+
+  .chapter-stats {
+    gap: 6px 10px;
+    font-size: 11px;
+  }
+
+  .hub-tabs {
+    overflow-x: auto;
+  }
+
+  .hub-tab {
+    flex: 0 0 auto;
+  }
+
+  .lab-table-wrap {
+    overflow-x: auto;
+  }
+
+  .hub-downloads {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hub-download-btns {
+    width: 100%;
+  }
+
+  .hub-download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hub-adj-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hub-footer-nav {
+    flex-direction: column;
+  }
+
+  .mobile-nav-drawer {
+    top: 64px;
+    left: 8px;
+    right: 8px;
+  }
+
+  /* Touch targets */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+}
+
+/* Tablet only: 2-column grids where useful */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .band-units-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-library-grid,
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practice-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hub-page {
+    padding: 20px 16px 24px;
+  }
+}
+
+/* Large screens and TVs: center content, avoid edge-to-edge stretch */
+@media (min-width: 1920px) {
+  .hub-page,
+  .section-heading-wrap,
+  .organized-subjects-list,
+  .practice-page {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html {
+    font-size: 17px;
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 4vw, 86px);
+  }
+
+  /* Keep focus rings obvious for remote navigation */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+
+  .hub-page,
+  .section-heading-wrap,
+  .organized-subjects-list,
+  .practice-page {
+    max-width: 1600px;
+  }
+}
+
+/* Utility: make modal shells scroll on small screens */
+@media (max-width: 640px) {
+  .library-shell,
+  .quiz-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .library-backdrop {
+    padding: 0;
+  }
+}
+
+/* Forms and tables never clip */
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lab-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
