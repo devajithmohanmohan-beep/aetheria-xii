@@ -629,10 +629,17 @@
 .pq-pdf-head h3 { margin: 0; font-size: 0.95rem; color: #f1f5f9; }
 .pq-pdf-actions { display: flex; gap: 8px; align-items: center; }
 .pq-pdf-actions a, .pq-pdf-actions button { color: #e2e8f0; text-decoration: none; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.25); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer; }
-.pq-pdf-viewer { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; overflow: auto; padding: 12px; background: #0b1220; }
+.pq-pdf-viewer { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: auto; padding: 12px; background: #0b1220; }
+.pq-pdf-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: #e2e8f0; }
+.pq-pdf-pagejump, .pq-pdf-search { display: flex; gap: 8px; align-items: center; }
+.pq-pdf-pagejump input, .pq-pdf-search input { width: 72px; padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #0f172a; color: #e2e8f0; }
+.pq-pdf-search input { width: 180px; }
+.pq-pdf-search-status { font-size: 12px; opacity: 0.85; }
+.pq-pdf-page { position: relative; display: inline-block; max-width: 100%; }
 .pq-pdf-canvas { max-width: 100%; height: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.pq-pdf-textlayer { position: absolute; inset: 0; pointer-events: none; }
+.pq-pdf-textlayer .pq-pdf-match { background: rgba(251,191,36,0.45); border-radius: 2px; }
 .pq-pdf-status { color: #e2e8f0; margin: 24px 0; }
-.pq-pdf-pager { display: flex; gap: 10px; align-items: center; color: #e2e8f0; }
 @media (max-width: 640px) {
   .pq-pdf-panel { height: 92vh; }
 }

@@ -8,6 +8,7 @@ import { downloadText } from '../lib/download';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+import 'pdfjs-dist/web/pdf_viewer.css';
 import { loadSubjectBank, shardsForSubject, QBANK_TOTALS } from '../qbank/loadBank';
 import type { BankQuestion } from '../qbank/types';
 
@@ -153,6 +154,13 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
   const [pdfPages, setPdfPages] = useState(0);
   const [pdfError, setPdfError] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const textLayerRef = useRef<HTMLDivElement | null>(null);
+  const textLayerInstanceRef = useRef<any>(null);
+  const [pdfPageInput, setPdfPageInput] = useState('1');
+  const [pdfSearch, setPdfSearch] = useState('');
+  const [pdfSearchPages, setPdfSearchPages] = useState<number[]>([]);
+  const [pdfSearchIndex, setPdfSearchIndex] = useState(0);
+  const [pdfSearching, setPdfSearching] = useState(false);
 
   useEffect(() => {
     if (!pdfView) return;
@@ -168,6 +176,10 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
       setPdfDoc(null);
       setPdfPages(0);
       setPdfPage(1);
+      setPdfPageInput('1');
+      setPdfSearch('');
+      setPdfSearchPages([]);
+      setPdfSearchIndex(0);
       setPdfError('');
       return;
     }
@@ -175,6 +187,10 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
     setPdfDoc(null);
     setPdfPages(0);
     setPdfPage(1);
+    setPdfPageInput('1');
+    setPdfSearch('');
+    setPdfSearchPages([]);
+    setPdfSearchIndex(0);
     setPdfError('');
     const proxyUrl = `/pdf-proxy?url=${encodeURIComponent(pdfView.url)}`;
     pdfjsLib.getDocument({ url: proxyUrl }).promise
@@ -191,20 +207,105 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
   }, [pdfView]);
 
   useEffect(() => {
-    if (!pdfDoc || !canvasRef.current) return;
+    if (!pdfDoc || !canvasRef.current || !textLayerRef.current) return;
     let cancelled = false;
-    pdfDoc.getPage(pdfPage).then((page: any) => {
-      if (cancelled || !canvasRef.current) return;
+    const textLayerDiv = textLayerRef.current;
+    pdfDoc.getPage(pdfPage).then(async (page: any) => {
+      if (cancelled || !canvasRef.current || !textLayerRef.current) return;
       const viewport = page.getViewport({ scale: 1.25 });
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      page.render({ canvasContext: ctx, viewport }).promise.catch(() => {});
-    });
-    return () => { cancelled = true; };
-  }, [pdfDoc, pdfPage]);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      try {
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      } catch {
+        return;
+      }
+      if (cancelled || !textLayerRef.current) return;
+      textLayerDiv.innerHTML = '';
+      try {
+        textLayerInstanceRef.current?.cancel?.();
+      } catch {
+        // ignore
+      }
+      const textContent = await page.getTextContent();
+      if (cancelled || !textLayerRef.current) return;
+      const tl = new pdfjsLib.TextLayer({ textContentSource: textContent, container: textLayerDiv, viewport });
+      textLayerInstanceRef.current = tl;
+      await tl.render();
+      if (cancelled) return;
+      const q = pdfSearch.trim().toLowerCase();
+      if (q.length >= 2) {
+        textLayerDiv.querySelectorAll('span').forEach((span) => {
+          if (span.textContent?.toLowerCase().includes(q)) span.classList.add('pq-pdf-match');
+        });
+      }
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      try { textLayerInstanceRef.current?.cancel?.(); } catch { /* ignore */ }
+    };
+  }, [pdfDoc, pdfPage, pdfSearch]);
+
+  useEffect(() => {
+    setPdfPageInput(String(pdfPage));
+  }, [pdfPage]);
+
+  useEffect(() => {
+    if (!pdfDoc) return;
+    const q = pdfSearch.trim();
+    if (q.length < 2) {
+      setPdfSearchPages([]);
+      setPdfSearchIndex(0);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setPdfSearching(true);
+      const lower = q.toLowerCase();
+      const pages: number[] = [];
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        if (cancelled) return;
+        const page = await pdfDoc.getPage(i);
+        const tc = await page.getTextContent();
+        const text = (tc.items || []).map((it: any) => it.str || '').join(' ');
+        if (text.toLowerCase().includes(lower)) pages.push(i);
+      }
+      if (cancelled) return;
+      setPdfSearchPages(pages);
+      setPdfSearchIndex(0);
+      if (pages.length) setPdfPage(pages[0]);
+      setPdfSearching(false);
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [pdfDoc, pdfSearch]);
+
+  const goToPdfPage = (value: number) => {
+    if (!pdfPages) return;
+    const next = Math.max(1, Math.min(pdfPages, Number.isFinite(value) ? value : pdfPage));
+    setPdfPage(next);
+    setPdfPageInput(String(next));
+  };
+
+  const goPrevMatch = () => {
+    if (!pdfSearchPages.length) return;
+    const nextIndex = (pdfSearchIndex - 1 + pdfSearchPages.length) % pdfSearchPages.length;
+    setPdfSearchIndex(nextIndex);
+    setPdfPage(pdfSearchPages[nextIndex]);
+  };
+
+  const goNextMatch = () => {
+    if (!pdfSearchPages.length) return;
+    const nextIndex = (pdfSearchIndex + 1) % pdfSearchPages.length;
+    setPdfSearchIndex(nextIndex);
+    setPdfPage(pdfSearchPages[nextIndex]);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -544,14 +645,45 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
             <div className="pq-pdf-viewer">
               {pdfError && <p className="pq-pdf-status">Could not load PDF: {pdfError}</p>}
               {!pdfDoc && !pdfError && <p className="pq-pdf-status">Loading PDF...</p>}
-              <canvas ref={canvasRef} className="pq-pdf-canvas" />
-              {pdfPages > 1 && (
-                <div className="pq-pdf-pager">
-                  <button onClick={() => setPdfPage((p) => Math.max(1, p - 1))} disabled={pdfPage <= 1}>Previous</button>
-                  <span>Page {pdfPage} of {pdfPages}</span>
+              <div className="pq-pdf-toolbar">
+                <div className="pq-pdf-pagejump">
+                  <button onClick={() => setPdfPage((p) => Math.max(1, p - 1))} disabled={pdfPage <= 1}>Prev</button>
+                  <input
+                    type="number"
+                    min={1}
+                    max={pdfPages || 1}
+                    value={pdfPageInput}
+                    onChange={(e) => setPdfPageInput(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') goToPdfPage(Number(pdfPageInput)); }}
+                    onBlur={() => goToPdfPage(Number(pdfPageInput))}
+                    aria-label="Page number"
+                  />
+                  <span>of {pdfPages}</span>
                   <button onClick={() => setPdfPage((p) => Math.min(pdfPages, p + 1))} disabled={pdfPage >= pdfPages}>Next</button>
                 </div>
-              )}
+                <div className="pq-pdf-search">
+                  <Search size={14} />
+                  <input
+                    type="search"
+                    placeholder="Search in PDF"
+                    value={pdfSearch}
+                    onChange={(e) => setPdfSearch(e.target.value)}
+                    aria-label="Search in PDF"
+                  />
+                  {pdfSearching && <span className="pq-pdf-search-status">Searching…</span>}
+                  {!pdfSearching && pdfSearch.trim().length >= 2 && (
+                    <span className="pq-pdf-search-status">
+                      {pdfSearchPages.length ? `${pdfSearchIndex + 1}/${pdfSearchPages.length} matches` : 'No matches'}
+                    </span>
+                  )}
+                  <button onClick={goPrevMatch} disabled={!pdfSearchPages.length}>Prev match</button>
+                  <button onClick={goNextMatch} disabled={!pdfSearchPages.length}>Next match</button>
+                </div>
+              </div>
+              <div className="pq-pdf-page">
+                <canvas ref={canvasRef} className="pq-pdf-canvas" />
+                <div ref={textLayerRef} className="pq-pdf-textlayer textLayer" />
+              </div>
             </div>
           </div>
         </div>
