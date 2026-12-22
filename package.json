@@ -12,6 +12,7 @@
     "generate:qbank": "tsx scripts/generate-qbank.ts",
     "validate:qbank": "tsx scripts/validate-qbank.ts",
     "qa:check": "tsx scripts/qa-check.ts",
+    "check:official-pdfs": "tsx scripts/check-official-pdfs.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
