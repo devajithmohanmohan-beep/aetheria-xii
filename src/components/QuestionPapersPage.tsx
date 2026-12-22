@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, Download, FileJson, FileText, Home, Search, Target } from 'lucide-react';
+import { ArrowLeft, BookOpen, Download, Eye, FileJson, FileText, Home, Search, Target, X } from 'lucide-react';
 import type { SubjectId } from '../data/syllabus';
 import type { PapersSubject } from '../lib/route';
 import { HUB_SUBJECT_META } from '../data/hub';
@@ -18,6 +18,27 @@ const PAPER_META: Record<PapersSubject, { label: string; accent: string; soft: s
   english: { label: 'English', accent: '#f472b6', soft: 'rgba(244,114,182,0.12)' },
 };
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021];
+
+type OfficialPdf = { title: string; url: string };
+
+const OFFICIAL_SPECIMEN: Record<PapersSubject, OfficialPdf[]> = {
+  chemistry: [{ title: 'ISC Class 12 Chemistry Specimen Paper 2027 (Paper 1 Theory) + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/07/862A-CHEMISTRY-PAPER-1-THEORY-SQP-AK.pdf' }],
+  physics: [{ title: 'ISC Class 12 Physics Specimen Paper 2027 (Paper 1 Theory) + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/08/861-PHYSICS-SQP-AK-1.pdf' }],
+  biology: [{ title: 'ISC Class 12 Biology Specimen Paper 2027 (Paper 1 Theory) + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/08/863A-BIOLOGY-PAPER-1-SQP-AK.pdf' }],
+  mathematics: [{ title: 'ISC Class 12 Mathematics Specimen Paper 2027 + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/08/860-MATHEMATICS-SQP-AK-1.pdf' }],
+  english: [
+    { title: 'ISC Class 12 Modern English Specimen Paper 2027 (Literature) + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/07/891-MODERN-ENGLISH-SQP-AK.pdf' },
+    { title: 'ISC Class 12 Elective English Specimen Paper 2027 + Answer Key', url: 'https://cisce.org/wp-content/uploads/2026/07/850-ELECTIVE-ENGLISH-SQP-AK.pdf' },
+  ],
+};
+
+const OFFICIAL_COMPETENCY: Record<PapersSubject, OfficialPdf[]> = {
+  chemistry: [{ title: 'ISC Class 12 Chemistry Competency-Focused Practice Questions (Item Bank)', url: 'https://cisce.org/wp-content/uploads/2026/11/6.-ISC-Chemistry.pdf' }],
+  physics: [{ title: 'ISC Class 12 Physics Competency-Focused Practice Questions (Item Bank)', url: 'https://cisce.org/wp-content/uploads/2026/11/5.-ISC-Physics.pdf' }],
+  biology: [{ title: 'ISC Class 12 Biology Competency-Focused Practice Questions (Item Bank)', url: 'https://cisce.org/wp-content/uploads/2026/11/7.-ISC-Biology.pdf' }],
+  mathematics: [{ title: 'ISC Class 12 Mathematics Competency-Focused Practice Questions (Item Bank)', url: 'https://cisce.org/wp-content/uploads/2026/11/8.-ISC-Mathematics.pdf' }],
+  english: [{ title: 'ISC Class 12 English Language Competency-Focused Practice Questions (Item Bank)', url: 'https://cisce.org/wp-content/uploads/2026/11/1.-ISC-English-Language.pdf' }],
+};
 
 // Deterministic PRNG (mulberry32) so a (subject, year) paper is stable.
 function rng(seed: number): () => number {
@@ -123,6 +144,16 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
     }
   });
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const [pdfView, setPdfView] = useState<{ title: string; url: string } | null>(null);
+
+  useEffect(() => {
+    if (!pdfView) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPdfView(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pdfView]);
 
   useEffect(() => {
     let alive = true;
@@ -385,20 +416,59 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
           </ol>
         )}
 
-        <section className="pq-notebook" aria-label="Official sources">
+        <section className="pq-official" aria-label="Official ISC papers">
           <div className="pq-notebook-head">
             <div>
-              <div className="section-kicker">Official Past Paper Sources</div>
-              <h2 className="hub-card-title">Link to verified syllabus-aligned papers</h2>
+              <div className="section-kicker">Official ISC Papers</div>
+              <h2 className="hub-card-title">Specimen papers and competency item banks</h2>
               <p className="cq-sub">
-                Use these official sources for real past papers. This site does not redistribute copyrighted PDFs.
+                Official CISCE PDFs. View them inside this page or download. This site links to cisce.org and does not redistribute copyrighted PDFs.
               </p>
             </div>
           </div>
+
+          <div className="pq-official-group">
+            <h3 className="pq-official-group-title">Specimen question paper (ISC 2027)</h3>
+            <div className="pq-official-cards">
+              {OFFICIAL_SPECIMEN[subject].map((item) => (
+                <article key={item.url} className="pq-official-card">
+                  <div className="pq-official-title">{item.title}</div>
+                  <div className="pq-official-actions">
+                    <button className="pq-toggle" onClick={() => setPdfView(item)}>
+                      <Eye size={13} /> View PDF
+                    </button>
+                    <a className="pq-toggle" href={item.url} target="_blank" rel="noreferrer" download>
+                      <Download size={13} /> Download
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="pq-official-group">
+            <h3 className="pq-official-group-title">Competency-focused practice questions (item bank)</h3>
+            <div className="pq-official-cards">
+              {OFFICIAL_COMPETENCY[subject].map((item) => (
+                <article key={item.url} className="pq-official-card">
+                  <div className="pq-official-title">{item.title}</div>
+                  <div className="pq-official-actions">
+                    <button className="pq-toggle" onClick={() => setPdfView(item)}>
+                      <Eye size={13} /> View PDF
+                    </button>
+                    <a className="pq-toggle" href={item.url} target="_blank" rel="noreferrer" download>
+                      <Download size={13} /> Download
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
           <ul className="pq-mistake-list">
-            <li><a href="https://www.cisce.org" target="_blank" rel="noreferrer">CISCE — ISC official syllabus and specimen papers</a></li>
-            <li><a href="https://www.cbse.gov.in" target="_blank" rel="noreferrer">CBSE — official sample papers and marking schemes</a></li>
-            <li><a href="https://ncert.nic.in" target="_blank" rel="noreferrer">NCERT — textbooks and exemplar problems</a></li>
+            <li><a href="https://www.cisce.org/specimen-question-papers-isc-class-xii-2027/" target="_blank" rel="noreferrer">CISCE — all ISC Class 12 specimen papers (2027)</a></li>
+            <li><a href="https://www.cisce.org/isc-item-banks/" target="_blank" rel="noreferrer">CISCE — all ISC competency-focused practice questions (item banks)</a></li>
+            <li><a href="https://www.cisce.org" target="_blank" rel="noreferrer">CISCE — official syllabus and past papers</a></li>
           </ul>
         </section>
 
@@ -407,6 +477,23 @@ export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subje
           <button className="hub-cross-btn" onClick={() => openHub(subject as SubjectId)}><BookOpen size={14} /> Open {meta.label} Chapter Hub</button>
         </footer>
       </div>
+
+      {pdfView && (
+        <div className="pq-pdf-modal" role="dialog" aria-modal="true" aria-label={pdfView.title}>
+          <button className="pq-pdf-backdrop" onClick={() => setPdfView(null)} aria-label="Close PDF viewer" />
+          <div className="pq-pdf-panel">
+            <div className="pq-pdf-head">
+              <h3>{pdfView.title}</h3>
+              <div className="pq-pdf-actions">
+                <a href={pdfView.url} target="_blank" rel="noreferrer">Open in new tab</a>
+                <a href={pdfView.url} download>Download</a>
+                <button onClick={() => setPdfView(null)} aria-label="Close PDF viewer"><X size={16} /></button>
+              </div>
+            </div>
+            <iframe className="pq-pdf-frame" src={pdfView.url} title={pdfView.title} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

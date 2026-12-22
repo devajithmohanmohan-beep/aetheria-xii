@@ -613,3 +613,23 @@
   .pq-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 12px; }
   .pq-feedback { color: #000 !important; }
 }
+
+/* ---- Official ISC PDF viewer ---- */
+.pq-official { margin-top: 24px; }
+.pq-official-group { margin-top: 16px; }
+.pq-official-group-title { font-size: 1rem; margin: 0 0 10px; color: var(--text, #f1f5f9); }
+.pq-official-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.pq-official-card { border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 14px; background: rgba(15,23,42,0.45); display: flex; flex-direction: column; gap: 10px; }
+.pq-official-title { font-size: 0.92rem; line-height: 1.35; color: var(--text, #f1f5f9); }
+.pq-official-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pq-pdf-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pq-pdf-backdrop { position: absolute; inset: 0; background: rgba(2,6,23,0.72); border: none; cursor: pointer; }
+.pq-pdf-panel { position: relative; z-index: 1; width: min(960px, 96vw); height: min(86vh, 900px); background: #0f172a; border: 1px solid rgba(148,163,184,0.25); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+.pq-pdf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(148,163,184,0.18); }
+.pq-pdf-head h3 { margin: 0; font-size: 0.95rem; color: #f1f5f9; }
+.pq-pdf-actions { display: flex; gap: 8px; align-items: center; }
+.pq-pdf-actions a, .pq-pdf-actions button { color: #e2e8f0; text-decoration: none; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.25); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer; }
+.pq-pdf-frame { flex: 1; width: 100%; border: none; background: #fff; }
+@media (max-width: 640px) {
+  .pq-pdf-panel { height: 92vh; }
+}
