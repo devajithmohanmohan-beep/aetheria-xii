@@ -6,6 +6,7 @@ export type HubRoute =
   | { name: 'home' }
   | { name: 'hub'; subject: SubjectId }
   | { name: 'practice'; subject: SubjectId }
+  | { name: 'papers'; subject: SubjectId }
   | { name: 'chapter'; chapterId: string; tab: HubTab };
 
 const SUBJECT_IDS: SubjectId[] = ['chemistry', 'physics', 'biology', 'mathematics'];
@@ -26,6 +27,10 @@ export function parseHash(hash: string): HubRoute {
   }
   if (parts[0] === 'practice' && parts[1] && SUBJECT_IDS.includes(parts[1] as SubjectId)) {
     return { name: 'practice', subject: parts[1] as SubjectId };
+  }
+  if (parts[0] === 'papers') {
+    const sub = parts[1] && SUBJECT_IDS.includes(parts[1] as SubjectId) ? (parts[1] as SubjectId) : 'chemistry';
+    return { name: 'papers', subject: sub };
   }
   if (parts[0] === 'chapter' && parts[1]) {
     // Sanitise the chapter id so crafted URLs cannot inject unexpected values.
@@ -60,3 +65,4 @@ export const openHub = (subject: SubjectId): void => navigateHash(`#/hub/${subje
 export const openChapter = (chapterId: string, tab: HubTab = 'notes'): void =>
   navigateHash(`#/chapter/${chapterId}/${tab}`);
 export const openPractice = (subject: SubjectId): void => navigateHash(`#/practice/${subject}`);
+export const openPapers = (subject: SubjectId): void => navigateHash(`#/papers/${subject}`);

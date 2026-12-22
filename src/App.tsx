@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Atom, BookOpen, Clock, Compass, Film, Menu, Pause, Play, Sparkles, Target, X, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Atom, BookOpen, Clock, Compass, FileText, Film, Menu, Pause, Play, Sparkles, Target, X, Zap } from 'lucide-react';
 import { SUBJECTS, SubjectId, WeightTier, getSubjectById } from './data/syllabus';
 import { AI_LESSONS, LIBRARY_SUBJECT_META, SCENE_LABELS, LibrarySubject, getLessonById } from './data/library';
 import { getChapter } from './data/hub';
@@ -13,7 +13,8 @@ import { VideoLibrary } from './components/VideoLibrary';
 import { SubjectHub } from './components/SubjectHub';
 import { ChapterPage } from './components/ChapterPage';
 import { PracticePage } from './components/PracticePage';
-import { goHome, navigateHash, openChapter, openHub, openPractice, useHashRoute } from './lib/route';
+import { goHome, navigateHash, openChapter, openHub, openPapers, openPractice, useHashRoute } from './lib/route';
+import { QuestionPapersPage } from './components/QuestionPapersPage';
 import { setSeo } from './lib/seo';
 
 const STORAGE_KEY = 'aetheria_xii_mastered_v1';
@@ -246,6 +247,10 @@ export default function App() {
             <Target size={14} />
             Question Bank
           </button>
+          <button className="hub-trigger" onClick={() => openPapers(view === 'hero' ? 'chemistry' : view)}>
+            <FileText size={14} />
+            Question Papers
+          </button>
           <button className="quiz-trigger" onClick={() => setQuizOpen(view === 'hero' ? 'all' : view)}>
             <Sparkles size={14} />
             Quiz Lab
@@ -306,6 +311,15 @@ export default function App() {
               }}
             >
               <Target size={16} /> Question Bank
+            </button>
+            <button
+              className="mobile-nav-action"
+              onClick={() => {
+                openPapers(view === 'hero' ? 'chemistry' : view);
+                setMobileNavOpen(false);
+              }}
+            >
+              <FileText size={16} /> Question Papers
             </button>
             <button
               className="mobile-nav-action"
@@ -708,6 +722,9 @@ export default function App() {
 
       {/* QUESTION BANK PRACTICE (#/practice/<subject>) — separate from notes and labs */}
       {route.name === 'practice' && <PracticePage subject={route.subject} />}
+
+      {/* QUESTION PAPERS (#/papers/<subject>) */}
+      {route.name === 'papers' && <QuestionPapersPage subject={route.subject} />}
 
       {/* CHAPTER PAGE (hash route #/chapter/<unitId>/<notes|lab|quiz|video>) */}
       {route.name === 'chapter' && routeChapter && (
