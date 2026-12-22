@@ -124,6 +124,8 @@ interface Props {
   onPauseLesson: () => void;
   onResumeLesson: () => void;
   onHighlight: (term: string) => void;
+  /** Optional ref the host can use to trigger a doubt programmatically ("Ask Buddy on this scene"). */
+  askRef?: React.MutableRefObject<((q: string) => void) | null>;
 }
 
 interface Prefs {
@@ -133,7 +135,7 @@ interface Prefs {
 
 const loadPrefs = (): Prefs => {
   const fallback: Prefs = {
-    mode: typeof window !== 'undefined' && window.innerWidth < 720 ? 'corner' : 'roam',
+    mode: 'corner',
     alwaysListen: false,
   };
   try {
@@ -186,6 +188,7 @@ export const Muse: React.FC<Props> = ({
   onPauseLesson,
   onResumeLesson,
   onHighlight,
+  askRef,
 }) => {
   const initialPrefs = useMemo(loadPrefs, []);
   const [mode, setMode] = useState<MuseMode>(initialPrefs.mode);
@@ -207,6 +210,7 @@ export const Muse: React.FC<Props> = ({
   const [moving, setMoving] = useState(false);
   const [pointing, setPointing] = useState(false);
   const [greeting, setGreeting] = useState(true);
+  const [selPrompt, setSelPrompt] = useState<{ x: number; y: number; text: string } | null>(null);
   const [viewport, setViewport] = useState(() => ({ w: typeof window !== 'undefined' ? window.innerWidth : 1280, h: typeof window !== 'undefined' ? window.innerHeight : 800 }));
 
   /* ---------- refs (read by the movement loop and voice listener) ---------- */
@@ -263,6 +267,49 @@ export const Muse: React.FC<Props> = ({
       // ignore
     }
   }, [mode, alwaysListen]);
+
+  /* ---------- text-selection "Ask Buddy" prompt ---------- */
+  useEffect(() => {
+    const onSel = () => {
+      const sel = window.getSelection();
+      const text = sel?.toString().trim() ?? '';
+      if (text.length < 4) {
+        setSelPrompt(null);
+        return;
+      }
+      try {
+        const range = sel!.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) {
+          setSelPrompt(null);
+          return;
+        }
+        setSelPrompt({ x: rect.left + rect.width / 2, y: rect.top, text });
+      } catch {
+        setSelPrompt(null);
+      }
+    };
+    document.addEventListener('selectionchange', onSel);
+    return () => document.removeEventListener('selectionchange', onSel);
+  }, []);
+
+  /* ---------- keyboard shortcut: Ctrl/Cmd+Shift+D opens Muse doubt ---------- */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'd' || e.key === 'D')) {
+        e.preventDefault();
+        setExpanded(true);
+        expandedRef.current = true;
+        setPhase('listening');
+        setTranscript('');
+        onPauseLesson();
+        chime('listen');
+        window.setTimeout(() => inputRef.current?.focus(), 80);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onPauseLesson]);
 
   /* ---------- resize tracking for menu clamping + re-target ---------- */
   useEffect(() => {
@@ -634,6 +681,25 @@ export const Muse: React.FC<Props> = ({
       onPauseLesson();
       setQuestion(q);
       setTranscript('');
+      // Local cache for instant repeat answers.
+      const cacheKey = `aetheria_muse_cache_v1_${sourceId}`;
+      let cached: MuseAnswer | null = null;
+      try {
+        const rawCache = localStorage.getItem(cacheKey);
+        if (rawCache) {
+          const map = JSON.parse(rawCache) as Record<string, MuseAnswer>;
+          cached = map[q.toLowerCase()] ?? null;
+        }
+      } catch {
+        cached = null;
+      }
+      if (cached) {
+        setAnswer(cached);
+        setPhase('answered');
+        chime('answer');
+        if (speakOnRef.current) narratorRef.current?.say(cached.answer);
+        return;
+      }
       setPhase('thinking');
       window.setTimeout(() => {
         const res = answerDoubt(sourceRef.current, q, contextRef.current);
@@ -641,10 +707,29 @@ export const Muse: React.FC<Props> = ({
         setPhase('answered');
         chime('answer');
         if (speakOnRef.current) narratorRef.current?.say(res.answer);
-      }, 380);
+        // Store in cache for instant repeat.
+        try {
+          const rawCache = localStorage.getItem(cacheKey);
+          const map = rawCache ? (JSON.parse(rawCache) as Record<string, MuseAnswer>) : {};
+          map[q.toLowerCase()] = res;
+          const keys = Object.keys(map);
+          if (keys.length > 40) delete map[keys[0]];
+          localStorage.setItem(cacheKey, JSON.stringify(map));
+        } catch {
+          // ignore storage errors
+        }
+      }, 220);
     },
     [onPauseLesson]
   );
+
+  // Expose the doubt trigger to the host (e.g. "Ask Buddy on this scene" buttons).
+  useEffect(() => {
+    if (askRef) askRef.current = ask;
+    return () => {
+      if (askRef) askRef.current = null;
+    };
+  }, [ask, askRef]);
 
   const enterListening = useCallback((expandedNow = true) => {
     onPauseLesson();
@@ -923,6 +1008,12 @@ export const Muse: React.FC<Props> = ({
                 <button className="muse-action" onClick={highlight}>
                   <Highlighter size={13} /> Show Visual Highlight
                 </button>
+                <div className="muse-chips" role="group" aria-label="Quick follow-ups">
+                  <button className="muse-chip" onClick={() => ask('Explain simpler')}>Simpler</button>
+                  <button className="muse-chip" onClick={() => ask('Give an analogy')}>Analogy</button>
+                  <button className="muse-chip" onClick={() => ask('Step by step')}>Step-by-step</button>
+                  <button className="muse-chip" onClick={() => ask('Quiz me')}>Quiz me</button>
+                </div>
               </div>
             )}
 
@@ -1012,6 +1103,22 @@ export const Muse: React.FC<Props> = ({
             </div>
           )}
         </>
+      )}
+      {selPrompt && (
+        <button
+          className="muse-sel-ask"
+          style={{ left: selPrompt.x, top: Math.max(8, selPrompt.y - 34) }}
+          onClick={() => {
+            const t = selPrompt.text;
+            setSelPrompt(null);
+            window.getSelection()?.removeAllRanges();
+            setExpanded(true);
+            expandedRef.current = true;
+            ask(t);
+          }}
+        >
+          <Sparkles size={12} /> Ask Buddy
+        </button>
       )}
     </>,
     document.body

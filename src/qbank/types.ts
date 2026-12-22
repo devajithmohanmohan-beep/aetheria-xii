@@ -5,7 +5,7 @@ export type QBankTier = 'foundation' | 'board' | 'application' | 'assertion' | '
 
 export interface BankQuestion {
   id: string;
-  subject: SubjectId;
+  subject: string;
   chapterId: string;
   chapterTitle: string;
   topic: string;

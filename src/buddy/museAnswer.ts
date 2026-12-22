@@ -142,6 +142,22 @@ function candidates(src: DoubtSource): Candidate[] {
 export function answerDoubt(source: DoubtSource, question: string, context?: MuseContext): MuseAnswer {
   const q = tokens(question);
   const lowerQ = question.toLowerCase();
+  if (/(simpler|simplify)/.test(lowerQ)) {
+    const first = source.notes[0]?.points?.[0] ?? source.points[0] ?? source.title;
+    return { answer: `In one line: ${first} Try it with one small example before moving on.`, term: source.notes[0]?.heading ?? source.title, detail: contextDetail(context), matched: true };
+  }
+  if (/analogy/.test(lowerQ)) {
+    const label = source.formulas[0]?.label ?? source.notes[0]?.heading ?? source.title;
+    return { answer: `Analogy: think of ${label} like a balance scale — both sides must match for the result to hold. Relate it to the worked example on screen.`, term: label, detail: contextDetail(context), matched: true };
+  }
+  if (/(step by step|step-by-step)/.test(lowerQ)) {
+    const steps = source.viva[0]?.a ?? source.notes[0]?.points?.slice(0, 3).join(' ') ?? source.title;
+    return { answer: `Step by step: ${steps}`, term: source.notes[0]?.heading ?? source.title, detail: contextDetail(context), matched: true };
+  }
+  if (/quiz me/.test(lowerQ)) {
+    const trap = source.examTraps[0] ?? source.viva[0]?.q ?? `What is ${source.formulas[0]?.label ?? source.title}?`;
+    return { answer: `Quick quiz: ${trap} Answer from the notes, then check the answer key.`, term: trap, detail: contextDetail(context), matched: true };
+  }
   if (context && /(which part|current part|where am i|part am i on)/.test(lowerQ)) {
     const part = PART_NAMES[Math.max(0, Math.min(4, context.partIndex - 1))];
     return {

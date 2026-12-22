@@ -234,6 +234,7 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
   const [audioChecked, setAudioChecked] = useState(false);
   const [audioClock, setAudioClock] = useState(0);
   const [speed, setSpeed] = useState(1);
+  const askMuseRef = useRef<((q: string) => void) | null>(null);
 
   const selected = selectedId ? getLessonById(selectedId) ?? null : null;
   const neural = Boolean(
@@ -646,6 +647,43 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
     setTab('explain');
   };
 
+  const seekTo = (t: number) => {
+    if (!selected) return;
+    const clamped = Math.max(0, Math.min(totalDuration, t));
+    if (neural && audioMeta && audioRef.current) {
+      audioRef.current.currentTime = clamped;
+      setAudioClock(clamped);
+      // update cue index
+      const cues = audioMeta.cues;
+      let idx = 0;
+      for (let i = 0; i < cues.length; i++) {
+        if (clamped >= cues[i].start) idx = i; else break;
+      }
+      cueIdxRef.current = idx;
+      setCueIdx(idx);
+      cueTRef.current = Math.max(0, clamped - (cues[idx]?.start ?? 0));
+      setCueT(cueTRef.current);
+    } else {
+      // non-neural: walk cues
+      let acc = 0;
+      let idx = 0;
+      for (let i = 0; i < cueDurations.length; i++) {
+        if (clamped < acc + (cueDurations[i] ?? 0)) { idx = i; break; }
+        acc += cueDurations[i] ?? 0;
+        if (i === cueDurations.length - 1) idx = i;
+      }
+      cueIdxRef.current = idx;
+      setCueIdx(idx);
+      cueTRef.current = Math.max(0, clamped - acc);
+      setCueT(cueTRef.current);
+      if (playingRef.current) speakCue(selected, idx);
+    }
+    if (!playingRef.current) {
+      playingRef.current = true;
+      setPlaying(true);
+    }
+  };
+
   const toggleVoice = () => {
     const next = !voiceOn;
     setVoiceOn(next);
@@ -1044,6 +1082,16 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
                 {/* controls */}
                 <div className="player-controls">
                   <div className="player-progress-row">
+                  <input
+                    type="range"
+                    className="scene-scrubber"
+                    min={0}
+                    max={totalDuration || 1}
+                    step={0.1}
+                    value={elapsed}
+                    onChange={(e) => seekTo(Number(e.target.value))}
+                    aria-label="Scene timeline scrubber"
+                  />
                     {selected.cues.map((cue, i) => {
                       const dur =
                         neural && audioMeta
@@ -1125,6 +1173,13 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
                         <option value={1.5}>1.5×</option>
                         <option value={2}>2×</option>
                       </select>
+                      <button
+                        className="pc-chip"
+                        onClick={() => askMuseRef.current?.(`Explain this scene: ${selected.cues[cueIdx]?.text ?? selected.title}`)}
+                        title="Ask Buddy about this scene"
+                      >
+                        <Sparkles size={12} /> Ask Buddy
+                      </button>
                       <span className="pc-chip muted">
                         Part {cueIdx + 1}/{selected.cues.length}
                       </span>
@@ -1280,6 +1335,7 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({ initialLessonId, ini
                 onPauseLesson={pauseForMuse}
                 onResumeLesson={resumeForMuse}
                 onHighlight={highlightTerm}
+                askRef={askMuseRef}
               />
             )}
           </div>

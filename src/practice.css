@@ -601,3 +601,15 @@
     transition: none;
   }
 }
+
+/* ---- Question papers extras ---- */
+.pq-bookmark { margin-left: auto; font-size: 18px; line-height: 1; background: transparent; border: none; color: var(--text-dim,#94a3b8); cursor: pointer; }
+.pq-bookmark.active { color: #fbbf24; }
+.pq-feedback:not(.ok) { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2); color: var(--text,#f1f5f9); }
+
+@media print {
+  .hub-topbar, .practice-filters, .practice-footer, .pq-bookmark { display: none !important; }
+  .practice-screen { background: #fff !important; color: #000 !important; }
+  .pq-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 12px; }
+  .pq-feedback { color: #000 !important; }
+}

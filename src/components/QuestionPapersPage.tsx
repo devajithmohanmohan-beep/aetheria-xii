@@ -1,13 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, Download, FileJson, Home, Search, Target } from 'lucide-react';
+import { ArrowLeft, BookOpen, Download, FileJson, FileText, Home, Search, Target } from 'lucide-react';
 import type { SubjectId } from '../data/syllabus';
+import type { PapersSubject } from '../lib/route';
 import { HUB_SUBJECT_META } from '../data/hub';
 import { goHome, openChapter, openHub, openPapers, openPractice } from '../lib/route';
 import { downloadText } from '../lib/download';
 import { loadSubjectBank, shardsForSubject, QBANK_TOTALS } from '../qbank/loadBank';
 import type { BankQuestion } from '../qbank/types';
 
-const SUBJECTS: SubjectId[] = ['chemistry', 'physics', 'biology', 'mathematics'];
+const SUBJECTS: PapersSubject[] = ['chemistry', 'physics', 'biology', 'mathematics', 'english'];
+
+const PAPER_META: Record<PapersSubject, { label: string; accent: string; soft: string }> = {
+  chemistry: { label: 'Chemistry', accent: '#22d3ee', soft: 'rgba(34,211,238,0.12)' },
+  physics: { label: 'Physics', accent: '#818cf8', soft: 'rgba(129,140,248,0.12)' },
+  biology: { label: 'Biology', accent: '#34d399', soft: 'rgba(52,211,153,0.12)' },
+  mathematics: { label: 'Mathematics', accent: '#fbbf24', soft: 'rgba(251,191,36,0.12)' },
+  english: { label: 'English', accent: '#f472b6', soft: 'rgba(244,114,182,0.12)' },
+};
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021];
 
 // Deterministic PRNG (mulberry32) so a (subject, year) paper is stable.
@@ -22,7 +31,7 @@ function rng(seed: number): () => number {
   };
 }
 
-function buildPaper(bank: BankQuestion[], subject: SubjectId, year: number): BankQuestion[] {
+function buildPaper(bank: BankQuestion[], subject: string, year: number): BankQuestion[] {
   const r = rng(year * 97 + subject.charCodeAt(0) * 13);
   // Group by chapter to keep balance.
   const byChapter = new Map<string, BankQuestion[]>();
@@ -50,18 +59,69 @@ function buildPaper(bank: BankQuestion[], subject: SubjectId, year: number): Ban
   return out;
 }
 
+function buildEnglishBank(): BankQuestion[] {
+  const rows: { topic: string; q: string; opts: string[]; ans: number; expl: string; marks?: number }[] = [
+    { topic: 'Grammar', q: 'Choose the correct form of the verb: She ___ to school every day.', opts: ['go', 'goes', 'gone', 'going'], ans: 1, expl: 'Third-person singular present tense takes -s.' },
+    { topic: 'Grammar', q: 'Identify the part of speech of the underlined word: The dog barked *loudly*.', opts: ['Noun', 'Verb', 'Adverb', 'Adjective'], ans: 2, expl: '"Loudly" modifies the verb "barked", so it is an adverb.' },
+    { topic: 'Grammar', q: 'Choose the correctly punctuated sentence.', opts: ['Its a fine day.', "It's a fine day.", 'Its a fine day!', 'It,s a fine day.'], ans: 1, expl: '"It\'s" is the contraction of "it is".' },
+    { topic: 'Vocabulary', q: 'Choose the synonym of "meticulous".', opts: ['Careless', 'Careful', 'Quick', 'Lazy'], ans: 1, expl: 'Meticulous means showing great attention to detail.' },
+    { topic: 'Vocabulary', q: 'Choose the antonym of "benevolent".', opts: ['Kind', 'Generous', 'Malevolent', 'Friendly'], ans: 2, expl: 'Benevolent (kind) vs malevolent (evil).' },
+    { topic: 'Comprehension', q: 'In a passage, the author argues that reading improves empathy. What is the main idea?', opts: ['Reading is boring', 'Reading builds empathy', 'Empathy is rare', 'Books are expensive'], ans: 1, expl: 'The main idea is the central claim of the passage.' },
+    { topic: 'Composition', q: 'A formal letter should begin with:', opts: ['Hey friend,', 'Dear Sir/Madam,', 'Hi there,', 'Yo,'], ans: 1, expl: 'Formal letters use a respectful salutation.' },
+    { topic: 'Grammar', q: 'Which sentence is in the passive voice?', opts: ['The cat chased the mouse.', 'The mouse was chased by the cat.', 'The cat is chasing.', 'Chase the mouse!'], ans: 1, expl: 'Passive voice: object becomes subject with "was/were + past participle".' },
+    { topic: 'Grammar', q: 'Choose the correct plural of "child".', opts: ['Childs', 'Children', 'Childes', 'Childrens'], ans: 1, expl: 'Irregular plural: child → children.' },
+    { topic: 'Grammar', q: 'Fill in the blank: Neither of the boys ___ present.', opts: ['were', 'are', 'was', 'have been'], ans: 2, expl: '"Neither" is singular, so use "was".' },
+    { topic: 'Literature', q: 'A sonnet traditionally has how many lines?', opts: ['12', '14', '16', '18'], ans: 1, expl: 'A sonnet has 14 lines.' },
+    { topic: 'Literature', q: 'The term "protagonist" refers to:', opts: ['The villain', 'The main character', 'The narrator', 'The setting'], ans: 1, expl: 'Protagonist is the central character.' },
+    { topic: 'Vocabulary', q: 'Choose the word closest in meaning to "ephemeral".', opts: ['Permanent', 'Short-lived', 'Heavy', 'Bright'], ans: 1, expl: 'Ephemeral means lasting for a very short time.' },
+    { topic: 'Grammar', q: 'Identify the clause: "Although it rained, we played."', opts: ['Main clause only', 'Dependent clause + main clause', 'Two main clauses', 'No clause'], ans: 1, expl: '"Although it rained" is dependent; "we played" is main.' },
+    { topic: 'Composition', q: 'The body of an essay should:', opts: ['Introduce the topic', 'Present arguments and evidence', 'Restate the thesis only', 'List references only'], ans: 1, expl: 'Body paragraphs develop arguments with evidence.' },
+    { topic: 'Grammar', q: 'Choose the correct article: ___ honest man.', opts: ['A', 'An', 'The', 'No article'], ans: 1, expl: '"Honest" starts with a vowel sound, so use "an".' },
+    { topic: 'Grammar', q: 'Which is a complex sentence?', opts: ['I came and I saw.', 'I came; I saw.', 'Although I was tired, I finished.', 'Run fast!'], ans: 2, expl: 'Complex sentence has an independent + dependent clause.' },
+    { topic: 'Vocabulary', q: 'The idiom "bite the bullet" means:', opts: ['Eat quickly', 'Endure a painful situation', 'Shoot someone', 'Waste money'], ans: 1, expl: 'To endure something difficult.' },
+    { topic: 'Literature', q: 'A metaphor is:', opts: ['A direct comparison using "like"', 'A direct comparison without "like" or "as"', 'An exaggeration', 'A sound device'], ans: 1, expl: 'Metaphor compares without like/as.' },
+    { topic: 'Grammar', q: 'Choose the correct tense: By next year, she ___ graduated.', opts: ['will', 'will have', 'has', 'had'], ans: 1, expl: 'Future perfect: will have + past participle.' },
+  ];
+  return rows.map((r, i) => ({
+    id: `eng-${i + 1}`,
+    subject: 'english',
+    chapterId: 'eng-1',
+    chapterTitle: 'English Core',
+    topic: r.topic,
+    type: 'mcq' as const,
+    tier: 'board' as const,
+    pyq: false,
+    marks: r.marks ?? 1,
+    question: r.q,
+    options: r.opts,
+    answerIndex: r.ans,
+    answerText: r.opts[r.ans],
+    explanation: r.expl,
+  }));
+}
+
 const csvCell = (v: string): string => `\"${v.replace(/\"/g, '\"\"')}\"`;
 
-export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }) => {
-  const meta = HUB_SUBJECT_META[subject];
-  const chapters = useMemo(() => shardsForSubject(subject), [subject]);
+export const QuestionPapersPage: React.FC<{ subject: PapersSubject }> = ({ subject }) => {
+  const meta = PAPER_META[subject] ?? PAPER_META.chemistry;
+  const chapters = useMemo(() => (subject === 'english' ? [] : shardsForSubject(subject as SubjectId)), [subject]);
   const [bank, setBank] = useState<BankQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [year, setYear] = useState(YEARS[0]);
   const [query, setQuery] = useState('');
+  const [difficulty, setDifficulty] = useState<string>('all');
   const [showKey, setShowKey] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
   const [attempted, setAttempted] = useState<Record<string, number>>({});
+  const [bookmarks, setBookmarks] = useState<Set<string>>(() => {
+    try {
+      const raw = localStorage.getItem(`aetheria_papers_bookmarks_v1_${subject}`);
+      return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
+    } catch {
+      return new Set();
+    }
+  });
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -69,7 +129,12 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
     setLoading(true);
     setError('');
     setBank([]);
-    loadSubjectBank(subject)
+    if (subject === 'english') {
+      setBank(buildEnglishBank());
+      setLoading(false);
+      return () => { alive = false; };
+    }
+    loadSubjectBank(subject as SubjectId)
       .then((list) => {
         if (!alive) return;
         setBank(list);
@@ -92,9 +157,12 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
   const paper = useMemo(() => (bank.length ? buildPaper(bank, subject, year) : []), [bank, subject, year]);
   const filteredPaper = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return paper;
-    return paper.filter((p) => p.question.toLowerCase().includes(q) || p.topic.toLowerCase().includes(q));
-  }, [paper, query]);
+    return paper.filter((p) => {
+      if (difficulty !== 'all' && p.tier !== difficulty) return false;
+      if (!q) return true;
+      return p.question.toLowerCase().includes(q) || p.topic.toLowerCase().includes(q) || p.chapterTitle.toLowerCase().includes(q);
+    });
+  }, [paper, query, difficulty]);
 
   const storageKey = `aetheria_papers_v1_${subject}_${year}`;
   useEffect(() => {
@@ -114,6 +182,22 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
       // ignore
     }
   }, [attempted, storageKey]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(`aetheria_papers_bookmarks_v1_${subject}`, JSON.stringify([...bookmarks]));
+    } catch {
+      // ignore
+    }
+  }, [bookmarks, subject]);
+
+  const toggleBookmark = (id: string) => {
+    setBookmarks((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
 
   const recordAttempt = (q: BankQuestion, idx: number) => {
     setAttempted((prev) => ({ ...prev, [q.id]: idx }));
@@ -157,8 +241,8 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
           </nav>
         </div>
         <div className="hub-topbar-right">
-          <button className="hub-top-action" onClick={() => openHub(subject)}><BookOpen size={14} /> {meta.label} Hub</button>
-          <button className="hub-top-action" onClick={() => openPractice(subject)}>Practice Bank</button>
+          <button className="hub-top-action" onClick={() => openHub(subject as SubjectId)}><BookOpen size={14} /> {meta.label} Hub</button>
+          <button className="hub-top-action" onClick={() => openPractice(subject as SubjectId)}>Practice Bank</button>
         </div>
       </div>
 
@@ -173,7 +257,7 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
           <div className="practice-subject-tabs" role="tablist" aria-label="Paper subjects">
             {SUBJECTS.map((s) => (
               <button key={s} role="tab" aria-selected={s === subject} className={`practice-subject-tab ${s === subject ? 'active' : ''}`} onClick={() => openPapers(s)}>
-                {HUB_SUBJECT_META[s].label}
+                {PAPER_META[s].label}
               </button>
             ))}
           </div>
@@ -188,6 +272,17 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
               </select>
             </label>
             <label>
+              Difficulty
+              <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+                <option value="all">All tiers</option>
+                <option value="foundation">Foundation</option>
+                <option value="board">Board</option>
+                <option value="application">Application</option>
+                <option value="assertion">Assertion</option>
+                <option value="hots">HOTS</option>
+              </select>
+            </label>
+            <label>
               <Search size={13} /> Search
               <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search in this paper" />
             </label>
@@ -195,6 +290,12 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
           <div className="pq-filter-toggles">
             <button className={`pq-toggle ${showKey ? 'active' : ''}`} onClick={() => setShowKey((v) => !v)} aria-pressed={showKey}>
               <Target size={13} /> {showKey ? 'Hide answer key' : 'Show answer key'}
+            </button>
+            <button className={`pq-toggle ${showSteps ? 'active' : ''}`} onClick={() => setShowSteps((v) => !v)} aria-pressed={showSteps}>
+              <BookOpen size={13} /> {showSteps ? 'Hide steps' : 'Show steps'}
+            </button>
+            <button className="pq-toggle" onClick={() => window.print()}>
+              <FileText size={13} /> Print
             </button>
             <button className="pq-toggle" onClick={exportJSON}><FileJson size={13} /> Export JSON</button>
             <button className="pq-toggle" onClick={exportCSV}><Download size={13} /> Export CSV</button>
@@ -204,7 +305,7 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
           </div>
         </section>
 
-        {loading && <div className="practice-state">Loading {QBANK_TOTALS[subject]} questions to build the paper…</div>}
+        {loading && <div className="practice-state">Loading {QBANK_TOTALS[subject as SubjectId] ?? 20} questions to build the paper…</div>}
         {error && <div className="practice-state error">{error}</div>}
 
         {!loading && !error && (
@@ -220,6 +321,9 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
                     <span className="pq-chip">{q.topic}</span>
                     <span className={`pq-kind ${q.type}`}>{q.type}</span>
                     <span className="pq-marks">{q.marks} marks</span>
+                    <button className={`pq-bookmark ${bookmarks.has(q.id) ? 'active' : ''}`} onClick={() => toggleBookmark(q.id)} aria-pressed={bookmarks.has(q.id)} title="Bookmark">
+                      {bookmarks.has(q.id) ? '★' : '☆'}
+                    </button>
                   </div>
                   {q.caseText && <p className="pq-case">{q.caseText}</p>}
                   <div className="pq-question">{q.question}</div>
@@ -245,6 +349,11 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
                     <div className="pq-numeric">
                       <input type="text" inputMode="decimal" placeholder="Type your answer" value={given !== undefined ? String(given) : ''} onChange={(e) => { const v = Number(e.target.value); if (!Number.isNaN(v)) recordAttempt(q, v); }} aria-label="Numerical answer" />
                       {q.unit && <span className="pq-unit">{q.unit}</span>}
+                    </div>
+                  )}
+                  {showSteps && (
+                    <div className="pq-feedback" role="note">
+                      <strong>Step-by-step:</strong> {q.explanation}
                     </div>
                   )}
                   {showKey && (
@@ -277,7 +386,7 @@ export const QuestionPapersPage: React.FC<{ subject: SubjectId }> = ({ subject }
 
         <footer className="practice-footer">
           <button className="hub-cross-btn" onClick={goHome}><ArrowLeft size={14} /> Back to Home</button>
-          <button className="hub-cross-btn" onClick={() => openHub(subject)}><BookOpen size={14} /> Open {meta.label} Chapter Hub</button>
+          <button className="hub-cross-btn" onClick={() => openHub(subject as SubjectId)}><BookOpen size={14} /> Open {meta.label} Chapter Hub</button>
         </footer>
       </div>
     </div>

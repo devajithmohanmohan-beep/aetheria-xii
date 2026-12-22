@@ -47,6 +47,8 @@ export default function App() {
   useEffect(() => {
     if (route.name === 'practice') {
       setSeo('Question Bank — AETHERIA XII', 'Practice ISC Class XII questions by subject, chapter and difficulty.');
+    } else if (route.name === 'papers') {
+      setSeo('Question Papers — AETHERIA XII', 'Year-wise mock papers and official past paper sources.');
     } else if (route.name === 'hub') {
       setSeo('Study Hub — AETHERIA XII', 'Chapter-wise notes, labs and quizzes for ISC Class XII.');
     } else if (route.name === 'chapter' && routeChapter) {

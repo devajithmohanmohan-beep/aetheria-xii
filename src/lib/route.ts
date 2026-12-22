@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import type { SubjectId } from '../data/syllabus';
 import type { HubTab } from '../data/hub/types';
 
+export type PapersSubject = SubjectId | 'english';
+
 export type HubRoute =
   | { name: 'home' }
   | { name: 'hub'; subject: SubjectId }
   | { name: 'practice'; subject: SubjectId }
-  | { name: 'papers'; subject: SubjectId }
+  | { name: 'papers'; subject: PapersSubject }
   | { name: 'chapter'; chapterId: string; tab: HubTab };
 
 const SUBJECT_IDS: SubjectId[] = ['chemistry', 'physics', 'biology', 'mathematics'];
@@ -28,8 +30,9 @@ export function parseHash(hash: string): HubRoute {
   if (parts[0] === 'practice' && parts[1] && SUBJECT_IDS.includes(parts[1] as SubjectId)) {
     return { name: 'practice', subject: parts[1] as SubjectId };
   }
+  const PAPER_SUBJECTS: string[] = [...SUBJECT_IDS, 'english'];
   if (parts[0] === 'papers') {
-    const sub = parts[1] && SUBJECT_IDS.includes(parts[1] as SubjectId) ? (parts[1] as SubjectId) : 'chemistry';
+    const sub = parts[1] && PAPER_SUBJECTS.includes(parts[1]) ? (parts[1] as PapersSubject) : 'chemistry';
     return { name: 'papers', subject: sub };
   }
   if (parts[0] === 'chapter' && parts[1]) {
@@ -65,4 +68,4 @@ export const openHub = (subject: SubjectId): void => navigateHash(`#/hub/${subje
 export const openChapter = (chapterId: string, tab: HubTab = 'notes'): void =>
   navigateHash(`#/chapter/${chapterId}/${tab}`);
 export const openPractice = (subject: SubjectId): void => navigateHash(`#/practice/${subject}`);
-export const openPapers = (subject: SubjectId): void => navigateHash(`#/papers/${subject}`);
+export const openPapers = (subject: PapersSubject): void => navigateHash(`#/papers/${subject}`);
