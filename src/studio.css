@@ -1352,3 +1352,19 @@ mathtext-display,
 .muse-chip { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: var(--muse-accent,#38bdf8); cursor: pointer; }
 .muse-chip:hover { background: rgba(255,255,255,0.12); }
 .muse-sel-ask { position: fixed; z-index: 9999; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.4); background: rgba(8,12,22,0.92); color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(12px); }
+
+/* ---- Muse compact orb glow ---- */
+.muse-mini-wrap { position: relative; }
+.muse-mini-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--muse-accent,#38bdf8) 0%, transparent 70%);
+  opacity: 0.35;
+  filter: blur(8px);
+  animation: muse-orb 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes muse-orb { 0%,100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .muse-mini-wrap::before { animation: none; } }
